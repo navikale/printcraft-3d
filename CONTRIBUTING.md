@@ -2,6 +2,15 @@
 
 Bug reports, ideas and pull requests are welcome. Report bugs and ideas as [issues](https://github.com/navikale/printcraft-3d/issues).
 
+## Send a change
+
+1. Fork the repository and make a branch in your fork.
+2. Make the change, and run the tests of the tools it concerns.
+3. Open a pull request to `main`. All tests run on it, after a maintainer has allowed them to.
+4. A maintainer reviews and merges it. The maintainers are in [CODEOWNERS](.github/CODEOWNERS).
+
+You may also extend the app in your own fork, or [write a tool](docs/building-tools.md) and share it without a pull request. The [license](LICENSE) allows both. Report security problems [privately](SECURITY.md).
+
 ## Build
 
 You need Windows and the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0).
@@ -24,6 +33,8 @@ dotnet test PrintCraft-3D.sln                             # test everything, whi
 [Build your own tool](docs/building-tools.md) explains the structure of a tool, and [Architecture](docs/architecture.md) the projects.
 
 ## Make a release
+
+Only the owner of the repository can push version tags.
 
 1. Set the version in `Directory.Build.props`, and describe it in `CHANGELOG.md`.
 2. Push a tag with that version, such as `v1.1.0`. GitHub builds the downloads and publishes them.
