@@ -1,0 +1,11 @@
+name: Idea
+description: A new option, design or tool
+labels: [enhancement]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What would you like to make?
+      description: Describe the thing and its use, with sizes if they matter.
+    validations:
+      required: true
