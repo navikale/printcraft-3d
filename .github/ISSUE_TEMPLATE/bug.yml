@@ -1,0 +1,25 @@
+name: Something does not work
+description: A crash, a wrong part, or a print that does not fit
+labels: [bug]
+body:
+  - type: dropdown
+    id: tool
+    attributes:
+      label: Tool
+      options: [The app itself, Drawer Organizer, Stackable Bins, Canisters & Trays, Hinged Boxes, Frames, Tilt-Out Bins, Brackets and Holders, Shape Tracer]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version of the app
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: Say what you did before it. Pictures help, and so does your project file in a ZIP. Projects of the Shape Tracer contain your photo.
+    validations:
+      required: true
