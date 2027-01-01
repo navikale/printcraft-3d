@@ -1,0 +1,105 @@
+{
+  "Name": "tilt-out-locked-cabinet",
+  "Joints": {
+    "Stacked": "Rail",
+    "StackLink": {
+      "Kind": "Rail",
+      "Play": 0.25,
+      "MagnetDiameter": 6,
+      "MagnetThickness": 2,
+      "IsFlat": false,
+      "JointWall": 0
+    },
+    "Sides": "None",
+    "SideLink": {
+      "Kind": "Rail",
+      "Play": 0.3,
+      "MagnetDiameter": 6,
+      "MagnetThickness": 2,
+      "IsFlat": false,
+      "JointWall": 0
+    },
+    "HasPlainEnds": false
+  },
+  "Printer": {
+    "Width": 256,
+    "Depth": 256,
+    "Height": 256
+  },
+  "Units": [
+    {
+      "Name": "Large bin",
+      "Width": 126,
+      "Depth": 84,
+      "Height": 110,
+      "IsOnTop": false,
+      "Offset": 0,
+      "Wall": 2.8,
+      "Floor": 1.6,
+      "BinWall": 1.6,
+      "Angle": 40,
+      "Compartments": 1,
+      "Scoop": 10,
+      "HasWovenBack": false,
+      "Pivot": "Pins",
+      "Latch": "TurnLock",
+      "MagnetDiameter": 6,
+      "MagnetThickness": 2,
+      "HasGrip": true,
+      "Knob": "None",
+      "KnobSize": 20,
+      "HandleWidth": 0,
+      "HasLooseHandle": true,
+      "Front": {
+        "Kind": "Leather",
+        "Size": 20,
+        "Gap": 2,
+        "Depth": 0.8,
+        "IsRaised": true,
+        "Bottom": 1,
+        "Top": 1,
+        "Faces": "Around"
+      },
+      "Sides": {
+        "Kind": "Leather",
+        "Size": 20,
+        "Gap": 2,
+        "Depth": 0.8,
+        "IsRaised": true,
+        "Bottom": 1,
+        "Top": 1,
+        "Faces": "Around"
+      },
+      "Top": {
+        "Top": "Leather",
+        "Text": "",
+        "HasHoles": false,
+        "HoleSize": 4,
+        "OpeningLength": 0,
+        "OpeningWidth": 30,
+        "Overhang": 0,
+        "Grip": "Smooth",
+        "GripCount": 40,
+        "GripDepth": 1.2,
+        "HasSeal": false
+      },
+      "Hooks": {
+        "Kind": "None",
+        "Count": 2,
+        "Width": 14,
+        "Gap": 20,
+        "Drop": 25,
+        "Thickness": 4,
+        "Spread": 0,
+        "Screw": 4,
+        "MagnetDiameter": 10,
+        "MagnetThickness": 3
+      },
+      "LabelStyle": "None",
+      "Label": "",
+      "LabelWidth": 40,
+      "LabelHeight": 12,
+      "HasLooseLetters": false
+    }
+  ]
+}

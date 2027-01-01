@@ -1,0 +1,12 @@
+# Changelog
+
+## [1.0.0]
+
+The first public release.
+
+- **Eight tools** for parts that fit your things: Drawer Organizer, Stackable Bins, Canisters & Trays, Hinged Boxes, Frames, Tilt-Out Bins, Brackets and Holders, and Shape Tracer.
+- **Shared by all tools**: joints, lids, hinges and latches, wall patterns, labels, inserts, and mountings from keyholes to pegboards and French cleats.
+- **Pegboards**: hardboard with large or small holes, IKEA SKÅDIS, steel tool walls and boards of any other size, with curled pegs, hooks that drop in, pegs that click, or bolts.
+- **Shape Tracer** turns a photo of your tools on a sheet of paper into cutouts of their true size.
+- **Export** as 3MF, STL, or a ZIP print kit with a guide.
+- **Tools are plugins**. Add, remove or write your own while the app runs.

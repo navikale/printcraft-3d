@@ -1,0 +1,213 @@
+{
+  "Name": "drawer-tower",
+  "Frame": {
+    "Width": 170,
+    "Depth": 200,
+    "CornerRadius": 16,
+    "Wall": 1.8,
+    "Floor": 1.6,
+    "FootHeight": 4,
+    "Clearance": 0.3,
+    "LipWidth": 1.2,
+    "LipHeight": 3,
+    "Latches": "LeftAndRight",
+    "LatchKind": "SpringArm",
+    "LatchesPerSide": 1,
+    "LatchWidth": 18,
+    "SideJoint": "None"
+  },
+  "IsStepped": false,
+  "Step": 0,
+  "Drawers": {
+    "IsUsed": true,
+    "RibWidth": 4,
+    "Knob": "Ball",
+    "KnobSize": 22,
+    "Clearance": 0.5
+  },
+  "FoldOut": {
+    "IsUsed": false,
+    "HasHandle": true
+  },
+  "Printer": {
+    "Width": 256,
+    "Depth": 256,
+    "Height": 256
+  },
+  "Bins": [
+    {
+      "Name": "Bottom drawer",
+      "Height": 84,
+      "Openings": [],
+      "Front": {
+        "IsUsed": false,
+        "Height": 35,
+        "Reach": 45,
+        "Extension": 12
+      },
+      "Perforation": {
+        "Walls": "None",
+        "Floor": false,
+        "Pattern": "Hexagon",
+        "Size": 6,
+        "Web": 2.4
+      },
+      "Label": {
+        "Style": "None",
+        "HasLooseLetters": false,
+        "IsStraight": false,
+        "Wall": "Front",
+        "Text": "",
+        "Width": 70,
+        "Height": 16
+      },
+      "Partitions": [],
+      "Slots": {
+        "Layout": "None",
+        "Pitch": 20,
+        "DividerThickness": 1.6,
+        "Dividers": 2,
+        "DividerHeight": 0
+      },
+      "Ribs": {
+        "PerWall": 0,
+        "Width": 3,
+        "Depth": 1.2
+      },
+      "Insert": {
+        "IsUsed": false,
+        "Height": 0,
+        "Web": 1.6,
+        "Sections": []
+      },
+      "Lid": {
+        "Style": "None",
+        "Thickness": 2,
+        "IsVented": false,
+        "CoversFront": true,
+        "IsHinged": false,
+        "HingedThickness": 2,
+        "IsHingedVented": false
+      },
+      "ScoopRadius": 0,
+      "HasLatchArms": true,
+      "HasPrintSupports": false
+    },
+    {
+      "Name": "Middle drawer",
+      "Height": 76,
+      "Openings": [],
+      "Front": {
+        "IsUsed": false,
+        "Height": 35,
+        "Reach": 45,
+        "Extension": 12
+      },
+      "Perforation": {
+        "Walls": "None",
+        "Floor": false,
+        "Pattern": "Hexagon",
+        "Size": 6,
+        "Web": 2.4
+      },
+      "Label": {
+        "Style": "None",
+        "HasLooseLetters": false,
+        "IsStraight": false,
+        "Wall": "Front",
+        "Text": "",
+        "Width": 70,
+        "Height": 16
+      },
+      "Partitions": [],
+      "Slots": {
+        "Layout": "None",
+        "Pitch": 20,
+        "DividerThickness": 1.6,
+        "Dividers": 2,
+        "DividerHeight": 0
+      },
+      "Ribs": {
+        "PerWall": 0,
+        "Width": 3,
+        "Depth": 1.2
+      },
+      "Insert": {
+        "IsUsed": false,
+        "Height": 0,
+        "Web": 1.6,
+        "Sections": []
+      },
+      "Lid": {
+        "Style": "None",
+        "Thickness": 2,
+        "IsVented": false,
+        "CoversFront": true,
+        "IsHinged": false,
+        "HingedThickness": 2,
+        "IsHingedVented": false
+      },
+      "ScoopRadius": 0,
+      "HasLatchArms": true,
+      "HasPrintSupports": false
+    },
+    {
+      "Name": "Top drawer",
+      "Height": 70,
+      "Openings": [],
+      "Front": {
+        "IsUsed": false,
+        "Height": 35,
+        "Reach": 45,
+        "Extension": 12
+      },
+      "Perforation": {
+        "Walls": "None",
+        "Floor": false,
+        "Pattern": "Hexagon",
+        "Size": 6,
+        "Web": 2.4
+      },
+      "Label": {
+        "Style": "None",
+        "HasLooseLetters": false,
+        "IsStraight": false,
+        "Wall": "Front",
+        "Text": "",
+        "Width": 70,
+        "Height": 16
+      },
+      "Partitions": [],
+      "Slots": {
+        "Layout": "None",
+        "Pitch": 20,
+        "DividerThickness": 1.6,
+        "Dividers": 2,
+        "DividerHeight": 0
+      },
+      "Ribs": {
+        "PerWall": 0,
+        "Width": 3,
+        "Depth": 1.2
+      },
+      "Insert": {
+        "IsUsed": false,
+        "Height": 0,
+        "Web": 1.6,
+        "Sections": []
+      },
+      "Lid": {
+        "Style": "None",
+        "Thickness": 2,
+        "IsVented": false,
+        "CoversFront": true,
+        "IsHinged": false,
+        "HingedThickness": 2,
+        "IsHingedVented": false
+      },
+      "ScoopRadius": 0,
+      "HasLatchArms": true,
+      "HasPrintSupports": false
+    }
+  ]
+}

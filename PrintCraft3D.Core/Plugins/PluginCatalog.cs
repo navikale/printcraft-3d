@@ -1,0 +1,144 @@
+using System.Reflection;
+
+namespace PrintCraft3D.Plugins;
+
+/// <summary>A tool found in the Plugins folder. <see cref="Instance"/> is null while it is removed or failed to load.</summary>
+public sealed class ToolEntry<TPlugin> where TPlugin : class, IToolDescriptor
+{
+    public required string AssemblyPath { get; init; }
+    public string Id { get; init; } = "";
+    public required string Name { get; init; }
+    public string Version { get; init; } = "";
+    public string Description { get; init; } = "";
+    public string? Error { get; init; }
+    public TPlugin? Instance { get; internal set; }
+    public bool IsLoaded => Instance is not null;
+    internal PluginLoadContext? Context { get; set; }
+}
+
+/// <summary>
+/// Finds, loads and unloads tool plugins while the app runs. <typeparamref name="TPlugin"/> is the contract of one user
+/// interface; only DLLs that refer to its assembly are treated as tools.
+/// </summary>
+public sealed class PluginCatalog<TPlugin> where TPlugin : class, IToolDescriptor
+{
+    static readonly string ContractAssembly = typeof(TPlugin).Assembly.GetName().Name!;
+    static readonly IReadOnlySet<string> HostAssemblies = new HashSet<string> { ContractAssembly, typeof(IToolDescriptor).Assembly.GetName().Name! };
+
+    readonly List<ToolEntry<TPlugin>> tools = new();
+    readonly IRemovedToolStore store;
+    readonly List<RemovedTool> removed;
+
+    public string Folder { get; }
+    public IReadOnlyList<ToolEntry<TPlugin>> Tools => tools;
+
+    public PluginCatalog(string folder, IRemovedToolStore store)
+    {
+        Folder = folder;
+        this.store = store;
+        removed = store.Load();
+    }
+
+    /// <summary>Picks up DLLs that appeared in the folder. Loaded tools are left alone.</summary>
+    public void Discover()
+    {
+        Directory.CreateDirectory(Folder);
+        tools.RemoveAll(t => !t.IsLoaded);
+        foreach (var dll in Directory.GetFiles(Folder, "*.dll"))
+        {
+            if (tools.Any(t => PluginFile.Same(t.AssemblyPath, dll))) continue;
+            var off = removed.Where(r => PluginFile.Same(r.File, dll)).ToList();
+            if (off.Count > 0)
+                tools.AddRange(off.Select(r => new ToolEntry<TPlugin> { AssemblyPath = dll, Id = r.Id, Name = r.Name, Version = r.Version, Description = r.Description }));
+            else if (AssemblyReferences.Of(dll).Contains(ContractAssembly)) Load(dll);
+        }
+        tools.Sort((a, b) => string.Compare(a.Name, b.Name, StringComparison.CurrentCultureIgnoreCase));
+    }
+
+    /// <summary>Copies a plugin DLL, and the DLLs beside it that it needs, into the folder and loads it. The caller must first close views of a tool it replaces.</summary>
+    public void Install(string source)
+    {
+        Directory.CreateDirectory(Folder);
+        var target = Path.Combine(Folder, Path.GetFileName(source));
+        if (!string.Equals(Path.GetFullPath(source), Path.GetFullPath(target), StringComparison.OrdinalIgnoreCase)) 
+        {
+            Unload(target);
+            foreach (var file in AssemblyReferences.FilesBeside(source, HostAssemblies).Append(source)) File.Copy(file, Path.Combine(Folder, Path.GetFileName(file)), true);
+        }
+        Enable(target);
+    }
+
+    public void Enable(string assemblyPath)
+    {
+        if (removed.RemoveAll(r => PluginFile.Same(r.File, assemblyPath)) > 0) store.Save(removed);
+        Discover();
+    }
+
+    /// <summary>Unloads every tool in the DLL and keeps it off across restarts. The DLL stays so it can be added back.</summary>
+    public void Remove(string assemblyPath)
+    {
+        foreach (var t in tools.Where(t => t.IsLoaded && PluginFile.Same(t.AssemblyPath, assemblyPath)))
+            removed.Add(new(t.AssemblyPath, t.Id, t.Name, t.Version, t.Description));
+        store.Save(removed);
+        Unload(assemblyPath);
+        Discover();
+    }
+
+    public void Delete(string assemblyPath)
+    {
+        Unload(assemblyPath);
+        var dependencies = AssemblyReferences.FilesBeside(assemblyPath, HostAssemblies);
+        File.Delete(assemblyPath);
+        DeleteUnused(dependencies);
+        removed.RemoveAll(r => PluginFile.Same(r.File, assemblyPath));
+        store.Save(removed);
+        Discover();
+    }
+
+    /// <summary>Deletes a removed tool's own DLLs, but keeps tools and whatever another tool still needs.</summary>
+    void DeleteUnused(IEnumerable<string> files)
+    {
+        var toolFiles = Directory.GetFiles(Folder, "*.dll").Where(dll => AssemblyReferences.Of(dll).Contains(ContractAssembly)).ToList();
+        var needed = toolFiles.Concat(toolFiles.SelectMany(tool => AssemblyReferences.FilesBeside(tool, HostAssemblies))).ToList();
+        foreach (var file in files.Where(file => !needed.Any(n => PluginFile.Same(n, file)))) File.Delete(file);
+    }
+
+    /// <summary>Drops the tool and its load context. WPF itself caches assembly references, so the code may stay in memory until exit.</summary>
+    void Unload(string assemblyPath)
+    {
+        foreach (var t in tools.Where(t => PluginFile.Same(t.AssemblyPath, assemblyPath)).ToList())
+        {
+            t.Context?.Unload();
+            t.Instance = null; t.Context = null; tools.Remove(t);
+        }
+    }
+
+    void Load(string dll)
+    {
+        var context = new PluginLoadContext(dll, HostAssemblies);
+        try
+        {
+            var found = new List<ToolEntry<TPlugin>>();
+            foreach (var type in context.LoadFromFile(dll).GetTypes().Where(t => !t.IsAbstract && typeof(TPlugin).IsAssignableFrom(t)))
+            {
+                var tool = (TPlugin)Activator.CreateInstance(type)!;
+                bool duplicate = tools.Concat(found).Any(t => t.IsLoaded && t.Id == tool.Id);
+                found.Add(new ToolEntry<TPlugin>
+                {
+                    AssemblyPath = dll, Id = tool.Id, Name = tool.Name, Version = tool.Version, Description = tool.Description,
+                    Error = duplicate ? "Another loaded tool has the same ID." : null,
+                    Instance = duplicate ? null : tool, Context = duplicate ? null : context
+                });
+            }
+            tools.AddRange(found);
+            if (!found.Any(t => t.IsLoaded)) context.Unload();
+        }
+        catch (Exception ex)
+        {
+            // Plugin code can throw anything; a bad plugin must not take the host down.
+            context.Unload();
+            var reason = ex is ReflectionTypeLoadException { LoaderExceptions: [{ } first, ..] } ? first.Message : (ex as TargetInvocationException)?.InnerException?.Message ?? ex.Message;
+            tools.Add(new ToolEntry<TPlugin> { AssemblyPath = dll, Name = Path.GetFileNameWithoutExtension(dll), Error = reason });
+        }
+    }
+}

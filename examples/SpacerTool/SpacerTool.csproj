@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <!-- The file name is how the app recognizes an installed copy of the tool. -->
+    <AssemblyName>Example.Spacer</AssemblyName>
+    <RootNamespace>Example.Spacer</RootNamespace>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <!-- The app supplies these two, so they are not copied (Private="false"). Outside of this repository, set PrintCraft3DSdk to the folder of the unpacked SDK. -->
+  <ItemGroup Condition="'$(PrintCraft3DSdk)' == ''">
+    <ProjectReference Include="..\..\Presentation\Wpf\PrintCraft3D.Sdk\PrintCraft3D.Sdk.csproj" Private="false" />
+    <ProjectReference Include="..\..\PrintCraft3D.Core\PrintCraft3D.Core.csproj" Private="false" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(PrintCraft3DSdk)' != ''">
+    <Reference Include="PrintCraft3D.Sdk" HintPath="$(PrintCraft3DSdk)\PrintCraft3D.Sdk.dll" Private="false" />
+    <Reference Include="PrintCraft3D.Core" HintPath="$(PrintCraft3DSdk)\PrintCraft3D.Core.dll" Private="false" />
+  </ItemGroup>
+
+</Project>

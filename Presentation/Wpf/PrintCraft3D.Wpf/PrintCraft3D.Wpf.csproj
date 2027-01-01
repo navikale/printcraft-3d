@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <AssemblyName>PrintCraft-3D</AssemblyName>
+    <RootNamespace>PrintCraft3D</RootNamespace>
+    <ApplicationIcon>PrintCraft-3D.ico</ApplicationIcon>
+    <!-- The app is built into bin at the top of the repository, next to the plugins added there. -->
+    <BaseOutputPath>..\..\..\bin\</BaseOutputPath>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <LangVersion>11.0</LangVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\PrintCraft3D.Core\PrintCraft3D.Core.csproj" />
+    <ProjectReference Include="..\PrintCraft3D.Sdk\PrintCraft3D.Sdk.csproj" />
+    <!-- Built with the app but never referenced: the host only finds them as plugin DLLs at runtime. -->
+    <ProjectReference Include="..\PrintCraft3D.DrawerOrganizer.Wpf\PrintCraft3D.DrawerOrganizer.Wpf.csproj" ReferenceOutputAssembly="false" OutputItemType="BundledPlugin" />
+    <ProjectReference Include="..\..\..\PrintCraft3D.DrawerOrganizer.Core\PrintCraft3D.DrawerOrganizer.Core.csproj" ReferenceOutputAssembly="false" OutputItemType="BundledPlugin" />
+    <ProjectReference Include="..\PrintCraft3D.StackableBins.Wpf\PrintCraft3D.StackableBins.Wpf.csproj" ReferenceOutputAssembly="false" OutputItemType="BundledPlugin" />
+    <ProjectReference Include="..\..\..\PrintCraft3D.StackableBins.Core\PrintCraft3D.StackableBins.Core.csproj" ReferenceOutputAssembly="false" OutputItemType="BundledPlugin" />
+    <ProjectReference Include="..\PrintCraft3D.Canisters.Wpf\PrintCraft3D.Canisters.Wpf.csproj" ReferenceOutputAssembly="false" OutputItemType="BundledPlugin" />
+    <ProjectReference Include="..\..\..\PrintCraft3D.Canisters.Core\PrintCraft3D.Canisters.Core.csproj" ReferenceOutputAssembly="false" OutputItemType="BundledPlugin" />
+    <ProjectReference Include="..\PrintCraft3D.HingedBoxes.Wpf\PrintCraft3D.HingedBoxes.Wpf.csproj" ReferenceOutputAssembly="false" OutputItemType="BundledPlugin" />
+    <ProjectReference Include="..\..\..\PrintCraft3D.HingedBoxes.Core\PrintCraft3D.HingedBoxes.Core.csproj" ReferenceOutputAssembly="false" OutputItemType="BundledPlugin" />
+    <ProjectReference Include="..\PrintCraft3D.Frames.Wpf\PrintCraft3D.Frames.Wpf.csproj" ReferenceOutputAssembly="false" OutputItemType="BundledPlugin" />
+    <ProjectReference Include="..\..\..\PrintCraft3D.Frames.Core\PrintCraft3D.Frames.Core.csproj" ReferenceOutputAssembly="false" OutputItemType="BundledPlugin" />
+    <ProjectReference Include="..\PrintCraft3D.TiltBins.Wpf\PrintCraft3D.TiltBins.Wpf.csproj" ReferenceOutputAssembly="false" OutputItemType="BundledPlugin" />
+    <ProjectReference Include="..\PrintCraft3D.Brackets.Wpf\PrintCraft3D.Brackets.Wpf.csproj" ReferenceOutputAssembly="false" OutputItemType="BundledPlugin" />
+    <ProjectReference Include="..\..\..\PrintCraft3D.TiltBins.Core\PrintCraft3D.TiltBins.Core.csproj" ReferenceOutputAssembly="false" OutputItemType="BundledPlugin" />
+    <ProjectReference Include="..\..\..\PrintCraft3D.Brackets.Core\PrintCraft3D.Brackets.Core.csproj" ReferenceOutputAssembly="false" OutputItemType="BundledPlugin" />
+    <ProjectReference Include="..\PrintCraft3D.ShapeTracer.Wpf\PrintCraft3D.ShapeTracer.Wpf.csproj" ReferenceOutputAssembly="false" OutputItemType="BundledPlugin" />
+    <ProjectReference Include="..\..\..\PrintCraft3D.ShapeTracer.Core\PrintCraft3D.ShapeTracer.Core.csproj" ReferenceOutputAssembly="false" OutputItemType="BundledPlugin" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="PrintCraft-3D.ico" />
+  </ItemGroup>
+
+  <Target Name="CopyBundledPlugins" AfterTargets="Build">
+    <Copy SourceFiles="@(BundledPlugin)" DestinationFolder="$(OutDir)Plugins" SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="PublishBundledPlugins" AfterTargets="Publish">
+    <Copy SourceFiles="@(BundledPlugin)" DestinationFolder="$(PublishDir)Plugins" SkipUnchangedFiles="true" />
+  </Target>
+
+</Project>

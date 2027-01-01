@@ -1,0 +1,124 @@
+{
+  "Name": "name-cup",
+  "Frame": {
+    "IsStack": true,
+    "IsOpen": true,
+    "Shape": "Round",
+    "Size": 100,
+    "Length": 105,
+    "Sides": 6,
+    "CornerRadius": 8,
+    "Flutes": 16,
+    "FluteDepth": 2,
+    "Wall": 2,
+    "Floor": 2,
+    "IsStraightInside": false,
+    "Joint": "Thread",
+    "NeckHeight": 10,
+    "NeckWidth": 0,
+    "HasShapedNeck": false,
+    "Pitch": 4,
+    "Starts": 2,
+    "Depth": 1.2,
+    "Lugs": 3,
+    "Turn": 40,
+    "Clearance": 0.3,
+    "HasSeparateFloor": false,
+    "HasBaseRing": false,
+    "BaseRingHeight": 5,
+    "SideJoint": "None"
+  },
+  "Lid": {
+    "IsUsed": true,
+    "Shape": "SameAsBody",
+    "Sides": 4,
+    "Thickness": 2.4,
+    "Overhang": 1,
+    "Grip": "Panels",
+    "GripCount": 8,
+    "GripDepth": 1.4,
+    "Top": "Stripes",
+    "Text": "",
+    "HasHoles": false,
+    "HoleSize": 4,
+    "OpeningLength": 0,
+    "OpeningWidth": 30,
+    "HasSeal": false
+  },
+  "Printer": {
+    "Width": 256,
+    "Depth": 256,
+    "Height": 256
+  },
+  "Canisters": [
+    {
+      "Name": "Cup",
+      "Height": 88,
+      "Form": "Straight",
+      "FormAmount": 4,
+      "Twist": 0,
+      "Pattern": {
+        "Kind": "Reeds",
+        "Size": 3.4,
+        "Gap": 2,
+        "Depth": 0.8,
+        "IsRaised": false,
+        "Bottom": 6,
+        "Top": 0
+      },
+      "Label": "Navnath",
+      "LabelHeight": 17,
+      "LabelWidth": 40,
+      "LabelStyle": "Engraved",
+      "LabelDepth": 1.2,
+      "HasLooseLetters": false,
+      "IsLabelStraight": false,
+      "IsLabelUpright": false,
+      "LabelAcross": 0,
+      "LabelUp": -10,
+      "Compartments": 6,
+      "CoreWidth": 42,
+      "Insert": {
+        "IsUsed": false,
+        "Height": 0,
+        "Web": 1.6,
+        "Sections": []
+      },
+      "FrontHeight": 0,
+      "RimLevel": 0,
+      "Lean": 0,
+      "Dividers": {
+        "Columns": 1,
+        "Rows": 1,
+        "Thickness": 1.6,
+        "Drop": 5,
+        "IsSeparate": false
+      },
+      "Inner": {
+        "Side": "None",
+        "Width": 60,
+        "IsLevel": false,
+        "Dividers": {
+          "Columns": 1,
+          "Rows": 1,
+          "Thickness": 1.6,
+          "Drop": 4,
+          "IsSeparate": false
+        },
+        "HasLid": false
+      },
+      "TabLength": 0,
+      "ScrewHoles": 0,
+      "ScrewDiameter": 4,
+      "TabThickness": 3,
+      "Feet": {
+        "Count": 0,
+        "Width": 28,
+        "Height": 18,
+        "Taper": 0,
+        "Inset": 4,
+        "Mount": "Peg"
+      }
+    }
+  ]
+}

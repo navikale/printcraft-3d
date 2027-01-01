@@ -1,0 +1,71 @@
+{
+  "Name": "wall-clock",
+  "HasSideKeys": false,
+  "Printer": {
+    "Width": 256,
+    "Depth": 256,
+    "Height": 256
+  },
+  "Frames": [
+    {
+      "Name": "Wall clock",
+      "Shape": "Oval",
+      "Sides": 6,
+      "Width": 200,
+      "Height": 200,
+      "ContentRadius": 0,
+      "Face": 22,
+      "Lip": 4,
+      "Depth": 30,
+      "CornerRadius": 3,
+      "Profile": "Flat",
+      "ProfileDepth": 4,
+      "Bevel": 1,
+      "Pattern": {
+        "Kind": "Reeds",
+        "Size": 9,
+        "Gap": 2,
+        "Depth": 1.6,
+        "IsRaised": true,
+        "Bottom": 2,
+        "Top": 2,
+        "Faces": "Around"
+      },
+      "Content": "Clock",
+      "Clearance": 0.4,
+      "ContentThickness": 0.5,
+      "Glass": 0,
+      "Space": 0,
+      "Back": "Plate",
+      "BackThickness": 2,
+      "Hold": "Snap",
+      "Behind": 16,
+      "Cable": "None",
+      "CableWidth": 10,
+      "CanvasGap": 5,
+      "Mat": {
+        "IsUsed": false,
+        "Thickness": 1.6,
+        "Columns": 1,
+        "Rows": 1,
+        "Margin": 12,
+        "Gap": 8,
+        "Window": "Rectangle"
+      },
+      "Marks": "Numbers",
+      "MarkHeight": 18,
+      "ShaftHole": 8,
+      "SignText": "12",
+      "SignLine": "",
+      "Mount": "Nail",
+      "Magnets": 4,
+      "MagnetDiameter": 6,
+      "MagnetThickness": 2,
+      "Lean": 10,
+      "Label": "",
+      "LabelHeight": 9,
+      "HasLooseLetters": false,
+      "Pieces": 0
+    }
+  ]
+}

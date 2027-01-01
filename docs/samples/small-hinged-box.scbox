@@ -1,0 +1,79 @@
+{
+  "Name": "small-hinged-box",
+  "SideJoint": "None",
+  "SideLink": {
+    "Kind": "Rail",
+    "Play": 0.3,
+    "MagnetDiameter": 6,
+    "MagnetThickness": 2,
+    "IsFlat": false,
+    "JointWall": 0
+  },
+  "Printer": {
+    "Width": 256,
+    "Depth": 256,
+    "Height": 256
+  },
+  "Boxes": [
+    {
+      "Name": "Small box",
+      "Width": 120,
+      "Depth": 70,
+      "BaseHeight": 30,
+      "LidHeight": 30,
+      "CornerRadius": 13,
+      "Wall": 2.8,
+      "Floor": 2.4,
+      "LidThickness": 0,
+      "Lid": {
+        "Top": "Plain",
+        "Text": "",
+        "HasHoles": false,
+        "HoleSize": 4,
+        "OpeningLength": 0,
+        "OpeningWidth": 30,
+        "Overhang": 0,
+        "Grip": "Smooth",
+        "GripCount": 40,
+        "GripDepth": 1.2,
+        "HasSeal": false
+      },
+      "Bevel": 4,
+      "HasBaseRing": false,
+      "BaseRingHeight": 8,
+      "HasGasket": true,
+      "GasketWidth": 3,
+      "Hinges": 2,
+      "Latches": 2,
+      "LatchWidth": 18,
+      "Screw": 4,
+      "SideRibs": 2,
+      "HasBracketRibs": true,
+      "RibWidth": 7,
+      "RibDepth": 2,
+      "Label": "",
+      "LabelHeight": 14,
+      "LabelWidth": 40,
+      "LabelStyle": "Raised",
+      "HasLooseLetters": false,
+      "IsLabelStraight": false,
+      "Insert": {
+        "Kind": "None",
+        "Height": 0,
+        "Columns": 2,
+        "Rows": 2,
+        "LastRows": 0,
+        "Thickness": 1.6,
+        "Sections": [],
+        "Web": 1.2,
+        "Groups": [],
+        "Layout": {
+          "IsUsed": false,
+          "Height": 0,
+          "Web": 1.6,
+          "Sections": []
+        }
+      }
+    }
+  ]
+}

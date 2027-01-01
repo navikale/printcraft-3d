@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>11.0</LangVersion>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+    <ProjectReference Include="..\..\PrintCraft3D.Core\PrintCraft3D.Core.csproj" />
+    <ProjectReference Include="..\..\PrintCraft3D.ShapeTracer.Core\PrintCraft3D.ShapeTracer.Core.csproj" />
+    <Compile Include="..\PrintCraft3D.StackableBins.Tests\Probe.cs" Link="Probe.cs" />
+    <Using Include="Xunit" />
+    <Using Include="System.Collections.Generic.List&lt;(double X, double Y)&gt;" Alias="Outline" />
+    <Using Include="PrintCraft3D.Geometry" />
+    <Using Include="PrintCraft3D.ShapeTracer.Domain" />
+    <Using Include="PrintCraft3D.ShapeTracer.Geometry" />
+    <Using Include="PrintCraft3D.ShapeTracer.Imaging" />
+    <Using Include="PrintCraft3D.ShapeTracer.Shapes" />
+  </ItemGroup>
+
+</Project>
