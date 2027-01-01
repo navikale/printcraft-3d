@@ -5,7 +5,7 @@ using Microsoft.Win32;
 
 namespace PrintCraft3D.Shell;
 
-/// <param name="Id">Name of the file in <c>Themes/</c> with the colors.</param>
+/// <param name="Id">Name of the file in <c>Themes/</c> with the colors, and shapes if it has its own.</param>
 public sealed record AppTheme(string Id, string Name, bool IsDark);
 
 /// <summary>Colors the app and all tools. The choice is remembered for the next start.</summary>
@@ -14,7 +14,7 @@ public sealed class AppThemes
     /// <summary>The choice to be light or dark like the apps of Windows.</summary>
     public const string FollowWindows = "Windows";
 
-    public static readonly IReadOnlyList<AppTheme> All = new AppTheme[] { new("Midnight", "Midnight", true), new("Dark", "Dark", true), new("Light", "Light", false) };
+    public static readonly IReadOnlyList<AppTheme> All = new AppTheme[] { new("Midnight", "Midnight", true), new("Gothic", "Gothic", true), new("Dark", "Dark", true), new("Light", "Light", false) };
 
     readonly Application app;
     readonly string path;
@@ -25,7 +25,8 @@ public sealed class AppThemes
     public AppThemes(Application app, string path)
     {
         (this.app, this.path) = (app, path);
-        colors = app.Resources.MergedDictionaries[0];
+        // The last one, so that a theme can replace shapes of Theme.xaml.
+        colors = app.Resources.MergedDictionaries[^1];
         Choice = Load();
         Apply();
         SystemEvents.UserPreferenceChanged += OnPreferenceChanged;

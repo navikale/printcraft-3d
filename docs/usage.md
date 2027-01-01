@@ -26,7 +26,7 @@ What each tool can do is in [Built-in tools](tools.md).
 - **Sections**: the first panel of every tool holds the whole design: ready-made sets, arrangement, size, shape, walls, joints, base ring and printer. The others belong to the selected item: its own look, its lid and its insert. Click a title to open or close a section. The app remembers which are open. A right-click on a panel, or its menu, has **Expand all** and **Collapse all**.
 - **Fields**: names are at the left and values at the right, with the unit in the field. Drag a name to the left or right to change its number, ten times as fast with Shift. Rest the pointer on the ⓘ in a title to read about the section. Short fields share a line, so a wider panel is a shorter one.
 - Closed panels come back from the **View** menu, which can also reset the layout. The layout of each tool is remembered.
-- **Themes**: choose Midnight, Dark or Light under **View > Theme**, or let the app follow Windows.
+- **Themes**: choose Midnight, Gothic, Dark or Light under **View > Theme**, or let the app follow Windows. Gothic has raised cards and buttons, and switches in black and blood red, with the same layout as the others.
 
 ## Files and tabs
 

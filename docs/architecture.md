@@ -36,7 +36,7 @@ Dependencies point downwards only: a tool refers to the SDK and the core, never 
 | `Tests/PrintCraft3D.StackableBins.Tests/` | Tests that bins are printable and fit each other, and of the session. |
 | `Tests/PrintCraft3D.DrawerOrganizer.Tests/` | Tests of outlines, layouts, meshes and outline import. Run them with `dotnet test`. |
 
-`Theme.xaml` in the WPF app holds type, control sizes, and motion for the app and all tools. The colors are in one file per theme in `Themes/`, all with the same keys. Refer to them with `DynamicResource` or `SetResourceReference`, so they change with the theme. To add a theme, add its file and list it in `AppThemes`.
+`Theme.xaml` in the WPF app holds type, control sizes, and motion for the app and all tools. The colors are in one file per theme in `Themes/`, all with the same keys. Refer to them with `DynamicResource` or `SetResourceReference`, so they change with the theme. The theme is loaded after `Theme.xaml`, so it can also replace the shapes there, such as `ControlRadius` or `CheckBoxTemplate`; `Gothic.xaml` does. To add a theme, add its file and list it in `AppThemes`.
 
 ## Extending the drawer organizer
 

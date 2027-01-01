@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+- **Gothic**, a new theme under **View > Theme**: black with blood red, raised cards and buttons, and switches. The layout stays as compact as in the other themes.
+
 ## [1.0.0]
 
 The first public release.
