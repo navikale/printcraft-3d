@@ -1,0 +1,263 @@
+{
+  "Name": "fold-out-toolbox",
+  "Frame": {
+    "Width": 220,
+    "Depth": 160,
+    "CornerRadius": 6,
+    "Wall": 2,
+    "Floor": 2,
+    "FootHeight": 4,
+    "Clearance": 0.3,
+    "LipWidth": 1.2,
+    "LipHeight": 3,
+    "Latches": "None",
+    "LatchKind": "SpringArm",
+    "LatchesPerSide": 1,
+    "LatchWidth": 18,
+    "SideJoint": "None"
+  },
+  "IsStepped": false,
+  "Step": 0,
+  "Drawers": {
+    "IsUsed": false,
+    "RibWidth": 4,
+    "Knob": "Ball",
+    "KnobSize": 20,
+    "Clearance": 0.5
+  },
+  "FoldOut": {
+    "IsUsed": true,
+    "HasHandle": true
+  },
+  "Printer": {
+    "Width": 256,
+    "Depth": 256,
+    "Height": 256
+  },
+  "Bins": [
+    {
+      "Name": "Base",
+      "Height": 75,
+      "Openings": [],
+      "Front": {
+        "IsUsed": false,
+        "Height": 35,
+        "Reach": 45,
+        "Extension": 12
+      },
+      "Perforation": {
+        "Walls": "None",
+        "Floor": false,
+        "Pattern": "Hexagon",
+        "Size": 6,
+        "Web": 2.4
+      },
+      "Label": {
+        "Style": "RaisedText",
+        "HasLooseLetters": false,
+        "IsStraight": false,
+        "Wall": "Front",
+        "Text": "TOOLS",
+        "Width": 90,
+        "Height": 18
+      },
+      "Partitions": [],
+      "Slots": {
+        "Layout": "None",
+        "Pitch": 20,
+        "DividerThickness": 1.6,
+        "Dividers": 2,
+        "DividerHeight": 0
+      },
+      "Ribs": {
+        "PerWall": 0,
+        "Width": 3,
+        "Depth": 1.2
+      },
+      "Insert": {
+        "IsUsed": false,
+        "Height": 0,
+        "Web": 1.6,
+        "Sections": []
+      },
+      "Lid": {
+        "Style": "None",
+        "Thickness": 2,
+        "IsVented": false,
+        "CoversFront": true,
+        "IsHinged": false,
+        "HingedThickness": 2,
+        "IsHingedVented": false
+      },
+      "ScoopRadius": 0,
+      "HasLatchArms": true,
+      "HasPrintSupports": false
+    },
+    {
+      "Name": "Front tray",
+      "Height": 40,
+      "Openings": [],
+      "Front": {
+        "IsUsed": false,
+        "Height": 35,
+        "Reach": 45,
+        "Extension": 12
+      },
+      "Perforation": {
+        "Walls": "None",
+        "Floor": false,
+        "Pattern": "Hexagon",
+        "Size": 6,
+        "Web": 2.4
+      },
+      "Label": {
+        "Style": "None",
+        "HasLooseLetters": false,
+        "IsStraight": false,
+        "Wall": "Front",
+        "Text": "",
+        "Width": 70,
+        "Height": 16
+      },
+      "Partitions": [
+        {
+          "Run": "FrontToBack",
+          "Position": 43.2,
+          "Thickness": 1.6,
+          "Height": 0
+        },
+        {
+          "Run": "FrontToBack",
+          "Position": 86.4,
+          "Thickness": 1.6,
+          "Height": 0
+        },
+        {
+          "Run": "FrontToBack",
+          "Position": 129.6,
+          "Thickness": 1.6,
+          "Height": 0
+        },
+        {
+          "Run": "FrontToBack",
+          "Position": 172.8,
+          "Thickness": 1.6,
+          "Height": 0
+        }
+      ],
+      "Slots": {
+        "Layout": "None",
+        "Pitch": 20,
+        "DividerThickness": 1.6,
+        "Dividers": 2,
+        "DividerHeight": 0
+      },
+      "Ribs": {
+        "PerWall": 0,
+        "Width": 3,
+        "Depth": 1.2
+      },
+      "Insert": {
+        "IsUsed": false,
+        "Height": 0,
+        "Web": 1.6,
+        "Sections": []
+      },
+      "Lid": {
+        "Style": "None",
+        "Thickness": 2,
+        "IsVented": false,
+        "CoversFront": true,
+        "IsHinged": false,
+        "HingedThickness": 2,
+        "IsHingedVented": false
+      },
+      "ScoopRadius": 0,
+      "HasLatchArms": true,
+      "HasPrintSupports": false
+    },
+    {
+      "Name": "Back tray",
+      "Height": 40,
+      "Openings": [],
+      "Front": {
+        "IsUsed": false,
+        "Height": 35,
+        "Reach": 45,
+        "Extension": 12
+      },
+      "Perforation": {
+        "Walls": "None",
+        "Floor": false,
+        "Pattern": "Hexagon",
+        "Size": 6,
+        "Web": 2.4
+      },
+      "Label": {
+        "Style": "None",
+        "HasLooseLetters": false,
+        "IsStraight": false,
+        "Wall": "Front",
+        "Text": "",
+        "Width": 70,
+        "Height": 16
+      },
+      "Partitions": [
+        {
+          "Run": "FrontToBack",
+          "Position": 43.2,
+          "Thickness": 1.6,
+          "Height": 0
+        },
+        {
+          "Run": "FrontToBack",
+          "Position": 86.4,
+          "Thickness": 1.6,
+          "Height": 0
+        },
+        {
+          "Run": "FrontToBack",
+          "Position": 129.6,
+          "Thickness": 1.6,
+          "Height": 0
+        },
+        {
+          "Run": "FrontToBack",
+          "Position": 172.8,
+          "Thickness": 1.6,
+          "Height": 0
+        }
+      ],
+      "Slots": {
+        "Layout": "None",
+        "Pitch": 20,
+        "DividerThickness": 1.6,
+        "Dividers": 2,
+        "DividerHeight": 0
+      },
+      "Ribs": {
+        "PerWall": 0,
+        "Width": 3,
+        "Depth": 1.2
+      },
+      "Insert": {
+        "IsUsed": false,
+        "Height": 0,
+        "Web": 1.6,
+        "Sections": []
+      },
+      "Lid": {
+        "Style": "None",
+        "Thickness": 2,
+        "IsVented": false,
+        "CoversFront": true,
+        "IsHinged": false,
+        "HingedThickness": 2,
+        "IsHingedVented": false
+      },
+      "ScoopRadius": 0,
+      "HasLatchArms": true,
+      "HasPrintSupports": false
+    }
+  ]
+}

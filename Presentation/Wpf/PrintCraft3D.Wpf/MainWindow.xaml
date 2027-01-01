@@ -1,0 +1,79 @@
+<Window x:Class="PrintCraft3D.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:shell="clr-namespace:PrintCraft3D.Shell"
+        Title="PrintCraft-3D" Icon="PrintCraft-3D.ico" Style="{StaticResource WindowText}" Background="{DynamicResource WindowSurface}" Width="1500" Height="940" MinWidth="1100" MinHeight="700" WindowStartupLocation="CenterScreen" AllowDrop="True">
+  <!-- The title bar is part of the content; its free places still move the window. -->
+  <WindowChrome.WindowChrome>
+    <WindowChrome CaptionHeight="31" ResizeBorderThickness="5" GlassFrameThickness="0,0,0,1" CornerRadius="0" UseAeroCaptionButtons="False"/>
+  </WindowChrome.WindowChrome>
+  <DockPanel x:Name="Root">
+    <DockPanel DockPanel.Dock="Top" Background="{DynamicResource RailSurface}" Height="36">
+      <Path Style="{StaticResource Icon}" Data="M12,1 L22,7 22,17 12,23 2,17 2,7 Z M12,12 L12,23 M2,7 L12,12 22,7" Stroke="{DynamicResource Accent}" Margin="12,0,8,0"/>
+      <TextBlock Text="PrintCraft-3D" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,8,0">
+        <TextBlock.Style>
+          <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource Text}"/>
+            <Style.Triggers><DataTrigger Binding="{Binding IsActive,RelativeSource={RelativeSource AncestorType=Window}}" Value="False"><Setter Property="Foreground" Value="{DynamicResource MutedText}"/></DataTrigger></Style.Triggers>
+          </Style>
+        </TextBlock.Style>
+      </TextBlock>
+      <Menu x:Name="MenuBar" VerticalAlignment="Center" WindowChrome.IsHitTestVisibleInChrome="True"/>
+      <Border Style="{StaticResource ToolbarSeparator}"/>
+      <shell:WindowButtons x:Name="Buttons" DockPanel.Dock="Right" WindowChrome.IsHitTestVisibleInChrome="True"/>
+      <!-- The margin leaves a place to drag the window, however many tabs there are. -->
+      <shell:TabStrip x:Name="Tabs" Margin="0,0,60,0" WindowChrome.IsHitTestVisibleInChrome="True"/>
+    </DockPanel>
+    <Border DockPanel.Dock="Top" Background="{DynamicResource RailSurface}" BorderBrush="{DynamicResource Edge}" BorderThickness="0,0,0,1" Padding="6,0" Height="35">
+      <DockPanel LastChildFill="False">
+        <Border DockPanel.Dock="Right" Style="{StaticResource SegmentGroup}" VerticalAlignment="Center" ToolTip="Display units">
+          <StackPanel Orientation="Horizontal">
+            <Button x:Name="UnitInchesButton" Style="{StaticResource SegmentButton}" Content="inch"/>
+            <Button x:Name="UnitMillimetersButton" Style="{StaticResource SegmentButton}" Content="mm"/>
+          </StackPanel>
+        </Border>
+        <Button x:Name="NewButton" Style="{StaticResource ToolbarButton}" ToolTip="New (Ctrl+N)" AutomationProperties.Name="New"><Path Style="{StaticResource Icon}" Data="M14,3 H5 V21 H19 V8 Z M14,3 V8 H19 M12,11 V17 M9,14 H15"/></Button>
+        <Button x:Name="OpenButton" Style="{StaticResource ToolbarButton}" ToolTip="Open files (Ctrl+O)" AutomationProperties.Name="Open files"><Path Style="{StaticResource Icon}" Data="M3,19 V5 H9 L11,8 H19 V11 M3,19 L7,11 H22 L18,19 Z"/></Button>
+        <ContentControl x:Name="HeaderHost" Focusable="False" VerticalAlignment="Center"/>
+      </DockPanel>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Background="{DynamicResource StatusSurface}" Height="24">
+      <DockPanel>
+        <TextBlock x:Name="DocumentPathText" Foreground="{DynamicResource OnStatus}" DockPanel.Dock="Right" FontSize="12" VerticalAlignment="Center" Margin="12,0" MaxWidth="600" TextTrimming="CharacterEllipsis"/>
+        <TextBlock x:Name="StatusText" Foreground="{DynamicResource OnStatus}" FontSize="12" VerticalAlignment="Center" Margin="12,0" TextTrimming="CharacterEllipsis" AutomationProperties.LiveSetting="Polite"/>
+      </DockPanel>
+    </Border>
+    <Grid>
+      <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+      <!-- One narrow strip: the tools, and below them the panels that are hidden at this side. -->
+      <Border Background="{DynamicResource RailSurface}" BorderBrush="{DynamicResource Edge}" BorderThickness="0,0,1,0" Padding="4">
+        <DockPanel>
+          <Button x:Name="ToolsButton" DockPanel.Dock="Bottom" Style="{StaticResource RailIconButton}" ToolTip="Add, open, or remove tools" AutomationProperties.Name="Tools">
+            <Path Style="{StaticResource Icon}" Width="18" Height="18" Data="M3,3 H10 V10 H3 Z M14,3 H21 V10 H14 Z M3,14 H10 V21 H3 Z M17.5,14 V21 M14,17.5 H21"/>
+          </Button>
+          <ScrollViewer VerticalScrollBarVisibility="Hidden" Focusable="False">
+            <StackPanel>
+              <StackPanel x:Name="ToolButtons"/>
+              <ContentControl x:Name="RailHost" Focusable="False"/>
+              <ContentControl x:Name="LeftStripHost" Focusable="False" Margin="0,8,0,0"/>
+            </StackPanel>
+          </ScrollViewer>
+        </DockPanel>
+      </Border>
+      <shell:DockArea x:Name="Docks" Grid.Column="1">
+        <shell:DockArea.Document>
+          <Grid>
+            <ContentControl x:Name="WorkspaceHost" Focusable="False"/>
+            <StackPanel x:Name="EmptyState" Width="340" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed">
+              <TextBlock Text="No tool is open" Style="{StaticResource PageTitle}" HorizontalAlignment="Center"/>
+              <TextBlock Text="Choose a tool on the left, or open a file." Style="{StaticResource Caption}" TextAlignment="Center" Margin="0,8,0,16"/>
+              <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button x:Name="EmptyOpenButton" Style="{StaticResource PrimaryButton}" Content="Open files…"/>
+                <Button x:Name="EmptyToolsButton" Content="Manage tools" Margin="8,0,0,0"/>
+              </StackPanel>
+            </StackPanel>
+          </Grid>
+        </shell:DockArea.Document>
+      </shell:DockArea>
+
+      <shell:ToolsPanel x:Name="ToolsPanel" Grid.Column="1" Visibility="Collapsed"/>
+    </Grid>
+  </DockPanel>
+</Window>

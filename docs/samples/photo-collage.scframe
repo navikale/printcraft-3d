@@ -1,0 +1,71 @@
+{
+  "Name": "photo-collage",
+  "HasSideKeys": false,
+  "Printer": {
+    "Width": 256,
+    "Depth": 256,
+    "Height": 256
+  },
+  "Frames": [
+    {
+      "Name": "Collage",
+      "Shape": "Rectangle",
+      "Sides": 6,
+      "Width": 254,
+      "Height": 203,
+      "ContentRadius": 0,
+      "Face": 20,
+      "Lip": 4,
+      "Depth": 14,
+      "CornerRadius": 3,
+      "Profile": "Flat",
+      "ProfileDepth": 4,
+      "Bevel": 1,
+      "Pattern": {
+        "Kind": "None",
+        "Size": 8,
+        "Gap": 2,
+        "Depth": 0.8,
+        "IsRaised": true,
+        "Bottom": 1,
+        "Top": 1,
+        "Faces": "Around"
+      },
+      "Content": "Picture",
+      "Clearance": 0.4,
+      "ContentThickness": 0.5,
+      "Glass": 2,
+      "Space": 0,
+      "Back": "Plate",
+      "BackThickness": 3,
+      "Hold": "Buttons",
+      "Behind": 0,
+      "Cable": "None",
+      "CableWidth": 10,
+      "CanvasGap": 5,
+      "Mat": {
+        "IsUsed": true,
+        "Thickness": 1.6,
+        "Columns": 2,
+        "Rows": 2,
+        "Margin": 14,
+        "Gap": 12,
+        "Window": "Rectangle"
+      },
+      "Marks": "Quarters",
+      "MarkHeight": 16,
+      "ShaftHole": 8,
+      "SignText": "12",
+      "SignLine": "",
+      "Mount": "Magnets",
+      "Magnets": 4,
+      "MagnetDiameter": 6,
+      "MagnetThickness": 2,
+      "Lean": 10,
+      "Label": "FAMILY",
+      "LabelHeight": 9,
+      "HasLooseLetters": true,
+      "Pieces": 0
+    }
+  ]
+}

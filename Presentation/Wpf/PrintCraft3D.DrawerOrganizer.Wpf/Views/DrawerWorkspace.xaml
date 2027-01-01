@@ -1,0 +1,205 @@
+<!-- Parsed at runtime by ViewParts. Each view binds the named elements it needs. Styles come from the host's Theme.xaml. -->
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- The part of the toolbar that belongs to this tool. -->
+  <StackPanel x:Name="HeaderPart" Orientation="Horizontal">
+    <Button x:Name="SaveButton" Style="{StaticResource ToolbarButton}" ToolTip="Save (Ctrl+S)" AutomationProperties.Name="Save"><Path Style="{StaticResource Icon}" Data="M4,4 H16 L20,8 V20 H4 Z M8,4 V9 H15 V4 M7,20 V13 H17 V20"/></Button>
+    <Border Style="{StaticResource ToolbarSeparator}"/>
+    <Button x:Name="UndoButton" Style="{StaticResource ToolbarButton}" ToolTip="Undo (Ctrl+Z)" AutomationProperties.Name="Undo" ><Path Style="{StaticResource Icon}" Data="M4,9 H14 A5.5,5.5 0 0 1 14,20 H9 M8,4.5 L3.5,9 8,13.5"/></Button>
+    <Button x:Name="RedoButton" Style="{StaticResource ToolbarButton}" ToolTip="Redo (Ctrl+Y)" AutomationProperties.Name="Redo" ><Path Style="{StaticResource Icon}" Data="M20,9 H10 A5.5,5.5 0 0 0 10,20 H15 M16,4.5 L20.5,9 16,13.5"/></Button>
+    <Border Style="{StaticResource ToolbarSeparator}"/>
+    <Button x:Name="AddBinButton" Style="{StaticResource ToolbarTextButton}" ToolTip="Add bin" AutomationProperties.Name="Add bin"><StackPanel Orientation="Horizontal"><Path Style="{StaticResource Icon}" Width="12" Height="12" Data="M12,4 V20 M4,12 H20" Margin="0,0,6,0"/><TextBlock Text="Add bin"/></StackPanel></Button>
+    <Border Style="{StaticResource ToolbarSeparator}"/>
+    <ComboBox x:Name="PreviewResizeModeBox" Width="128" AutomationProperties.Name="Resize" ToolTip="Choose whether resizing moves only this bin or shares its divider with a neighbor"><ComboBoxItem Content="Resize bin only"/><ComboBoxItem Content="Resize shared"/></ComboBox>
+    <Border Style="{StaticResource ToolbarSeparator}"/>
+    <Border Style="{StaticResource SegmentGroup}">
+      <StackPanel Orientation="Horizontal">
+        <Button x:Name="View3DButton" Style="{StaticResource SegmentButton}" Content="3D view" ToolTip="3D perspective view"/>
+        <Button x:Name="ExplodedButton" Style="{StaticResource SegmentButton}" Content="Exploded" ToolTip="Bins, lids, inserts and other loose parts pulled apart"/>
+        <Button x:Name="TopViewButton" Style="{StaticResource SegmentButton}" Content="Top view" ToolTip="Top view"/>
+      </StackPanel>
+    </Border>
+    <Border Style="{StaticResource ToolbarSeparator}"/>
+    <CheckBox x:Name="OnlySelectedCheck" Content="Selected only" VerticalAlignment="Center" Margin="0,0,10,0" ToolTip="Hide all bins that are not selected"/>
+    <CheckBox x:Name="ShowLidsCheck" Content="Show lids" IsChecked="True" VerticalAlignment="Center" Margin="0,0,8,0" ToolTip="Turn off to look into bins with a lid in the 3D view"/>
+    <Button x:Name="ZoomOutButton" Style="{StaticResource ToolbarButton}" ToolTip="Zoom out" AutomationProperties.Name="Zoom out"><Path Style="{StaticResource Icon}" Data="M4,12 H20 M12,12 H12"/></Button>
+    <Button x:Name="ZoomInButton" Style="{StaticResource ToolbarButton}" ToolTip="Zoom in" AutomationProperties.Name="Zoom in"><Path Style="{StaticResource Icon}" Data="M12,4 V20 M4,12 H20"/></Button>
+    <Button x:Name="FitViewButton" Style="{StaticResource ToolbarTextButton}" Content="Fit view"/>
+  </StackPanel>
+
+  <!-- Docked panels. -->
+  <StackPanel x:Name="DrawerPane">
+    <StackPanel x:Name="ReadyMadeHost"/>
+    <Expander Header="Arrangement" Style="{StaticResource Section}">
+      <StackPanel>
+        <UniformGrid Columns="2">
+          <StackPanel Style="{StaticResource FieldLeft}"><TextBlock Style="{StaticResource FieldLabel}" Text="Rows"/><TextBox x:Name="RowsBox"/></StackPanel>
+          <StackPanel Style="{StaticResource FieldRight}"><TextBlock Style="{StaticResource FieldLabel}" Text="Columns"/><TextBox x:Name="ColsBox"/></StackPanel>
+        </UniformGrid>
+        <CheckBox x:Name="TrimGridCheck" Content="Cut bins to fit the drawer's outline" IsChecked="True" Margin="0,0,0,10" ToolTip="Turn off to leave out every grid cell that does not fit as a whole"/>
+        <Button x:Name="GridButton" Content="Apply grid layout" Margin="0,0,0,10" ToolTip="Replaces all bins"/>
+        <TextBlock x:Name="GapLabel" Style="{StaticResource FieldLabel}"/>
+        <TextBox x:Name="GapBox" Margin="0,0,0,10"/>
+        <CheckBox x:Name="SnapCheck" Content="Snap to neighboring edges" IsChecked="True" Margin="0,0,0,10"/>
+      </StackPanel>
+    </Expander>
+    <Expander Header="Size" Style="{StaticResource Section}">
+      <StackPanel>
+        <UniformGrid Columns="2">
+          <StackPanel Style="{StaticResource FieldLeft}"><TextBlock x:Name="DrawerWidthLabel" Style="{StaticResource FieldLabel}" /><TextBox x:Name="DrawerWidthBox"/></StackPanel>
+          <StackPanel Style="{StaticResource FieldRight}"><TextBlock x:Name="DrawerDepthLabel" Style="{StaticResource FieldLabel}" /><TextBox x:Name="DrawerDepthBox"/></StackPanel>
+        </UniformGrid>
+        <TextBlock Text="Inside. The height is set for each bin." Style="{StaticResource Caption}" Margin="0,0,0,10"/>
+      </StackPanel>
+    </Expander>
+    <ContentControl x:Name="DrawerShapeHost" Focusable="False"/>
+    <Expander Header="Blocked areas" Style="{StaticResource Section}">
+      <StackPanel>
+        <TextBlock Text="Screws, posts or rails that bins must keep free." Style="{StaticResource Caption}" Margin="0,0,0,10"/>
+        <UniformGrid Columns="2" Margin="0,0,0,10">
+          <Button x:Name="AddBlockedRectangleButton" Content="Add rectangle" Margin="0,0,5,0"/>
+          <Button x:Name="AddBlockedCircleButton" Content="Add circle" Margin="5,0,0,0"/>
+        </UniformGrid>
+        <StackPanel x:Name="BlockedFields">
+          <ComboBox x:Name="BlockedPicker" Margin="0,0,0,10" AutomationProperties.Name="Blocked area"/>
+          <UniformGrid Columns="2">
+            <StackPanel Style="{StaticResource FieldLeft}"><TextBlock x:Name="BlockedXLabel" Style="{StaticResource FieldLabel}"/><TextBox x:Name="BlockedXBox"/></StackPanel>
+            <StackPanel Style="{StaticResource FieldRight}"><TextBlock x:Name="BlockedYLabel" Style="{StaticResource FieldLabel}"/><TextBox x:Name="BlockedYBox"/></StackPanel>
+          </UniformGrid>
+          <UniformGrid Columns="2">
+            <StackPanel Style="{StaticResource FieldLeft}"><TextBlock x:Name="BlockedWidthLabel" Style="{StaticResource FieldLabel}"/><TextBox x:Name="BlockedWidthBox"/></StackPanel>
+            <StackPanel Style="{StaticResource FieldRight}"><TextBlock x:Name="BlockedDepthLabel" Style="{StaticResource FieldLabel}"/><TextBox x:Name="BlockedDepthBox"/></StackPanel>
+          </UniformGrid>
+          <TextBlock x:Name="BlockedClearanceLabel" Style="{StaticResource FieldLabel}"/>
+          <TextBox x:Name="BlockedClearanceBox" Margin="0,0,0,10"/>
+          <Button x:Name="DeleteBlockedButton" Content="Delete blocked area" Foreground="{DynamicResource DangerText}"/>
+        </StackPanel>
+      </StackPanel>
+    </Expander>
+    <Expander Header="Walls and floor" Style="{StaticResource Section}">
+      <StackPanel>
+        <UniformGrid Columns="2">
+          <StackPanel Style="{StaticResource FieldLeft}"><TextBlock x:Name="WallLabel" Style="{StaticResource FieldLabel}" /><TextBox x:Name="WallBox"/></StackPanel>
+          <StackPanel Style="{StaticResource FieldRight}"><TextBlock x:Name="FloorLabel" Style="{StaticResource FieldLabel}" /><TextBox x:Name="FloorBox"/></StackPanel>
+        </UniformGrid>
+        <TextBlock x:Name="RadiusLabel" Style="{StaticResource FieldLabel}" /><TextBox x:Name="RadiusBox"/>
+      </StackPanel>
+    </Expander>
+    <Expander Header="Fit allowances" Style="{StaticResource Section}">
+      <StackPanel>
+        <CheckBox x:Name="ClearanceSameCheck" Content="Same clearance on all sides" IsChecked="True" Margin="0,0,0,10"/>
+        <UniformGrid Columns="2">
+          <StackPanel Style="{StaticResource FieldLeft}"><TextBlock x:Name="ClearanceLeftLabel" Style="{StaticResource FieldLabel}" /><TextBox x:Name="ClearanceLeftBox"/></StackPanel>
+          <StackPanel Style="{StaticResource FieldRight}"><TextBlock x:Name="ClearanceRightLabel" Style="{StaticResource FieldLabel}" /><TextBox x:Name="ClearanceRightBox"/></StackPanel>
+        </UniformGrid>
+        <UniformGrid Columns="2">
+          <StackPanel Style="{StaticResource FieldLeft}"><TextBlock x:Name="ClearanceFrontLabel" Style="{StaticResource FieldLabel}" /><TextBox x:Name="ClearanceFrontBox"/></StackPanel>
+          <StackPanel Style="{StaticResource FieldRight}"><TextBlock x:Name="ClearanceBackLabel" Style="{StaticResource FieldLabel}" /><TextBox x:Name="ClearanceBackBox"/></StackPanel>
+        </UniformGrid>
+        <TextBlock Text="Applied to the printable footprint." Style="{StaticResource Caption}" Margin="0,0,0,10"/>
+        <Button x:Name="RepairFitButton" Content="Repair fit" ToolTip="Repair bin spacing, drawer clearances, and small alignment errors for all bins"/>
+      </StackPanel>
+    </Expander>
+    <StackPanel x:Name="JointHost"/>
+  </StackPanel>
+
+  <StackPanel x:Name="BinsPane">
+    <Expander Header="Bins" Tag="Fixed" IsExpanded="True" Style="{StaticResource Section}">
+      <StackPanel>
+        <ComboBox x:Name="BinPicker" Margin="0,0,0,10" AutomationProperties.Name="Selected bin"/>
+        <UniformGrid Columns="6" HorizontalAlignment="Left" Margin="0,0,0,10">
+          <Button x:Name="ApplySizeButton" Style="{StaticResource ActionButton}" ToolTip="Apply bin size and position" AutomationProperties.Name="Apply bin dimensions" ><Path Style="{StaticResource Icon}" Data="M5,12 L10,17 20,6"/></Button>
+          <Button x:Name="DeleteBinButton" Style="{StaticResource ActionButton}" ToolTip="Delete selected bin" AutomationProperties.Name="Delete bin" Foreground="{DynamicResource DangerText}"><Path Style="{StaticResource Icon}" Data="M4,7 H20 M9,7 V4 H15 V7 M7,7 L8,21 H16 L17,7 M10,11 V17 M14,11 V17"/></Button>
+          <Button x:Name="MergeBinButton" Style="{StaticResource ActionButton}" ToolTip="Merge selected bins" AutomationProperties.Name="Merge selected bins" IsEnabled="False"><Path Style="{StaticResource Icon}" Data="M4,6 H11 Q13,6 13,8 V16 Q13,18 15,18 H20 M16,14 L20,18 16,22 M4,18 H9"/></Button>
+          <Button x:Name="SplitVerticalButton" Style="{StaticResource ActionButton}" ToolTip="Split selected bin into two side-by-side bins" AutomationProperties.Name="Split bin vertically" ><Path Style="{StaticResource Icon}" Data="M3,3 H21 V21 H3 Z M12,3 V21"/></Button>
+          <Button x:Name="SplitHorizontalButton" Style="{StaticResource ActionButton}" ToolTip="Split selected bin into two front and back bins" AutomationProperties.Name="Split bin horizontally" ><Path Style="{StaticResource Icon}" Data="M3,3 H21 V21 H3 Z M3,12 H21"/></Button>
+          <Button x:Name="ExportStlButton" Style="{StaticResource ActionButton}" ToolTip="Download selected bin STL" AutomationProperties.Name="Download bin STL" ><Path Style="{StaticResource Icon}" Data="M12,3 V16 M7,11 L12,16 17,11 M4,20 H20"/></Button>
+        </UniformGrid>
+        <TextBlock x:Name="SelectionSummaryText" Style="{StaticResource Caption}"/>
+      </StackPanel>
+    </Expander>
+    <Expander Header="Size" Style="{StaticResource Section}">
+      <StackPanel>
+        <TextBlock Text="Sizes are" Style="{StaticResource FieldLabel}"/>
+        <ComboBox x:Name="BinSizeModePicker" Margin="0,0,0,10" ToolTip="Choose whether width and depth mean the usable inside dimensions or the overall outside dimensions including both walls"><ComboBoxItem Content="Inside space"/><ComboBoxItem Content="Overall size (including walls)"/></ComboBox>
+        <UniformGrid Columns="2">
+          <StackPanel Style="{StaticResource FieldLeft}"><TextBlock x:Name="BinWidthLabel" Style="{StaticResource FieldLabel}" /><TextBox x:Name="BinWidthBox"/></StackPanel>
+          <StackPanel Style="{StaticResource FieldRight}"><TextBlock x:Name="BinDepthLabel" Style="{StaticResource FieldLabel}" /><TextBox x:Name="BinDepthBox"/></StackPanel>
+        </UniformGrid>
+        <UniformGrid Columns="2">
+          <StackPanel Style="{StaticResource FieldLeft}"><TextBlock x:Name="BinXLabel" Style="{StaticResource FieldLabel}" /><TextBox x:Name="BinXBox"/></StackPanel>
+          <StackPanel Style="{StaticResource FieldRight}"><TextBlock x:Name="BinYLabel" Style="{StaticResource FieldLabel}" /><TextBox x:Name="BinYBox"/></StackPanel>
+        </UniformGrid>
+        <TextBlock x:Name="HeightLabel" Style="{StaticResource FieldLabel}"/>
+        <TextBox x:Name="HeightBox" Margin="0,0,0,10"/>
+        <TextBlock Text="Default height" Style="{StaticResource FieldLabel}"/>
+        <UniformGrid Columns="2" Margin="0,0,0,10">
+          <TextBox x:Name="DefaultHeightBox" Margin="0,0,5,0"/>
+          <Button x:Name="SetAllHeightButton" Content="Set all" Margin="5,0,0,0"/>
+        </UniformGrid>
+      </StackPanel>
+    </Expander>
+    <ContentControl x:Name="BinShapeHost" Focusable="False"/>
+    <Expander Header="Lip" Style="{StaticResource Section}">
+      <StackPanel>
+        <TextBlock Text="Direction" Style="{StaticResource FieldLabel}"/>
+        <ComboBox x:Name="LipPicker" Margin="0,0,0,10"><ComboBoxItem Content="Outside"/><ComboBoxItem Content="Inside"/></ComboBox>
+        <UniformGrid Columns="2">
+          <StackPanel Style="{StaticResource FieldLeft}"><TextBlock x:Name="LipWidthLabel" Style="{StaticResource FieldLabel}" /><TextBox x:Name="LipWidthBox"/></StackPanel>
+          <StackPanel Style="{StaticResource FieldRight}"><TextBlock x:Name="LipHeightLabel" Style="{StaticResource FieldLabel}" /><TextBox x:Name="LipHeightBox"/></StackPanel>
+        </UniformGrid>
+        <TextBlock Text="Contour walls" Style="{StaticResource FieldLabel}"/>
+        <UniformGrid Columns="2" Margin="0,2,0,6">
+          <CheckBox x:Name="LipFrontCheck" Content="Front wall" Margin="0,0,0,8"/><CheckBox x:Name="LipBackCheck" Content="Back wall" Margin="5,0,0,8"/>
+          <CheckBox x:Name="LipLeftCheck" Content="Left wall" Margin="0,0,0,8"/><CheckBox x:Name="LipRightCheck" Content="Right wall" Margin="5,0,0,8"/>
+        </UniformGrid>
+        <TextBlock Text="A curved or slanted wall gets the lip of the side it faces most." Style="{StaticResource Caption}" Margin="0,0,0,10"/>
+        <TextBlock Text="Apply to" Style="{StaticResource FieldLabel}"/>
+        <ComboBox x:Name="LipScopePicker" Margin="0,0,0,10"><ComboBoxItem Content="Selected bin(s)"/><ComboBoxItem Content="All bins"/></ComboBox>
+        <Button x:Name="ApplyLipButton" Content="Apply lip profile"/>
+      </StackPanel>
+    </Expander>
+    <Expander Header="Label" Style="{StaticResource Section}">
+      <StackPanel>
+        <TextBlock Text="Style" Style="{StaticResource FieldLabel}"/>
+        <ComboBox x:Name="LabelStylePicker" Margin="0,0,0,10" AutomationProperties.Name="Label style"><ComboBoxItem Content="None"/><ComboBoxItem Content="Printed insert on a shelf"/><ComboBoxItem Content="Raised text on a shelf"/></ComboBox>
+        <StackPanel x:Name="LabelFields">
+          <UniformGrid Columns="2">
+            <StackPanel Style="{StaticResource FieldLeft}"><TextBlock Style="{StaticResource FieldLabel}" Text="Text"/><TextBox x:Name="LabelTextBox" ToolTip="Leave empty to show the name of the bin" AutomationProperties.Name="Label text"/></StackPanel>
+            <StackPanel Style="{StaticResource FieldRight}"><TextBlock Style="{StaticResource FieldLabel}" Text="Wall"/><ComboBox x:Name="LabelWallPicker" AutomationProperties.Name="Label wall"><ComboBoxItem Content="Front"/><ComboBoxItem Content="Back"/><ComboBoxItem Content="Left"/><ComboBoxItem Content="Right"/></ComboBox></StackPanel>
+          </UniformGrid>
+          <UniformGrid Columns="2">
+            <StackPanel Style="{StaticResource FieldLeft}"><TextBlock x:Name="LabelPlateWidthLabel" Style="{StaticResource FieldLabel}"/><TextBox x:Name="LabelPlateWidthBox" AutomationProperties.Name="Label width"/></StackPanel>
+            <StackPanel Style="{StaticResource FieldRight}"><TextBlock x:Name="LabelPlateHeightLabel" Style="{StaticResource FieldLabel}"/><TextBox x:Name="LabelPlateHeightBox" AutomationProperties.Name="Label height"/></StackPanel>
+          </UniformGrid>
+          <CheckBox x:Name="LabelStraightCheck" Content="Straight label" ToolTip="Straight at a curved wall, instead of following its shape" Margin="0,0,0,10"/>
+          <CheckBox x:Name="LabelLooseCheck" Content="Print the letters separately" ToolTip="A part of its own to glue on, so it needs no supports and no change of filament" Margin="0,0,0,10"/>
+          <TextBlock Text="A shelf at the top of the wall holds the label, below the rim. Without a text, it shows the name of the bin." Style="{StaticResource Caption}" TextWrapping="Wrap" Margin="0,0,0,10"/>
+        </StackPanel>
+        <Button x:Name="LabelAllButton" Content="Same label style on all bins"/>
+      </StackPanel>
+    </Expander>
+  </StackPanel>
+
+  <Grid x:Name="WorkspaceGrid" Focusable="True" FocusVisualStyle="{x:Null}">
+    <DockPanel Background="{DynamicResource CanvasSurface}">
+      <DockPanel DockPanel.Dock="Top" Margin="12,7,12,6">
+        <StackPanel Margin="0,0,16,0">
+          <TextBlock x:Name="PreviewSelectionText" FontSize="13" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+          <WrapPanel Margin="0,3,0,0">
+            <TextBlock x:Name="DrawerSizeText" Style="{StaticResource Caption}" Margin="0,0,16,0"/>
+            <TextBlock x:Name="PreviewLipText" Style="{StaticResource Caption}"/>
+          </WrapPanel>
+        </StackPanel>
+      </DockPanel>
+      <Grid x:Name="PreviewSurface" ClipToBounds="True">
+        <Viewport3D x:Name="Viewport" ClipToBounds="True"/>
+        <Canvas x:Name="OrbitCanvas" Background="Transparent" Focusable="True" FocusVisualStyle="{x:Null}"/>
+        <Canvas x:Name="DimensionOverlay" IsHitTestVisible="False"/>
+        <Canvas x:Name="AxisOverlay" Width="96" Height="96" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="10" IsHitTestVisible="False"/>
+        <Canvas x:Name="TopCanvas" Background="{DynamicResource CanvasSurface}" Visibility="Collapsed" Focusable="True" FocusVisualStyle="{x:Null}"/>
+        <Border x:Name="OrbitHint" Style="{StaticResource HintChip}" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="110,0,16,12" IsHitTestVisible="False"><TextBlock Text="Drag handles, sizes, dividers or cells, Ctrl: no snapping  ·  Drag empty space to orbit  ·  Right-drag to pan  ·  Scroll to zoom" Style="{StaticResource Caption}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/></Border>
+      </Grid>
+    </DockPanel>
+  </Grid>
+</Grid>

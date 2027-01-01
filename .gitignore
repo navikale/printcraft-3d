@@ -1,0 +1,31 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+.vs/
+
+# Locally installed runtime plugins, not the folder of the core
+/Plugins/
+
+# User and IDE state
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Local projects, recovery sessions, and exported models
+*.scproj
+*.scstack
+*.sccan
+*.scbox
+*.sctrace
+*.sccut
+!docs/samples/*
+*.stl
+*.3mf
+*.dxf
+*.svg
+*.zip
+_restore.scproj
+
+# Files of a release
+/dist/

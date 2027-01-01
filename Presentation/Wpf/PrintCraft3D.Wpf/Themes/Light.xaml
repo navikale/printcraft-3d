@@ -1,0 +1,30 @@
+<!-- Colors of a theme. Every theme has the same keys; see Shell/AppThemes.cs. -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <SolidColorBrush x:Key="Text" Color="#1E1E1E"/>
+  <SolidColorBrush x:Key="MutedText" Color="#56606B"/>
+  <SolidColorBrush x:Key="Accent" Color="#0F6CBD"/>
+  <SolidColorBrush x:Key="OnAccent" Color="#FFFFFF"/>
+  <SolidColorBrush x:Key="DangerText" Color="#B3261E"/>
+  <SolidColorBrush x:Key="Edge" Color="#CDD3DA"/>
+  <SolidColorBrush x:Key="StrongEdge" Color="#8D98A4"/>
+  <SolidColorBrush x:Key="ControlSurface" Color="#ECEFF3"/>
+  <SolidColorBrush x:Key="FieldSurface" Color="#FFFFFF"/>
+  <SolidColorBrush x:Key="HoverSurface" Color="#1F0F6CBD"/>
+  <SolidColorBrush x:Key="PressedSurface" Color="#380F6CBD"/>
+  <SolidColorBrush x:Key="CardSurface" Color="#DFE4EA"/>
+  <SolidColorBrush x:Key="TabSurface" Color="#C3DCF2"/>
+  <SolidColorBrush x:Key="PanelSurface" Color="#F7F8FA"/>
+  <SolidColorBrush x:Key="RailSurface" Color="#E9ECF0"/>
+  <SolidColorBrush x:Key="CaptionSurface" Color="#DFE4EA"/>
+  <SolidColorBrush x:Key="StatusSurface" Color="#0F6CBD"/>
+  <SolidColorBrush x:Key="CanvasSurface" Color="#E1E7ED"/>
+  <SolidColorBrush x:Key="PopupSurface" Color="#FFFFFF"/>
+  <SolidColorBrush x:Key="ScrimSurface" Color="#66303840"/>
+  <SolidColorBrush x:Key="OnStatus" Color="#FFFFFF"/>
+  <SolidColorBrush x:Key="MeasureLine" Color="#1B6A96"/>
+  <SolidColorBrush x:Key="AxisX" Color="#C93636"/>
+  <SolidColorBrush x:Key="AxisY" Color="#2A8048"/>
+  <SolidColorBrush x:Key="AxisZ" Color="#2468C4"/>
+  <SolidColorBrush x:Key="GroundSurface" Color="#B9C4CF"/>
+  <LinearGradientBrush x:Key="WindowSurface" StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#F0F2F5" Offset="0"/><GradientStop Color="#F0F2F5" Offset=".55"/><GradientStop Color="#F0F2F5" Offset="1"/></LinearGradientBrush>
+</ResourceDictionary>

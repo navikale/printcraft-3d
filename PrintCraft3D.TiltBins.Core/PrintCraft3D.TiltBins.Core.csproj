@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Plain .NET on purpose: the tool works the same under any user interface. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>PrintCraft3D.TiltBins</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>11.0</LangVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The host supplies the core; a private copy would break type identity. -->
+    <ProjectReference Include="..\PrintCraft3D.Core\PrintCraft3D.Core.csproj" Private="false" />
+    <Using Include="System.Collections.Generic.List&lt;(double X, double Y)&gt;" Alias="Outline" />
+    <Using Include="PrintCraft3D.TiltBins.Domain" />
+  </ItemGroup>
+
+</Project>

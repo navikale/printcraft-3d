@@ -1,0 +1,71 @@
+{
+  "Name": "display-frame",
+  "HasSideKeys": false,
+  "Printer": {
+    "Width": 256,
+    "Depth": 256,
+    "Height": 256
+  },
+  "Frames": [
+    {
+      "Name": "Display",
+      "Shape": "Rectangle",
+      "Sides": 6,
+      "Width": 180,
+      "Height": 125,
+      "ContentRadius": 6,
+      "Face": 15,
+      "Lip": 5,
+      "Depth": 26,
+      "CornerRadius": 12,
+      "Profile": "Flat",
+      "ProfileDepth": 4,
+      "Bevel": 1,
+      "Pattern": {
+        "Kind": "None",
+        "Size": 8,
+        "Gap": 2,
+        "Depth": 0.8,
+        "IsRaised": true,
+        "Bottom": 1,
+        "Top": 1,
+        "Faces": "Around"
+      },
+      "Content": "Picture",
+      "Clearance": 0.4,
+      "ContentThickness": 8,
+      "Glass": 0,
+      "Space": 0,
+      "Back": "Plate",
+      "BackThickness": 2,
+      "Hold": "Snap",
+      "Behind": 6,
+      "Cable": "Bottom",
+      "CableWidth": 10,
+      "CanvasGap": 5,
+      "Mat": {
+        "IsUsed": false,
+        "Thickness": 1.6,
+        "Columns": 1,
+        "Rows": 1,
+        "Margin": 12,
+        "Gap": 8,
+        "Window": "Rectangle"
+      },
+      "Marks": "Quarters",
+      "MarkHeight": 16,
+      "ShaftHole": 8,
+      "SignText": "12",
+      "SignLine": "",
+      "Mount": "Stand",
+      "Magnets": 4,
+      "MagnetDiameter": 6,
+      "MagnetThickness": 2,
+      "Lean": 18,
+      "Label": "",
+      "LabelHeight": 9,
+      "HasLooseLetters": false,
+      "Pieces": 0
+    }
+  ]
+}
