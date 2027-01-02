@@ -25,6 +25,21 @@ public sealed record LidHinge
     public bool IsDeep { get; init; }
     /// <summary>The thickness to give for a deep lid. It puts the axle at the height of the seam.</summary>
     public const double DeepLid = Radius;
+    /// <summary>How far the axle is above the seam, for a deep lid in front of a wall. There, only a lid that turns at its upper edge can open, so arms of the wall reach up to it. 0 for an axle at the seam.</summary>
+    public double Raise { get; init; }
+    /// <summary>How far the edge around the top of such a lid is rounded.</summary>
+    public double Round { get; init; }
+    bool IsRaised => Raise > 0;
+    /// <summary>The most height of a lid with a raised axle, as a share of its depth. What reaches into the bin moves to the front first when the lid opens.</summary>
+    public const double MostRaised = .7;
+    /// <summary>What a lid with a raised axle needs as its height, without a rounded edge.</summary>
+    public const double LeastRaised = 2 * Radius + 2;
+    /// <summary>The height at which the axle is with its knuckles level with the top of a lid.</summary>
+    public static double RaiseOf(double top) => top - Radius;
+    /// <summary>How far what reaches down into the bin has to be away from the wall at its lower end, to come out as the lid turns.</summary>
+    /// <param name="down">How far it reaches down.</param>
+    /// <param name="depth">From the hinge to the other side.</param>
+    public double Slant(double down, double depth) => IsRaised ? down * (Up + down) / depth : 0;
 
     LidHinge(double lid, double axis, double wall, bool isInset) => (this.lid, this.axis, this.wall, this.isInset) = (Math.Max(LeastLid, lid), axis, wall, isInset);
 
@@ -36,15 +51,17 @@ public sealed record LidHinge
     /// <param name="inside">How far the wall and its lip reach into the bin.</param>
     public static LidHinge Inset(double lid, double wall, double inside) => new(lid, -inside - Gap - Radius, wall, true);
 
-    double Up => lid - Radius;
+    double Up => lid - Radius + Raise;
+    /// <summary>Height at which the knuckles of the wall begin to stand on their slope.</summary>
+    double Corner => Up - Raise - Flat;
     /// <summary>Place of the edge of the axle that is nearest to the wall.</summary>
     public double AxleEdge => axis + AxleHole;
     /// <summary>Where a lid with an inset hinge ends.</summary>
     public double LidEnd => axis - Radius - Gap;
     /// <summary>How far the hinge reaches down below the lid.</summary>
-    public double Below => isInset ? -wall / 2 - axis + Radius + Flat - Up : axis + Radius + Flat - Up + (Recede?.Invoke(Half) ?? 0);
+    public double Below => isInset ? -wall / 2 - axis + Radius + Flat - Up : axis + Radius - Corner + (Recede?.Invoke(Half) ?? 0);
     /// <summary>How far it reaches up from the seam on a deep lid.</summary>
-    public double Above => High + (Recede?.Invoke(LidHalf) ?? 0) + wall / 2;
+    public double Above => IsRaised ? LeastRaised : High + (Recede?.Invoke(LidHalf) ?? 0) + wall / 2;
     double High => Up + Flat + axis + Radius;
     /// <summary>How far it stands out from the wall.</summary>
     public double Reach => isInset ? 0 : axis + Radius;
@@ -80,6 +97,14 @@ public sealed record LidHinge
     {
         double left = axis - Radius, bottom = Up - Radius, root = (isInset ? LidEnd : 0) - 1;
         var outline = new Outline();
+        if (IsRaised)
+        {
+            // Level with the top, on which the lid is printed. It begins behind the rounded edge.
+            root = -Round - wall / 2 - 1;
+            outline.AddRange(new[] { (root, bottom), (axis + Flat, bottom), (axis + Radius, Up - Flat), (axis + Radius, Up + Flat), (axis + Flat, Up + Radius), (root, Up + Radius) });
+            Solids.Prism(mesh, outline, new[] { Axle(AxleHole) }, CurvedWall.Rooted(place, Recede), middle - LidHalf, middle + LidHalf);
+            return;
+        }
         if (bottom >= 0) outline.Add((root, bottom));
         else
         {
@@ -117,11 +142,16 @@ public sealed record LidHinge
             if (isInset) Solids.Prism(mesh, Strip(true), null, place, from, to);
             else
             {
-                double low = Up - Flat - axis - Radius, into = wall / 2;
+                double low = Corner - axis - Radius, into = wall / 2;
                 var rooted = CurvedWall.Rooted(place, Recede, low: low);
-                Solids.Prism(mesh, new() { (-into, low), (0, low), (axis + Radius, Up - Flat), (axis + Radius, Up + Flat), (axis + Flat, lid), (axis - Flat, lid), (axis - Radius, Up + Flat), (axis - Radius, -.5), (0, -.5), (-into, -.5 - into) }, new[] { Axle(AxleHole) }, rooted, from, to);
+                Solids.Prism(mesh, new() { (-into, low), (0, low), (axis + Radius, Corner), (axis + Radius, Up + Flat), (axis + Flat, Up + Radius), (axis - Flat, Up + Radius), (axis - Radius, Up + Flat), (axis - Radius, -.5), (0, -.5), (-into, -.5 - into) }, new[] { Axle(AxleHole) }, rooted, from, to);
             }
         }
+        // A plate between the arms stiffens them, below the knuckle of the lid.
+        double high = Up - Radius - .6;
+        if (!IsRaised || high < 1) return;
+        double start = Corner - axis - Radius, back = wall / 2;
+        Solids.Prism(mesh, new() { (-back, start), (0, start), (axis + Radius, Corner), (axis + Radius, high), (axis - Radius, high), (axis - Radius, -.5), (0, -.5), (-back, -.5 - back) }, null, CurvedWall.Rooted(place, Recede, low: start), middle - LidHalf - Play - .2, middle + LidHalf + Play + .2);
     }
 
     /// <summary>Fills what an inset hinge leaves open between the lid and the wall.</summary>

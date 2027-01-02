@@ -99,4 +99,20 @@ public class HookAndFlipTests
             Assert.Equal(kind == HookKind.PlateSides, body.Vertices.Max(v => v.X) > bin.X + bin.Width + 12);
         }
     }
+
+    /// <summary>These hinges are within the bin, so nothing is in the way of the mounting.</summary>
+    [Theory]
+    [InlineData(HookKind.Keyholes)]
+    [InlineData(HookKind.Magnets)]
+    [InlineData(HookKind.PlateSides)]
+    public void Hinged_lids_go_with_a_mounting(HookKind kind)
+    {
+        using var f = new Fixture();
+        foreach (var bin in f.Project.Bins) bin.Height = 90;
+        f.Session.Execute(new SetLid(new() { Hinge = HingeSide.Back }, AllBins: true));
+        f.Session.Execute(new SetHooks(new() { Kind = kind, Count = 2 }, AllBins: true));
+        var mounted = f.Project.Bins.Where(b => BinHooks.Of(b, f.Project) is not null && BinHinge.Of(b, f.Project) is not null).ToList();
+        Assert.True(mounted.Count > 0, string.Join(" ", f.Project.Bins.Select(b => Conflicts.Hooks(b, f.Project))));
+        foreach (var bin in mounted) AssertApart(f, bin, BinLids.Pins(bin, f.Project).Select(p => p.Placed).Append(f.Module.Meshes.Build(bin, f.Project)).Append(f.Module.Meshes.Lids.Build(bin, f.Project)!));
+    }
 }

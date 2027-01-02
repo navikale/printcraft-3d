@@ -48,14 +48,20 @@ public sealed class OpenLayout
 
     // ---- Hooks at the back
 
-    /// <summary>How far hooks begin below the rim, whose edge is broken.</summary>
-    public const double HookDown = .6;
+    const double UnderRim = .6;
+    /// <summary>How far hooks begin below the rim, whose edge is broken, or below the hinge of the lid.</summary>
+    internal static double HookDown(CanisterFrame f, CanisterDesign c) => HasBackHinge(f, c) ? HingeOf(f, c).Below + UnderRim : UnderRim;
+    static bool HasBackHinge(CanisterFrame f, CanisterDesign c) => f.IsOpen && c.RimLid is { IsUsed: true, Flip.IsUsed: false, Hinge: HingeSide.Back } && Conflicts.RimLid(c) is null && Conflicts.Hinge(f, c, HingeSide.Back) is null;
+    /// <summary>A deep lid before a wall, which can only open at its upper edge.</summary>
+    internal static bool NeedsRaise(CanisterDesign c) => c is { RimLid: { IsUsed: true, Flip.IsUsed: false, Hinge: HingeSide.Back, Depth: > 0 }, Hooks: { IsAgainstWall: true, Kind: not HookKind.PlateAbove } };
+    internal static double DepthOf(CanisterFrame f) => At(f, HingeSide.Back, 0).Y - At(f, HingeSide.Front, 0).Y;
     internal static WallHook HookOf(CanisterFrame f, CanisterDesign c, double lid)
     {
         double raised = Raised(c, HingeSide.Back), side = Math.Max(lid, Raised(c, HingeSide.Left));
         if (c.RimLid is { IsUsed: true, Hinge: HingeSide.Left or HingeSide.Right }) side += Math.Max(HingeOf(f, c).Reach, LatchOf(f, c, c.RimLid.Latch.Kind).Reach);
         var (length, recede) = Flat(f, HingeSide.Back);
-        return new(c.Hooks, 2 * (Skin(f, c) - f.Wall / 2 + raised)) { Recede = recede, Room = new(length, At(f, HingeSide.Right, 0).X + side, HookDown, Math.Max(0, lid - raised), c.Height - HookDown - LowestHook(f, c)) };
+        double down = HookDown(f, c), clear = HasBackHinge(f, c) ? HingeOf(f, c).Reach - raised + BackRoom.ToLean : 0;
+        return new(c.Hooks, 2 * (Skin(f, c) - f.Wall / 2 + raised)) { Recede = recede, Room = new(length, At(f, HingeSide.Right, 0).X + side, down, Math.Max(0, lid - raised), c.Height - down - LowestHook(f, c)) { Clear = clear } };
     }
     /// <summary>How far down the back is upright and free.</summary>
     internal static double LowestHook(CanisterFrame f, CanisterDesign c) => f.HasBaseRing ? f.BaseRingHeight + 3 : Body.RoundOf(f, c) + 2;
@@ -64,7 +70,7 @@ public sealed class OpenLayout
     internal static (WallHook Shape, double[] Places, Func<double, double, double, V3> Place) FindHooks(CanisterFrame f, CanisterDesign c, double lid)
     {
         var (shape, raised) = (HookOf(f, c, lid), Raised(c, HingeSide.Back));
-        var place = LidHinge.Place(HingeSide.Back, At(f, HingeSide.Back, c.Height - HookDown));
+        var place = LidHinge.Place(HingeSide.Back, At(f, HingeSide.Back, c.Height - HookDown(f, c)));
         return (shape, shape.Places(Flat(f, HingeSide.Back).Length), (d, z, u) => place(d + raised, z, u));
     }
 
@@ -107,7 +113,7 @@ public sealed class OpenLayout
     /// <summary>Height of the edge of a deep lid that latches hold on to.</summary>
     const double DeepEdge = 3;
     internal static LidHinge HingeOf(CanisterFrame f, CanisterDesign c) =>
-        LidHinge.Outside(c.RimLid.Depth > 0 ? LidHinge.DeepLid : c.RimLid.Thickness, 2 * Skin(f, c) - f.Wall, Raised(c, c.RimLid.Hinge)) with { Recede = Flat(f, c.RimLid.Hinge).Recede, IsDeep = c.RimLid.Depth > 0 };
+        LidHinge.Outside(c.RimLid.Depth > 0 ? LidHinge.DeepLid : c.RimLid.Thickness, 2 * Skin(f, c) - f.Wall, Raised(c, c.RimLid.Hinge)) with { Recede = Flat(f, c.RimLid.Hinge).Recede, IsDeep = c.RimLid.Depth > 0, Raise = NeedsRaise(c) && Conflicts.Raised(f, c) is null ? LidHinge.RaiseOf(c.RimLid.Height) : 0, Round = RoundOfLid(f, c) };
     static double Raised(CanisterDesign c, HingeSide side) => c.Pattern is { IsRaised: true, IsRelief: true } p && (p.Faces != PatternFaces.FrontAndBack || side is HingeSide.Back or HingeSide.Front) ? p.Depth : 0;
 
     // ---- A deep lid, whose walls go on from those of the container
@@ -547,9 +553,9 @@ public sealed partial class PartMesher
         double Inside(double angle, double z) => body.Inset(angle, low, skin + (round > 0 ? Body.Rounding(round, ceiling - z) : Math.Max(0, soft - (ceiling - z))));
 
         var solid = new GridSolid(Angles(body, Points(hasPattern ? cells : 0, body, pattern.Kind)).Select(a => a + turn).ToArray());
-        double play = OpenLayout.Play;
-        solid.Ring(a => (body.Inset(a, low, skin + play + step), low - OpenLayout.LidStep));
-        solid.Ring(a => (body.Inset(a, low, skin + play), low - OpenLayout.LidStep));
+        double play = OpenLayout.Play, slant = c.Hinge?.Slant(OpenLayout.LidStep, OpenLayout.DepthOf(f)) ?? 0;
+        solid.Ring(a => (body.Inset(a, low, skin + play + step + slant), low - OpenLayout.LidStep));
+        solid.Ring(a => (body.Inset(a, low, skin + play + slant), low - OpenLayout.LidStep));
         solid.Ring(a => (body.Inset(a, low, skin + play), low));
         solid.Ring(a => (Outside(a, low + Edge) - Edge * .6, low));
         var heights = new SortedSet<double> { low + Edge, high };

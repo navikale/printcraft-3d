@@ -99,7 +99,7 @@ public sealed class HingedModelBuilder
             screws.Add(mesher.ScrewLength(place, isHinge));
             Add(PartKind.Screw, $"{box.Name} screw", new(screw, screw.Vertices.Count), open);
         }
-        V3 Lifted(V3 v) => layout.Opened(v, OpenAngle);
+        V3 Lifted(V3 v) => layout.Opened(v, layout.OpenAngle);
         V3 Swung(V3 v) => Lifted(layout.Swung(v, SwingAngle));
 
         if (mesher.BaseRing() is { } ring) Add(PartKind.BaseRing, $"{box.Name} base ring", new(ring, ring.Vertices.Count));
@@ -157,6 +157,7 @@ public sealed class HingedModelBuilder
             foreach (double u in hooks.Places)
                 if (hooks.Shape.Loose(hooks.Place, u) is { } loop) Add(PartKind.Hook, $"{box.Name} hook", new(loop, loop.Vertices.Count), printed: OnPrintBed(hooks.Shape.Loose(null, 0)!));
             notes.Add(hooks.Shape.Guide(hooks.Places.Length));
+            if (layout.IsRaised) notes.Add("The hinges are at the upper edge of the lid, so that it opens before the wall." + (box.HasGasket ? $" The lid has no ridge then, so the gasket is {BoxLayout.GasketHeight + BoxLayout.RidgeHeight:0.#} mm high. A bought cord has to be as thick." : ""));
             if (hooks.Shape.Lack(hooks.Places.Length) is { } lack) notes.Add(lack);
             if (box.Hooks.Kind == HookKind.PlateSides && project.SideJoint != SideJoint.None) notes.Add("The plates are at the sides, where neighbors are joined. Only a box without neighbors can be screwed on.");
         }

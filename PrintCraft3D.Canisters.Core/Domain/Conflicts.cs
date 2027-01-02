@@ -59,12 +59,21 @@ public static class Conflicts
         if (c.Hooks.Kind == HookKind.PlateSides && f.SideJoint != PrintCraft3D.Geometry.SideJoint.None) return "Neighbors are joined at the sides, where the plates would be.";
         if (HingedLids.PhaseOf(p, index) is var phase && Math.Abs(phase) > 1e-6) return "A canister below is twisted, which turns this one.";
         if (f.IsOpen && IsMounted(c)) return "The other mounting is at the back.";
-        if (HasHinge(f, c) && (c.RimLid.Hinge == HingeSide.Back || c.RimLid is { Hinge: HingeSide.Front, Latch.Kind: not (LidLatchKind.None or LidLatchKind.Snap) })) return "The hinge or the latch of the lid is at the back.";
+        if (HasHinge(f, c) && c.RimLid is { Hinge: HingeSide.Front, Latch.Kind: not (LidLatchKind.None or LidLatchKind.Snap) }) return "The latch of the lid is at the back.";
+        if (f.IsOpen && OpenLayout.NeedsRaise(c) && Raised(f, c) is { } high) return high;
         if (c.Hooks.Obstacle is { } own) return own;
         var hook = OpenLayout.HookOf(f, c, CanisterModelBuilder.LidOut(p, index));
         if (hook.Places(OpenLayout.Flat(f, HingeSide.Back).Length).Length == 0) return $"The back is too narrow or too round for {c.Hooks.Name} of this size.";
-        double low = OpenLayout.LowestHook(f, c);
-        return c.Height - OpenLayout.HookDown - hook.Below < low ? $"It is too low for {c.Hooks.Name}. It needs a height of {Math.Ceiling(hook.Below + OpenLayout.HookDown + low)} mm." : null;
+        double low = OpenLayout.LowestHook(f, c), down = OpenLayout.HookDown(f, c);
+        return c.Height - down - hook.Below < low ? $"It is too low for {c.Hooks.Name}{(down > 1 ? " below the hinge of the lid" : "")}. It needs a height of {Math.Ceiling(hook.Below + down + low)} mm." : null;
+    }
+
+    /// <summary>Why a deep lid cannot turn at its upper edge, as it has to before a wall. Null if it can.</summary>
+    internal static string? Raised(CanisterFrame f, CanisterDesign c)
+    {
+        double least = Math.Max(OpenLayout.RoundOfLid(f, c), 1) + LidHinge.LeastRaised + .5, most = LidHinge.MostRaised * OpenLayout.DepthOf(f);
+        return c.RimLid.Height > most ? $"Before a wall, the lid turns at its upper edge, and it is too high for that. Its space can be up to {Math.Floor(most - c.RimLid.Thickness)} mm high."
+            : c.RimLid.Height < least ? $"Before a wall, the lid turns at its upper edge, and it is too low for that. It needs a space of {Math.Ceiling(f.EdgeRadius + LidHinge.LeastRaised + 1.5)} mm in the lid." : null;
     }
 
     public static string? Pattern(CanisterDesign c, PatternKind kind) => Patterns.IsHoles(kind) && c.HasLabel && c.LabelStyle is LabelStyle.Engraved or LabelStyle.Block ? "The label is a part of the wall, so there cannot be holes." : null;
@@ -170,6 +179,7 @@ public static class Conflicts
         if (c.RimLid.Hinge == HingeSide.None) return "Only lids with a hinge have latches.";
         if (Hinge(f, c, c.RimLid.Hinge) is { } reason) return reason;
         var side = c.RimLid.Hinge.Opposite();
+        if (kind == LidLatchKind.Snap && OpenLayout.NeedsRaise(c) && Raised(f, c) is null) return SnapRaised;
         if (kind != LidLatchKind.Snap)
         {
             if (side == HingeSide.Back && c.TabLength > 0) return "The tab is at the back.";
@@ -182,6 +192,8 @@ public static class Conflicts
         double low = f.HasBaseRing ? f.BaseRingHeight + 3 : Body.RoundOf(f, c) + 3;
         return c.Height - latch.Below < low ? $"The container is too low for it. It needs a height of {Math.Ceiling(latch.Below + low)} mm." : null;
     }
+
+    const string SnapRaised = "Before a wall, the lid turns at its upper edge, and moves to the front as it opens. Ridges would jam.";
 
     /// <summary>What is in the way of a hinge.</summary>
     public static string? Hinge(CanisterFrame f, CanisterDesign c, HingeSide side)

@@ -16,4 +16,7 @@
     <Using Include="PrintCraft3D.StackableBins.Domain" />
   </ItemGroup>
 
+  <ItemGroup>
+    <InternalsVisibleTo Include="PrintCraft3D.StackableBins.Tests" />
+  </ItemGroup>
 </Project>

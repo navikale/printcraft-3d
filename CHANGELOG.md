@@ -3,6 +3,8 @@
 ## [Unreleased]
 
 - **Gothic**, a new theme under **View > Theme**: black with blood red, raised cards and buttons, and switches. The layout stays as compact as in the other themes.
+- **Lids with a hinge at the back go with every mounting on a wall** except a plate above the back: keyholes, magnets, plates at the sides, pegboards and French cleats. The mounting goes below the hinge and keeps enough distance from the wall for the lid to open upright. High lids, and those of Hinged Boxes, turn at their upper edge then, on arms of the container.
+- **Hole for a finger in the middle of the front**, in any size, for drawers, bins with a closed front and tilt-out bins, beside the notch at the top.
 
 ## [1.0.0]
 
