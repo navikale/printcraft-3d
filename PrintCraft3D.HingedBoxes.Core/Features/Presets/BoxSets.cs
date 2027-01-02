@@ -53,7 +53,7 @@ public sealed class PresetsFeature : IFeature<HingedDocument>, ICommandHandler<U
 
     public CommandResult Handle(UseSet command, HingedDocument document)
     {
-        document.Project = command.Set.Create() with { Name = document.Project.Name, Printer = document.Project.Printer };
+        document.Project = command.Set.Create() with { Name = document.Project.Name, Template = command.Set.Name, Printer = document.Project.Printer };
         document.Selected = 0;
         return CommandResult.Applied($"{command.Set.Name} applied.");
     }

@@ -28,6 +28,7 @@ public class DrawerSetTests
         var set = DrawerSets.All.First();
         Assert.Equal(PrintCraft3D.Commands.CommandOutcome.Applied, new DrawerSetsFeature().Handle(new UseDrawerSet(set), document).Outcome);
         Assert.Equal((width, depth, 5), (document.Project.DrawerWidth, document.Project.DrawerDepth, document.Project.Bins.Count));
+        Assert.Equal(set.Name, document.Project.Template);
         // The plan begins at the back, so the wide tray at its end is at the front.
         Assert.Equal(document.Project.Bins.Min(b => b.Y), document.Project.Bins[^1].Y);
     }

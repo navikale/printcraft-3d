@@ -14,15 +14,19 @@ $work = Join-Path ([IO.Path]::GetTempPath()) "printcraft-3d-compatibility-$([gui
 try {
     git -C $root worktree add --detach --quiet (Join-Path $work 'last') "v$last"
     if ($LASTEXITCODE) { throw "Version $last could not be read." }
-    dotnet tool install Microsoft.DotNet.ApiCompat.Tool --version 8.0.428 --tool-path (Join-Path $work 'tool')
+    dotnet tool install Microsoft.DotNet.ApiCompat.Tool --version 10.0.405 --tool-path (Join-Path $work 'tool')
     if ($LASTEXITCODE) { throw 'The tool that compares could not be installed.' }
     foreach ($side in @{ Name = 'old'; Source = Join-Path $work 'last' }, @{ Name = 'new'; Source = $root }) {
         dotnet build (Join-Path $side.Source 'Presentation/Wpf/PrintCraft3D.Sdk') -c Release -v quiet --nologo -o (Join-Path $work $side.Name)
         if ($LASTEXITCODE) { throw 'The SDK could not be built.' }
     }
+    & (Join-Path $work 'tool/apicompat') --version
+    if ($LASTEXITCODE) { throw 'The tool that compares does not start.' }
     foreach ($part in 'Core', 'Sdk') {
-        & (Join-Path $work 'tool/apicompat') --left (Join-Path $work "old/PrintCraft3D.$part.dll") --right (Join-Path $work "new/PrintCraft3D.$part.dll")
-        if ($LASTEXITCODE) { throw "PrintCraft3D.$part lost or changed something that tools of version $last can use. Put it back, for example as an overload." }
+        $report = & (Join-Path $work 'tool/apicompat') --left (Join-Path $work "old/PrintCraft3D.$part.dll") --right (Join-Path $work "new/PrintCraft3D.$part.dll") 2>&1 | Out-String
+        Write-Host $report
+        # It ends with 0 even if it finds something, so only its words count.
+        if ($LASTEXITCODE -or $report -notmatch 'without finding any breaking changes') { throw "PrintCraft3D.$part lost or changed something that tools of version $last can use. Put it back, for example as an overload." }
     }
     Write-Host "Tools for version $last still run."
 }

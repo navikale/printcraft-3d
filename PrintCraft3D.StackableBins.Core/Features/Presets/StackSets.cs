@@ -63,7 +63,7 @@ public sealed class StackSetsFeature : IFeature<StackDocument>, ICommandHandler<
     public CommandResult Handle(UseStackSet command, StackDocument document)
     {
         // The project keeps its printer.
-        document.Project = command.Set.Create() with { Name = document.Project.Name, Printer = document.Project.Printer };
+        document.Project = command.Set.Create() with { Name = document.Project.Name, Template = command.Set.Name, Printer = document.Project.Printer };
         document.Selected = 0;
         return CommandResult.Applied($"{command.Set.Name} loaded.");
     }

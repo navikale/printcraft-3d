@@ -51,6 +51,8 @@ public sealed record Port
 public sealed record Enclosure
 {
     public string Name { get; init; } = "Case";
+    /// <summary>The ready-made design that it began with, to show its name. Null for none.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public string? Template { get; init; }
     public int Copies { get; init; } = 1;
 
     // ---- The board

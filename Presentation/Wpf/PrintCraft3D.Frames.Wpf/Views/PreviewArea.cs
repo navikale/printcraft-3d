@@ -25,6 +25,7 @@ sealed class PreviewArea
     readonly OrbitCamera camera;
     readonly ResizeHandles handles;
     readonly SizeMarks sizes;
+    readonly TextBlock template = PresetMenu.Mark();
     readonly TextBlock title = new() { FontSize = 13, FontWeight = FontWeights.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis };
     readonly TextBlock details = Ui.Text("", "Caption"), notes = Ui.Text("", "Caption");
     readonly Border notesChip;
@@ -65,7 +66,7 @@ sealed class PreviewArea
 
         var view = Ui.Fill(new DockPanel(), new UIElement[]
         {
-            Ui.Stack(title, details.Spaced(0, 3, 0, 0)).Spaced(12, 7, 12, 6).Docked(Dock.Top),
+            Ui.Stack(template, title, details.Spaced(0, 3, 0, 0)).Spaced(12, 7, 12, 6).Docked(Dock.Top),
             Ui.Fill(new Grid { ClipToBounds = true }, new UIElement[] { viewport, sizes, surface, sizes.Grips, handles.View, notesChip, hint })
         });
         view.SetResourceReference(Panel.BackgroundProperty, "CanvasSurface");
@@ -285,6 +286,7 @@ sealed class PreviewArea
         int index = Math.Min(session.Document.Selected, model.Frames.Count - 1);
         var (frame, design) = (model.Frames[index], model.Project.Frames[index]);
         string Size(params double[] sizes) => $"{string.Join(" × ", sizes.Select(units.Format))} {units.Label()}";
+        PresetMenu.Show(template, model.Project.Template);
         title.Text = $"{frame.Name}  ·  for {Size(design.Width, design.Height)}  ·  opening {Size(frame.Opening.Width, frame.Opening.Height)}  ·  outside {Size(frame.Outside.X, frame.Outside.Z, frame.Outside.Y)}{(frame.Pieces > 1 ? $"  ·  in {frame.Pieces} pieces" : "")}";
         details.Text = $"About {frame.Material * PlaGramsPerCubicMillimeter:0} g of PLA  ·  all together {model.Frames.Sum(f => f.Material) * PlaGramsPerCubicMillimeter:0} g, {model.Parts.Count(p => p.IsPrinted)} parts{(frame.Needs.Count > 0 ? $"  ·  not printed: {string.Join(", ", frame.Needs)}" : "")}";
         var all = model.Frames.SelectMany(f => f.Notes.Select(n => $"{f.Name}: {n}")).ToList();

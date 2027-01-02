@@ -31,6 +31,7 @@ sealed class PreviewArea
     readonly InsideMarks inside;
     /// <summary>The project with what is dragged inside in its new place.</summary>
     StackProject? moved;
+    readonly TextBlock template = PresetMenu.Mark();
     readonly TextBlock title = new() { FontSize = 13, FontWeight = FontWeights.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis };
     readonly TextBlock details = Ui.Text("", "Caption"), notes = Ui.Text("", "Caption");
     readonly Border notesChip;
@@ -76,7 +77,7 @@ sealed class PreviewArea
 
         var view = Ui.Fill(new DockPanel(), new UIElement[]
         {
-            Ui.Stack(title, details.Spaced(0, 3, 0, 0)).Spaced(12, 7, 12, 6).Docked(Dock.Top),
+            Ui.Stack(template, title, details.Spaced(0, 3, 0, 0)).Spaced(12, 7, 12, 6).Docked(Dock.Top),
             Ui.Fill(new Grid { ClipToBounds = true }, new UIElement[] { viewport, sizes, inside, surface, sizes.Grips, handles.View, notesChip, hint })
         });
         view.SetResourceReference(Panel.BackgroundProperty, "CanvasSurface");
@@ -347,6 +348,7 @@ sealed class PreviewArea
         int index = Math.Min(session.Document.Selected, model.Bins.Count - 1);
         var (bin, frame) = (model.Bins[index], SteppedStack.FrameOf(model.Project, index));
         string Size(params double[] sizes) => $"{string.Join(" × ", sizes.Select(units.Format))} {units.Label()}";
+        PresetMenu.Show(template, model.Project.Bins[index].Template ?? model.Project.Template);
         title.Text = $"{bin.Name}  ·  outside {Size(frame.Width, frame.Depth, model.Project.Bins[index].Height)}  ·  inside {Size(bin.InsideWidth, bin.InsideDepth, bin.InsideHeight)}";
         details.Text = $"Holds {bin.Capacity / 1e6:0.##} L  ·  about {bin.Material * PlaGramsPerCubicMillimeter:0} g of PLA  ·  whole stack {Size(model.Height)} high, {model.Bins.Sum(b => b.Material) * PlaGramsPerCubicMillimeter:0} g, {model.Parts.Count} parts";
         var all = model.Bins.SelectMany(b => b.Notes.Select(n => $"{b.Name}: {n}")).ToList();

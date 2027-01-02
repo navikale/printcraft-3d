@@ -44,6 +44,7 @@ public sealed class ApplyGridFeature : IFeature<OrganizerDocument>, ICommandHand
             return CommandResult.Rejected("No cell of that grid fits inside the drawer's outline. Existing bins were kept.");
         }
         project.Bins = bins;
+        project.Template = null;
         project.RenumberBins();
         document.SelectOnly(0);
         return CommandResult.Applied(LayoutRules.IsValid(project)

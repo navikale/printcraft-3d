@@ -10,6 +10,8 @@ public enum Walls { None = 0, Front = 1, Right = 2, Back = 4, Left = 8, All = 15
 public sealed record StackProject
 {
     public string Name { get; init; } = "Untitled";
+    /// <summary>The ready-made design that it began with, to show its name. Null for none.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public string? Template { get; init; }
     public StackFrame Frame { get; init; } = new();
     /// <summary>Each bin is deeper than the one above. Their backs are flush, so the front of every bin stays free.</summary>
     public bool IsStepped { get; init; }
@@ -164,6 +166,8 @@ public sealed record Printer
 public sealed record BinDesign
 {
     public string Name { get; init; } = "Bin";
+    /// <summary>The ready-made design that it began with, to show its name. Null for none.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public string? Template { get; init; }
     /// <summary>From the bottom of the foot to the rim.</summary>
     public double Height { get; init; } = 70;
     public IReadOnlyList<Opening> Openings { get; init; } = Array.Empty<Opening>();

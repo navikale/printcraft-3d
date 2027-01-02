@@ -1,6 +1,6 @@
 # Build your own tool
 
-A tool is a .NET 8 DLL with a class that implements `IToolPlugin`. The app finds it in its `Plugins` folder, or adds it while running. All ten built-in tools are made this way, and the app has no reference to any of them.
+A tool is a .NET 8 DLL with a class that implements `IToolPlugin`. The app finds it in its `Plugins` folder, or adds it while running. All built-in tools are made this way, and the app has no reference to any of them.
 
 - [Your first tool](#your-first-tool)
 - [Contracts](#contracts)

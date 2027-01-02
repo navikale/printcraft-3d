@@ -86,7 +86,7 @@ public sealed class PresetsFeature : IFeature<StackDocument>, ICommandHandler<Ad
     {
         if (Conflicts.Add(document.Project) is { } reason) return CommandResult.Cancelled(reason);
         var bins = document.Project.Bins.ToList();
-        var added = command.Preset.Create(document.Project.Frame);
+        var added = command.Preset.Create(document.Project.Frame) with { Template = command.Preset.Name };
         // Drawers of a stack are numbered.
         if (document.Project.Kind == StackKind.Drawers) added = added with { Name = Enumerable.Range(1, bins.Count + 1).Select(i => $"{added.Name} {i}").First(name => bins.All(b => b.Name != name)) };
         bins.Insert(++document.Selected, added);
@@ -97,7 +97,7 @@ public sealed class PresetsFeature : IFeature<StackDocument>, ICommandHandler<Ad
     public CommandResult Handle(UsePreset command, StackDocument document)
     {
         var bins = document.Project.Bins.ToArray();
-        bins[document.Selected] = command.Preset.Create(document.Project.Frame) with { Name = document.SelectedBin.Name };
+        bins[document.Selected] = command.Preset.Create(document.Project.Frame) with { Name = document.SelectedBin.Name, Template = command.Preset.Name };
         document.Project = document.Project with { Bins = bins };
         return CommandResult.Applied($"{command.Preset.Name} applied.");
     }

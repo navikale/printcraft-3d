@@ -19,7 +19,7 @@
 | Knobs and handles on a front | `DrawerKnob`, `Knobs` | `KnobFields` |
 | Labels: insert, raised text, loose letters | `LabelHolder`, `Lettering` | same wording as in the other tools |
 | Inserts and what is inside | `InsertDesign`, `InsertBlock` | `InsertCard`, `InsideFields` |
-| Ready-made sets, sections, numbers | | `PresetMenu`, `Sections`, `SettingsForm` |
+| Ready-made sets, sections, numbers | `Template` of the project or the part: the name of the set that was used | `PresetMenu` (`Mark` and `Show` write that name above the preview), `Sections`, `SettingsForm` |
 
 - All tools list the same choices, in the same order, with the same names. A choice that cannot work with a design is greyed out and says why (a `Conflicts` method that returns the reason). It is not left out or renamed.
 - If a tool needs something that only one other tool has, move it to `PrintCraft3D.Core` or `Presentation/Wpf/Shared` and use it from there. Tools do not refer to each other.

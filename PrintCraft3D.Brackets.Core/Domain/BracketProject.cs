@@ -42,6 +42,8 @@ public enum SlotSize { Slot6, Slot8, Slot10 }
 public sealed record Bracket
 {
     public string Name { get; init; } = "Bracket";
+    /// <summary>The ready-made design that it began with, to show its name. Null for none.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public string? Template { get; init; }
     /// <summary>How many of it are printed.</summary>
     public int Copies { get; init; } = 1;
     public HolderKind Kind { get; init; }

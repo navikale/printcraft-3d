@@ -71,6 +71,8 @@ public sealed record End
 public sealed record Adapter
 {
     public string Name { get; init; } = "Adapter";
+    /// <summary>The ready-made design that it began with, to show its name. Null for none.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public string? Template { get; init; }
     public int Copies { get; init; } = 1;
     public double Wall { get; init; } = 2;
     /// <summary>The end that is down in the preview.</summary>

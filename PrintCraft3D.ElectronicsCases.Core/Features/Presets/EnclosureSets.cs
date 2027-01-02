@@ -55,8 +55,9 @@ public sealed class PresetsFeature : IFeature<EnclosureDocument>, ICommandHandle
     public CommandResult Handle(UseSet command, EnclosureDocument document)
     {
         var list = document.Project.Enclosures.ToList();
-        if (command.IsAdded) list.Insert(++document.Selected, command.Set.Create());
-        else list[document.Selected] = command.Set.Create();
+        var made = command.Set.Create() with { Template = command.Set.Name };
+        if (command.IsAdded) list.Insert(++document.Selected, made);
+        else list[document.Selected] = made;
         document.Project = document.Project with { Enclosures = list };
         return CommandResult.Applied($"{command.Set.Name} {(command.IsAdded ? "added" : "applied")}.");
     }
@@ -64,7 +65,7 @@ public sealed class PresetsFeature : IFeature<EnclosureDocument>, ICommandHandle
     public CommandResult Handle(UseBoard command, EnclosureDocument document)
     {
         var list = document.Project.Enclosures.ToList();
-        list[document.Selected] = command.Board.ApplyTo(list[document.Selected]);
+        list[document.Selected] = command.Board.ApplyTo(list[document.Selected]) with { Template = command.Board.Name };
         document.Project = document.Project with { Enclosures = list };
         return CommandResult.Applied($"The case is for {command.Board.Name}.");
     }

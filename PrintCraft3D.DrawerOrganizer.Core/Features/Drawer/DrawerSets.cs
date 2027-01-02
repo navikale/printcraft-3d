@@ -81,6 +81,7 @@ public sealed class DrawerSetsFeature : IFeature<OrganizerDocument>, ICommandHan
         var bins = cells.SelectMany(cell => project.HasShapedDrawer || project.BlockedAreas.Count > 0 ? DrawerFitter.Fill(project, cell, project.TrimGrid) : new() { project.NewBin(cell.X, cell.Y, cell.Width, cell.Height) }).ToList();
         if (bins.Count == 0) return CommandResult.Rejected("No bin of that layout fits inside the drawer's outline. Existing bins were kept.");
         project.Bins = bins;
+        project.Template = command.Set.Name;
         project.RenumberBins();
         document.SelectOnly(0);
         return CommandResult.Applied($"{command.Set.Name}: {bins.Count} bins.");

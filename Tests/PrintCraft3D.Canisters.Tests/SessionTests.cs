@@ -60,6 +60,19 @@ public sealed class SessionTests : IDisposable
     }
 
     [Fact]
+    public void Files_keep_the_name_of_the_ready_made_design()
+    {
+        var session = Start().Session;
+        session.Execute(new UseSet(CanisterSets.All[1]));
+        string path = Path.Combine(folder, "template" + ".project");
+        session.Save(path);
+        session.New();
+        Assert.Null(session.Project.Template);
+        session.Open(path);
+        Assert.Equal(CanisterSets.All[1].Name, session.Project.Template);
+    }
+
+    [Fact]
     public void A_loose_block_keeps_its_distance_to_the_walls_in_any_size()
     {
         var container = Start().Session.Container;

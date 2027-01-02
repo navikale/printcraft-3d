@@ -12,7 +12,7 @@ Pick a ready-made design, type in your sizes, and export parts that print and fi
 
 </div>
 
-- **Ten tools in one app**, for drawers, bins, jars, boxes, frames, cabinets, brackets, electronics, hoses and cutouts for your tools.
+- **Eleven tools**, for drawers, bins, jars, boxes, frames, cabinets, brackets, electronics, hoses, woodworking and cutouts for your tools.
 - **Made for printing.** Parts lie so that they need no supports, or a note says which do. Hinges, latches, rails, clips and pegs are part of the design.
 - **Tells you what does not work.** Choices that do not go together are greyed out with the reason, and a note lists what did not fit.
 - **3D view that you can edit.** Drag knobs and sizes, look at an exploded view, and see how each part lies on the printer.
@@ -32,6 +32,7 @@ Pick a ready-made design, type in your sizes, and export parts that print and fi
 | <img src="docs/images/brackets.png" width="220" alt="Brackets and Holders"> | **[Brackets and Holders](docs/tools.md#brackets-and-holders)** | Angles, clips, clamps, hooks, motor mounts, DIN rail and pegboard holders | [ZIP](../../releases/latest/download/PrintCraft-3D-Tool-Brackets.zip) |
 | <img src="docs/images/electronics-cases.png" width="220" alt="Electronics Cases"> | **[Electronics Cases](docs/tools.md#electronics-cases)** | Cases for Raspberry Pi, Arduino, ESP32 and your own boards, with openings, vents and a lid | [ZIP](../../releases/latest/download/PrintCraft-3D-Tool-ElectronicsCases.zip) |
 | <img src="docs/images/hose-adapters.png" width="220" alt="Hose Adapters"> | **[Hose Adapters](docs/tools.md#hose-adapters)** | Adapters for hoses, pipes, vacuum cleaners, fans, faucets and bottles | [ZIP](../../releases/latest/download/PrintCraft-3D-Tool-HoseAdapters.zip) |
+| <img src="docs/images/woodworking-jigs.png" width="220" alt="Woodworking Jigs"> | **[Woodworking Jigs](docs/tools.md#woodworking-jigs)** | Drill guides, shelf pins, dowel joints, templates for hinges, handles and routers, pocket holes, holders for glue-ups, and a radius gauge | [ZIP](../../releases/download/woodworking-jigs-v1.0.0/PrintCraft-3D-Tool-WoodworkingJigs.zip) |
 | <img src="docs/images/shape-tracer.png" width="220" alt="Shape Tracer"> | **[Shape Tracer](docs/tools.md#shape-tracer)** | Cutouts in the true size of your tools, from a photo on a sheet of paper | [ZIP](../../releases/latest/download/PrintCraft-3D-Tool-ShapeTracer.zip) |
 
 **The app comes with all of them.** The separate downloads are for adding a tool that you removed, or for a newer version of one tool.
