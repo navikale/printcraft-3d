@@ -11,18 +11,15 @@ $last = git -C $root tag --list 'v*' | Where-Object { $_ -match '^v\d+\.\d+\.\d+
 if (-not $last) { Write-Host "There is no release before $now to compare with."; return }
 
 $work = Join-Path ([IO.Path]::GetTempPath()) "printcraft-3d-compatibility-$([guid]::NewGuid().ToString('N'))"
-$rollForward = $env:DOTNET_ROLL_FORWARD
 try {
     git -C $root worktree add --detach --quiet (Join-Path $work 'last') "v$last"
     if ($LASTEXITCODE) { throw "Version $last could not be read." }
-    dotnet tool install Microsoft.DotNet.ApiCompat.Tool --version 8.0.428 --tool-path (Join-Path $work 'tool')
+    dotnet tool install Microsoft.DotNet.ApiCompat.Tool --version 10.0.405 --tool-path (Join-Path $work 'tool')
     if ($LASTEXITCODE) { throw 'The tool that compares could not be installed.' }
     foreach ($side in @{ Name = 'old'; Source = Join-Path $work 'last' }, @{ Name = 'new'; Source = $root }) {
         dotnet build (Join-Path $side.Source 'Presentation/Wpf/PrintCraft3D.Sdk') -c Release -v quiet --nologo -o (Join-Path $work $side.Name)
         if ($LASTEXITCODE) { throw 'The SDK could not be built.' }
     }
-    # It is built for .NET 6, which a computer with only newer versions does not have.
-    $env:DOTNET_ROLL_FORWARD = 'Major'
     & (Join-Path $work 'tool/apicompat') --version
     if ($LASTEXITCODE) { throw 'The tool that compares does not start.' }
     foreach ($part in 'Core', 'Sdk') {
@@ -34,7 +31,6 @@ try {
     Write-Host "Tools for version $last still run."
 }
 finally {
-    $env:DOTNET_ROLL_FORWARD = $rollForward
     if (Test-Path $work) { Remove-Item $work -Recurse -Force }
     git -C $root worktree prune
 }
