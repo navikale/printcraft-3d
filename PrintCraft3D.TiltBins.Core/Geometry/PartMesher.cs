@@ -135,7 +135,7 @@ sealed class PartMesher
         var plate = Outlines.Rectangle(new(-half, c.ShellFront - Overlap, 2 * half, top - c.ShellFront + Overlap));
         var holes = Pegs.Select(p => Shapes.Circle(p.X, p.Z, PegRadius + .1)).ToList();
         var free = new List<Rect2>();
-        if (HasKnob && Knobs.Hole(u.Knob) is { } hole) holes.Add(Shapes.Circle(0, KnobZ, hole));
+        if (HasKnob && Knobs.Hole(u.Knob, c.HandleHeight / 2) is { } hole) holes.Add(Shapes.Circle(0, KnobZ, hole));
         if (u.HasGrip || HasKnob) free.Add(new(-c.HandleHalf, HandleZ - c.HandleHeight, 2 * c.HandleHalf, c.HandleHeight + .9));
         if (c.Latch == TiltLatch.TurnLock)
         {

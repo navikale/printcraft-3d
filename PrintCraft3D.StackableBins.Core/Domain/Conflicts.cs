@@ -144,7 +144,6 @@ public static class Conflicts
         if (p.Frame.Latches == LatchSides.FrontAndBack) return "There are latches at the back.";
         if (IsTop(p, index) && HasFlatLid(bin) && Hinge(p, index, bin.Lid.Hinge) is null)
         {
-            if (bin.Lid.Hinge == HingeSide.Back) return "The hinge of the lid is at the back.";
             if (bin.Lid is { Hinge: HingeSide.Front, Latch.Kind: not (LidLatchKind.None or LidLatchKind.Snap) }) return "The latch of the lid is at the back.";
         }
         if (bin.Openings.Any(o => o.Wall == Walls.Back)) return "There is an opening in this wall.";
@@ -154,8 +153,8 @@ public static class Conflicts
         if (bin.Hooks.Obstacle is { } own) return own;
         var hook = StackModelBuilder.HookOf(p, index, g);
         if (hook.Places(g.StraightLength(Walls.Back)).Length == 0) return $"The back is too narrow for {bin.Hooks.Name} of this size.";
-        double least = bin.Height - g.RimStart(bin.Height) + hook.Below + g.WallStart + 1;
-        return bin.Height < least ? $"The bin is too low for {bin.Hooks.Name}. It needs a height of {Math.Ceiling(least)} mm." : null;
+        double top = StackModelBuilder.HookTop(p, index, g), least = bin.Height - top + hook.Below + g.WallStart + .9;
+        return bin.Height < least ? $"The bin is too low for {bin.Hooks.Name}{(top < g.RimStart(bin.Height) - 1 ? " below the hinge of the lid" : "")}. It needs a height of {Math.Ceiling(least)} mm." : null;
     }
 
     public static string? Seal(StackProject p, int index)

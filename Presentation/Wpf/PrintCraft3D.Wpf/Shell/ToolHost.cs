@@ -25,6 +25,7 @@ public sealed class ToolHost
 
     public string Folder => catalog.Folder;
     public IReadOnlyList<ToolEntry<IToolPlugin>> Tools => catalog.Tools;
+    public IReadOnlyList<RemovedTool> Uninstalled => catalog.Uninstalled;
     public ToolEntry<IToolPlugin>? Active { get; private set; }
     public IToolWorkspace? ActiveWorkspace => Find(Active)?.Workspace;
     /// <summary>The documents of all running tools, in the order they were opened.</summary>

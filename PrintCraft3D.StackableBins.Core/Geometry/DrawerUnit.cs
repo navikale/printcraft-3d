@@ -160,7 +160,7 @@ sealed class DrawerUnit
         var (x, z) = Grip;
         var free = new List<Rect2>();
         var holes = new List<Outline>();
-        if (Knobs.Hole(style.Knob) is { } hole)
+        if (Knobs.Hole(style.Knob, KnobHalf) is { } hole)
         {
             holes.Add(Outlines.Ellipse(new(x - hole, z - hole, 2 * hole, 2 * hole), 48));
             free.Add(new(x - hole - .2, z - hole - .2, 2 * hole + .4, 2 * hole + .4));
@@ -213,7 +213,7 @@ sealed class DrawerUnit
         return InsertBlock.Build(bin.Insert, Outlines.Rectangle(BlockArea), low, bin.Insert.Height > 0 ? Math.Min(top, low + bin.Insert.Height) : top, text, notes);
     }
 
-    double KnobHalf => Knobs.Half(style.Knob, style.KnobSize, front.Height * .4);
+    double KnobHalf => style.Knob == DrawerKnob.FingerHole ? Math.Min(style.KnobSize, Math.Min(front.Width * .6, front.Height - 2 * (floor + 3))) / 2 : Knobs.Half(style.Knob, style.KnobSize, front.Height * .4);
 
     /// <summary>Round ribs over the whole front, except where something else is.</summary>
     void AddRibs(TriangleMesh mesh, List<Rect2> free)

@@ -46,16 +46,18 @@ You need Windows 10 or 11, 64 bit. Nothing else has to be installed.
 
 The app is not signed yet, so Windows may say that it protected your PC. Choose **More info > Run anyway** if you downloaded it here. `SHA256SUMS.txt` in the [release](../../releases/latest) has the checksums.
 
-**Update**: close the app and unpack the new version over the old one. Your settings are kept in `%APPDATA%\PrintCraft-3D`.
+**Update**: choose **Help > Check for updates** in the app. It downloads the latest release from GitHub, checks it and restarts. Or close the app and unpack the new version over the old one. The app never looks for updates by itself. Your settings are kept in `%APPDATA%\PrintCraft-3D`.
 **Uninstall**: delete the folder of the app, and `%APPDATA%\PrintCraft-3D` to remove the settings too.
 
 ### Add a tool
 
+Open **Tools > Manage tools** and choose **Show tools on GitHub** to install, upgrade or uninstall the tools of the latest release. Or add one from a file:
+
 1. Download the ZIP file of the tool and **Unblock** it as above.
 2. Unpack it. It has two DLLs, such as `PrintCraft3D.Brackets.dll` and `PrintCraft3D.Brackets.Core.dll`. Keep them together.
-3. In the app, open **Tools > Manage tools** and choose **Add tool from file**. Pick the DLL without `Core` in its name.
+3. In the app, open **Tools > Manage tools** and choose **Add from file**. Pick the DLL without `Core` in its name.
 
-The tool is ready at once, without a restart. The same panel removes tools. Tools run with the rights of the app, so only add those from people you trust.
+The tool is ready at once, without a restart. The same panel turns tools off and uninstalls them. Tools run with the rights of the app, so only add those from people you trust.
 
 ## First steps
 

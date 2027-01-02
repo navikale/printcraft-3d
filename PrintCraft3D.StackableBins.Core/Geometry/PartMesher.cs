@@ -43,7 +43,7 @@ public sealed class PartMesher
         var footInside = new Outline { (wall, start), (foot + wall, start - foot), (foot + wall, 0) };
         var rimSection = RimSection(height);
         var holes = FrameGeometry.EachWall.ToDictionary(w => w, layout.WallHoles);
-        double? knobHole = layout.Knob is { } knob ? Knobs.Hole(knob.Kind) : null;
+        double? knobHole = layout.Knob is { } knob ? Knobs.Hole(knob.Kind, knob.Half) : null;
         if (layout.Front is null && knobHole is null && layout.Openings.Count == 0 && holes.Values.All(h => h.Count == 0))
         {
             solids.SweepAround(footOutside.Concat(rimSection).Concat(footInside).ToList());

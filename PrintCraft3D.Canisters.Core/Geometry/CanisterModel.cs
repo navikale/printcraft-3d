@@ -31,7 +31,7 @@ public sealed class CanisterModelBuilder
 {
     const string NoHolder = "There is no room for the holder of the label. Make the label smaller, or the front higher.";
     /// <summary>How far lids are shown open, in degrees.</summary>
-    const double OpenBy = 110;
+    static double OpenBy(CanisterDesign c, RimLid lid, bool isMounted) => isMounted && c.Hooks.IsAgainstWall && lid.Hinge == HingeSide.Back ? 90 : 110;
     static PartKind KindOf(CanisterDesign d) => d.LabelStyle == LabelStyle.Insert ? PartKind.LabelInsert : PartKind.Letters;
     static string NameOf(CanisterDesign d) => $"{d.Name} {(d.LabelStyle == LabelStyle.Insert ? "label" : "letters")}";
     readonly ITextOutlines text;
@@ -50,7 +50,7 @@ public sealed class CanisterModelBuilder
         {
             cancel.ThrowIfCancellationRequested();
             var (design, lid) = (project.Canisters[i], project.LidOf(i));
-            var hooks = design.Hooks.Kind != HookKind.None && Conflicts.Hooks(project, i) is null ? OpenLayout.FindHooks(frame, HingedLids.Of(project, i)?.Design ?? design, LidOut(project, i)) : ((WallHook Shape, double[] Places, Func<double, double, double, V3> Place)?)null;
+            var hooks = design.Hooks.Kind != HookKind.None && Conflicts.Hooks(project, i) is null ? OpenLayout.FindHooks(HingedLids.Of(project, i)?.Frame ?? frame, HingedLids.Of(project, i)?.Design ?? design, LidOut(project, i)) : ((WallHook Shape, double[] Places, Func<double, double, double, V3> Place)?)null;
             var mesher = new PartMesher(frame, text) { Overhang = plain.Overhang, ClickFrom = plain.ClickFrom, Hooks = hooks, Flip = FlipOf(project, i) };
             if (frame.IsOpen)
             {
@@ -128,7 +128,7 @@ public sealed class CanisterModelBuilder
                 double low = z - design.Height;
                 Add(PartKind.Lid, frame.Stacks ? "Lid" : $"{design.Name} lid", mesher.RimLid(rim), low, lift, v => new(v.X, -v.Y, -v.Z));
                 var turning = new V3(rim.HingeAt.X + x, rim.HingeAt.Y, rim.HingeAt.Z + low);
-                own[^1] = own[^1] with { Opened = Transformed(own[^1].Assembled, v => rim.Hinge!.Opened(v, rim.Design.RimLid.Hinge, turning, OpenBy)) };
+                own[^1] = own[^1] with { Opened = Transformed(own[^1].Assembled, v => rim.Hinge!.Opened(v, rim.Design.RimLid.Hinge, turning, OpenBy(design, rim.Design.RimLid, hooks is not null))) };
                 foreach (double u in rim.LatchPlaces)
                     if (rim.Latch!.Lever(rim.LatchPlace, u) is { } lever) Add(PartKind.Latch, $"{design.Name} latch lever", new(lever, lever.Vertices.Count), low, lift, printed: rim.Latch.Lever(null, 0));
                 tallest = Math.Max(tallest, z + rim.Design.RimLid.Height);
@@ -290,7 +290,7 @@ public sealed class CanisterModelBuilder
             if (layout.Hinge is { } turning)
             {
                 var at = new V3(layout.HingeAt.X + x, layout.HingeAt.Y, layout.HingeAt.Z + rise);
-                own[^1] = own[^1] with { Opened = Transformed(own[^1].Assembled, v => turning.Opened(v, design.RimLid.Hinge, at, OpenBy)) };
+                own[^1] = own[^1] with { Opened = Transformed(own[^1].Assembled, v => turning.Opened(v, design.RimLid.Hinge, at, OpenBy(design, design.RimLid, mesher.Hooks is not null))) };
             }
             void AddPin(TriangleMesh pin, string name, TriangleMesh printed) => Add(PartKind.Pin, $"{design.Name} {name}", new(pin, pin.Vertices.Count), printed: printed);
             if (layout.Hinge is { } pinned)

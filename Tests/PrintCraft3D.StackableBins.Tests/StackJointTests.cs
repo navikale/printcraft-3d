@@ -171,7 +171,7 @@ public class StackJointTests
             Assert.Equal(isLoose ? 2 : 0, model.Parts.Count(p => p.Kind == PartKind.Knob));
             foreach (var knob in model.Parts.Where(p => p.Kind == PartKind.Knob))
                 foreach (var part in model.Parts.Where(p => p != knob)) Assert.True(Meets(new[] { part.Assembled }, new[] { knob.Assembled }) < .03, $"The knob is in {part.Name}.");
-            if (kind != DrawerKnob.Screw) Assert.True(model.Parts.Min(p => p.Assembled.Vertices.Min(v => v.Y)) < -6, "Nothing stands out.");
+            if (kind is not (DrawerKnob.Screw or DrawerKnob.FingerHole)) Assert.True(model.Parts.Min(p => p.Assembled.Vertices.Min(v => v.Y)) < -6, "Nothing stands out.");
         }
     }
 
@@ -186,5 +186,23 @@ public class StackJointTests
         Assert.Contains("room", Of(new() { Height = 40, Openings = new Opening[] { new() { Width = 120, Bottom = 8 } } }));
         var hopper = Build(new() { Bins = new BinDesign[] { new() { Front = new() { IsUsed = true }, Knob = new() { Kind = DrawerKnob.Ball } } } });
         Assert.Contains(hopper.Bins[0].Notes, n => n.Contains("knob"));
+    }
+
+    [Fact]
+    public void A_hole_for_a_finger_is_in_the_middle_of_a_front()
+    {
+        var drawers = Build(new() { Drawers = new() { IsUsed = true, Knob = DrawerKnob.FingerHole, KnobSize = 24 }, Bins = new BinDesign[] { new() { Height = 70, Label = new() { Style = LabelStyle.None } } } });
+        var drawer = drawers.Parts.Single(p => p.Kind == PartKind.Drawer).Assembled;
+        var bins = Build(new() { Bins = new BinDesign[] { new() { Height = 70, Lid = new() { Style = LidStyle.None }, Label = new() { Style = LabelStyle.None }, Knob = new() { Kind = DrawerKnob.FingerHole, Size = 24 } } } });
+        foreach (var (mesh, width) in new[] { (drawer, drawers.Project.Frame.Width), (bins.Parts.Single(p => p.Kind == PartKind.Bin).Assembled, bins.Project.Frame.Width) })
+        {
+            // A line from the front to the back of the front wall
+            var probe = new Probe(mesh);
+            double low = mesh.Vertices.Min(v => v.Z), high = mesh.Vertices.Max(v => v.Z), middle = (low + high) / 2;
+            bool IsFree(double x, double z) => Enumerable.Range(0, 60).All(k => !probe.Column(width / 2 + x + .013, k * .1 + .011).Any(q => q.From < z && q.To > z));
+            Assert.True(IsFree(0, middle) && IsFree(8, middle) && IsFree(0, middle + 7), "There is no hole in the middle.");
+            Assert.False(IsFree(20, middle));
+            Assert.False(IsFree(0, middle + 22));
+        }
     }
 }

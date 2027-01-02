@@ -35,7 +35,7 @@ public sealed class PartMesher
         Outline Hole(double y, double height, double radius) => Outlines.Ellipse(new(y - radius, Z(height) - radius, 2 * radius, 2 * radius), 32);
         double free = b.Screw / 2 + .2, tight = b.Screw / 2 - .15;
 
-        var knuckle = Side(Knuckle(top), 1);
+        var knuckle = c.IsRaised ? isLid ? RaisedKnuckle().ToList() : Arm(c.HingeZ + c.KnuckleRadius, true) : Side(Knuckle(top), 1);
         foreach (var hinge in c.Hinges)
         {
             double third = hinge.Width / 3;
@@ -44,10 +44,13 @@ public sealed class PartMesher
                 if (i == 0 != isLid) continue;
                 double middle = hinge.Middle + i * third, half = third / 2 - (i == 0 ? BoxLayout.Play / 2 : 0);
                 // The screw bites into the knuckle that is farthest from its head.
-                var hole = Hole(c.HingeY, top + BoxLayout.Gap / 2, i == -hinge.Side ? tight : free);
+                var hole = Hole(c.HingeY, isLid ? c.Top - c.HingeZ : c.HingeZ, i == -hinge.Side ? tight : free);
                 Solids.LeftToRight(mesh, knuckle, new[] { hole }, middle - half, middle + half);
             }
-            if (b.HasBracketRibs) foreach (int i in new[] { -1, 1 }) Rib(hinge.Middle + i * third, 1);
+            // A plate between the arms stiffens them, below the knuckle of the lid.
+            double high = c.HingeZ - 1.1 * c.KnuckleRadius - .4;
+            if (c.IsRaised && !isLid && high > top + 1) Solids.LeftToRight(mesh, Arm(high, false), null, hinge.Middle - third / 2 - .2, hinge.Middle + third / 2 + .2);
+            if (b.HasBracketRibs && !c.IsRaised) foreach (int i in new[] { -1, 1 }) Rib(hinge.Middle + i * third, 1);
         }
         if (c.Latch is { } simple)
             foreach (var latch in c.Latches)
@@ -156,7 +159,8 @@ public sealed class PartMesher
         double wall = b.Wall, rim = c.Rim, flare = c.FlareStart(top), outer = BoxLayout.Lip + c.Groove;
         var profile = new List<(double Out, double H)> { (wall - b.Bevel, 0), (wall, b.Bevel), (wall, flare), (rim, top - BoxLayout.RimHeight), (rim, top - .5), (rim - .5, top) };
         if (b.HasGasket && !isLid) profile.AddRange(new[] { (outer, top), (outer, top - BoxLayout.GrooveDepth), (BoxLayout.Lip, top - BoxLayout.GrooveDepth), (BoxLayout.Lip, top) });
-        if (b.HasGasket && isLid) profile.AddRange(new[] { (outer - .4, top), (outer - .6, top + BoxLayout.RidgeHeight), (BoxLayout.Lip + .6, top + BoxLayout.RidgeHeight), (BoxLayout.Lip + .4, top) });
+        // A ridge at the back could not leave the groove when the lid turns at its upper edge. The gasket is higher then.
+        if (b.HasGasket && isLid && !c.IsRaised) profile.AddRange(new[] { (outer - .4, top), (outer - .6, top + BoxLayout.RidgeHeight), (BoxLayout.Lip + .6, top + BoxLayout.RidgeHeight), (BoxLayout.Lip + .4, top) });
         double soft = Math.Min(1.5, b.CornerRadius - .4);
         double floor = isLid ? b.TopThickness : b.Floor;
         profile.AddRange(new[] { (0, top), (0, floor + soft), (-soft, floor) });
@@ -255,6 +259,25 @@ public sealed class PartMesher
         var last = On(c.HingeY, axis, r, -45);
         yield return last;
         foreach (var q in Slope(last, top)) yield return q;
+    }
+
+    /// <summary>The knuckle at the upper edge of the lid, level with the top, on which it is printed.</summary>
+    Outline RaisedKnuckle()
+    {
+        double r = c.KnuckleRadius, flat = r * .41421, z = c.HingeZ, root = c.Away / 2 + Math.Min(0, b.Wall - b.Bevel) - 1;
+        return new() { (root, z - r), (c.HingeY + flat, z - r), (c.HingeY + r, z - flat), (c.HingeY + r, z + flat), (c.HingeY + flat, z + r), (root, z + r) };
+    }
+
+    /// <summary>An arm of the base, which goes up behind the lid.</summary>
+    /// <param name="hasKnuckle">With an end that has room for the lid to turn.</param>
+    Outline Arm(double high, bool hasKnuckle)
+    {
+        double r = c.KnuckleRadius, near = c.HingeY - r, far = c.HingeY + r, cut = hasKnuckle ? r * (1 - .41421) : 0;
+        var result = new Outline { (c.RimFront - Overlap, c.BaseTop - .15), (near, c.BaseTop - .15), (near, high - cut) };
+        if (hasKnuckle) result.AddRange(new[] { (near + cut, high), (far - cut, high) });
+        result.AddRange(new[] { (far, high - cut), (far, c.ArmCorner) });
+        result.AddRange(Slope((far, c.ArmCorner), c.BaseTop).SkipLast(1));
+        return result;
     }
 
     IEnumerable<(double, double)> Ear(double top, double drop)
@@ -374,12 +397,12 @@ public sealed class PartMesher
         return mesh;
     }
 
-    /// <summary>A soft ring in the groove of the base. The ridge of the closed lid presses it together a little.</summary>
+    /// <summary>A soft ring in the groove of the base. The ridge of the closed lid, or the lid itself, presses it together a little.</summary>
     public TriangleMesh Gasket()
     {
         var mesh = new TriangleMesh();
         double low = c.BaseTop - BoxLayout.GrooveDepth;
-        Solids.Upright(mesh, c.Around(BoxLayout.Lip + c.Groove - .2), new[] { c.Around(BoxLayout.Lip + .2) }, low, low + BoxLayout.GasketHeight);
+        Solids.Upright(mesh, c.Around(BoxLayout.Lip + c.Groove - .2), new[] { c.Around(BoxLayout.Lip + .2) }, low, low + BoxLayout.GasketHeight + (c.IsRaised ? BoxLayout.RidgeHeight : 0));
         return mesh;
     }
 

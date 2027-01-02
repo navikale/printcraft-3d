@@ -2,9 +2,9 @@ namespace PrintCraft3D.Geometry;
 
 /// <summary>
 /// What pulls a drawer or a bin out. A notch is cut into the front. Balls, mushrooms and buttons are separate parts with a peg. Bars, cups, which are
-/// open at the top, and handles are printed with the front. Screw is a hole for a bought knob.
+/// open at the top, and handles are printed with the front. Screw is a hole for a bought knob, and a finger hole is in the middle of the front.
 /// </summary>
-public enum DrawerKnob { Ball, Bar, Notch, None, Mushroom, Button, Cup, Handle, Screw }
+public enum DrawerKnob { Ball, Bar, Notch, None, Mushroom, Button, Cup, Handle, Screw, FingerHole }
 
 /// <summary>The shapes of knobs, for the fronts of all tools. Everything that is printed with a front has slopes below, so it prints without support.</summary>
 public static class Knobs
@@ -16,7 +16,8 @@ public static class Knobs
     /// <summary>Printed with the front, and as wide as wanted.</summary>
     public static bool IsWide(DrawerKnob kind) => kind is DrawerKnob.Bar or DrawerKnob.Cup or DrawerKnob.Handle;
     /// <summary>Radius of the hole in the front. Null for none.</summary>
-    public static double? Hole(DrawerKnob kind) => IsLoose(kind) ? PegRadius + PegPlay : kind == DrawerKnob.Screw ? ScrewRadius : null;
+    /// <param name="half">Half the size of the knob.</param>
+    public static double? Hole(DrawerKnob kind, double half) => kind == DrawerKnob.FingerHole ? half : IsLoose(kind) ? PegRadius + PegPlay : kind == DrawerKnob.Screw ? ScrewRadius : null;
 
     /// <summary>Half the height of what a knob takes up on a front.</summary>
     /// <param name="most">What is printed with the front gets lower where there is less room.</param>

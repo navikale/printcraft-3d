@@ -70,11 +70,42 @@ public class HookAndPinTests
         foreach (var mesh in new[] { lid.Assembled, lid.Opened }) Assert.True(mesh.Vertices.Max(v => v.Y) < body.Vertices.Max(v => v.Y));
     }
 
+    [Theory]
+    [InlineData(HookKind.Keyholes, LidLatchKind.Lever, 3)]
+    [InlineData(HookKind.Magnets, LidLatchKind.SpringArm, 4)]
+    [InlineData(HookKind.PlateSides, LidLatchKind.Magnets, 3)]
+    [InlineData(HookKind.Pegboard, LidLatchKind.Lever, 3)]
+    [InlineData(HookKind.Cleat, LidLatchKind.None, 3)]
+    public void Lids_open_before_the_wall(HookKind kind, LidLatchKind latch, double screw)
+    {
+        foreach (bool hasGasket in new[] { true, false })
+        {
+            var box = new HingedBox { Width = 200, Depth = 120, BaseHeight = 100, LidHeight = 40, HasGasket = hasGasket, Screw = screw, LatchKind = latch, HasPrintedPins = true, Hooks = new() { Kind = kind, Gap = kind == HookKind.Pegboard ? 6 : 12 } };
+            var model = AssertFits(box);
+            Assert.DoesNotContain(model.Boxes[0].Notes, n => n.Contains("There are no") || n.Contains("There is no") || n.Contains("no latch"));
+            var layout = new BoxLayout(model.Project.Boxes[0]);
+            Assert.True(layout.IsRaised);
+            var (body, lid) = (model.Parts.Single(p => p.Kind == PartKind.Base).Assembled, model.Parts.Single(p => p.Kind == PartKind.Lid));
+            Probe fixedPart = new(body);
+            double wall = layout.Hooks!.Value.Place(layout.Hooks.Value.Shape.Face, 0, 0).Y;
+            if (hasGasket) Assert.InRange(Probe.Interference(new(lid.Assembled), new(model.Parts.Single(p => p.Kind == PartKind.Gasket).Assembled)), .1, .5);
+            foreach (double angle in new[] { .5, 1, 2, 4, 20, 50, 90 })
+            {
+                var turned = HingedModelBuilder.Transformed(lid.Assembled, v => layout.Opened(v, angle));
+                // The levers and arms are pulled out of the way first.
+                if (latch is LidLatchKind.None or LidLatchKind.Lever || angle > 15) Assert.True(Probe.Interference(fixedPart, new(turned), samples: 16000) < .05, $"The lid meets the base at {angle}°.");
+                Assert.True(turned.Vertices.Max(v => v.Y) < wall, $"The lid meets the wall at {angle}°.");
+            }
+        }
+    }
+
     [Fact]
     public void Lids_that_open_to_the_wall_are_told()
     {
         static string? Reason(HingeSide side, LidLatchKind latch, HookKind kind) => Conflicts.Hooks(ProjectLimits.Apply(new() { Boxes = new[] { new HingedBox { Width = 200, Depth = 120, BaseHeight = 90, HingeSide = side, LatchKind = latch, Hooks = new() { Kind = kind } } } }).Boxes[0]);
-        Assert.Contains("opens to the back", Reason(HingeSide.Back, LidLatchKind.Snap, HookKind.Keyholes));
+        Assert.Null(Reason(HingeSide.Back, LidLatchKind.Lever, HookKind.Keyholes));
+        Assert.Contains("too high", Conflicts.Hooks(ProjectLimits.Apply(new() { Boxes = new[] { new HingedBox { Width = 200, Depth = 120, BaseHeight = 90, LidHeight = 100, Hooks = new() { Kind = HookKind.Keyholes } } } }).Boxes[0]));
+        Assert.Contains("jam", Conflicts.Latch(ProjectLimits.Apply(new() { Boxes = new[] { new HingedBox { Width = 200, Depth = 120, BaseHeight = 90, Hooks = new() { Kind = HookKind.Keyholes } } } }).Boxes[0], LidLatchKind.Snap));
         Assert.Contains("latches", Reason(HingeSide.Front, LidLatchKind.Lever, HookKind.PlateSides));
         Assert.Contains("lid", Reason(HingeSide.Left, LidLatchKind.Snap, HookKind.PlateAbove));
     }
