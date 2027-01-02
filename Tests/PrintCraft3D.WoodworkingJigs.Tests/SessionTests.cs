@@ -69,15 +69,19 @@ public sealed class SessionTests : IDisposable
     }
 
     [Fact]
-    public void Another_kind_begins_with_its_usual_measures()
+    public void Jigs_know_the_ready_made_one_they_began_with()
     {
         var session = Start().Session;
-        session.Execute(new ChangeJig(session.Document.SelectedJig with { Board = 22, Margin = 40 }));
-        session.Execute(new ChangeKind(JigKind.Dowels));
-        var jig = session.Document.SelectedJig;
-        Assert.Equal((JigKind.Dowels, 22.0, 12.0, 8.0), (jig.Kind, jig.Board, jig.Margin, jig.Drill.Bit));
-        session.Undo();
-        Assert.Equal((JigKind.Drill, 40.0), (session.Document.SelectedJig.Kind, session.Document.SelectedJig.Margin));
+        session.Execute(new UseSet(Set("Corner holder with a drill guide")));
+        session.Execute(new ChangeJig(session.Document.SelectedJig with { Name = "Mine", Board = 22 }));
+        Assert.Equal("Corner holder with a drill guide", session.Document.SelectedJig.Template);
+        string path = Path.Combine(folder, "template.scjig");
+        session.Save(path);
+        session.New();
+        session.Open(path);
+        Assert.Equal(("Mine", "Corner holder with a drill guide"), (session.Document.SelectedJig.Name, session.Document.SelectedJig.Template));
+        // Without a choice for the kind of jig, there has to be a ready-made one of each.
+        Assert.Equal(Enum.GetValues<JigKind>().Length, JigSets.All.Select(s => s.Create().Kind).Distinct().Count());
     }
 
     [Fact]
@@ -125,7 +129,7 @@ public sealed class SessionTests : IDisposable
     [Fact]
     public void Broken_values_are_repaired_and_extremes_can_be_built()
     {
-        var p = ProjectLimits.Apply(new() { Name = "", Printer = null!, Jigs = new[] { null!, new Jig { Name = null!, Margin = double.NaN, Drill = null!, Fence = null!, Router = null!, Hardware = null!, Setup = null!, Split = null!, Pocket = null!, Holder = null!, Front = null!, Clamp = null!, Gauge = null!, Label = null! }, new Jig { Kind = (JigKind)99, Joint = (DowelJoint)99, Router = new() { Shape = (RouterShape)99 } } } });
+        var p = ProjectLimits.Apply(new() { Name = "", Printer = null!, Jigs = new[] { null!, new Jig { Name = null!, Margin = double.NaN, Drill = null!, Fence = null!, Router = null!, Hardware = null!, Setup = null!, Split = null!, Pocket = null!, Holder = null!, Holes = null!, Front = null!, Clamp = null!, Gauge = null!, Label = null! }, new Jig { Kind = (JigKind)99, Joint = (DowelJoint)99, Router = new() { Shape = (RouterShape)99 } } } });
         Assert.Equal(("Untitled", 2), (p.Name, p.Jigs.Count));
         Assert.Equal((JigKind.Drill, DowelJoint.Edge, RouterShape.Rectangle), (p.Jigs[1].Kind, p.Jigs[1].Joint, p.Jigs[1].Router.Shape));
         Assert.Equal(JigJson.Serialize(p), JigJson.Serialize(ProjectLimits.Apply(p)));
@@ -142,7 +146,8 @@ public sealed class SessionTests : IDisposable
             {
                 Kind = kind, Thickness = v, Margin = v, CornerRadius = v, Board = v, DowelOffset = v, Joint = (DowelJoint)(more % 3), HasTest = true, Label = more == 1 ? new string('o', 99) : "",
                 // Grids of hundreds of holes take long to check, and say no more.
-                Drill = new() { Bit = v, HasSleeve = more % 2 == 1, Sleeve = v, Columns = Math.Min(n, 6), SpacingX = v, Rows = Math.Min(n, 2), SpacingY = v, Angle = more < 2 ? -v : v, Depth = v },
+                Drill = new() { Bit = v, HasSleeve = more % 2 == 1, Sleeve = v, Columns = Math.Min(n, 6), SpacingX = v, Rows = Math.Min(n, 2), SpacingY = v, Angle = more < 2 ? -v : v, Depth = v, SleeveLength = v, HasInsert = more > 1, Insert = v, InsertLength = v },
+                Holes = new() { IsOn = true, Count = n, First = v, Spacing = v, Guide = v },
                 Fence = new() { Kind = fence, Front = v, Side = v, Height = v, Thickness = v, IsMirrored = more > 1 },
                 Hardware = new() { Kind = (HardwareKind)(more % 4), Spacing = v, IsUpright = v > 0, Cup = v, CupEdge = v, CupScrews = v, CupScrewsBack = v },
                 Router = new() { Shape = (RouterShape)(more % 5), Use = (RouterUse)(more / 5), Width = v, Depth = v, Radius = v, Sides = n, Bit = v, Guide = v, HasScrews = true, Screw = v },

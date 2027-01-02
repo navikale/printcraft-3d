@@ -128,6 +128,18 @@ sealed class JigAids
 
     // ---- Holders for the edges of panels
 
+    /// <summary>Measures of a lever: the play of its disk, its radius, and half of its gap in the wall.</summary>
+    static (double Round, double Off, double Gap) LeverOf(Holder h)
+    {
+        double round = h.Wall + 7, off = h.Play + 1.5, reach = round + off;
+        return (round, off, Math.Sqrt(Math.Max(1, reach * reach - 7.9 * 7.9)) + .8);
+    }
+
+    /// <summary>Half of the width of the block that guides a drill. A sleeve needs more room than a drill.</summary>
+    static double GuideHalf(Jig jig) => (jig.Drill.HasSleeve && Conflicts.Sleeve(jig) is null ? jig.Drill.Sleeve : jig.Cut) / 2 + 4;
+
+    internal static bool HasRoomForLevers(Jig jig) => (jig.Board + jig.Holder.Play) / 2 + jig.Holder.Arm - 2 * LeverOf(jig.Holder).Gap - 5 > GuideHalf(jig) + 1;
+
     void Panels()
     {
         var h = jig.Holder;
@@ -158,16 +170,28 @@ sealed class JigAids
         if (hasFront) { Inner(1, -1); Inner(-1, -1); }
 
         // A lever pushes the panel to the other wall, through a gap in the outer one.
+        double low = -high;
         bool hasLevers = h.HasLever && Conflicts.Lever(jig) is null;
-        double play = h.Play, round = w + 7, off = play + 1.5, reach = round + off, gap = Math.Sqrt(Math.Max(1, reach * reach - 7.9 * 7.9)) + .8, pivot = -half + play + .6 - reach, at = hasLeft ? 0 : far - gap - 5;
+        bool isGuide = jig.IsGuide;
+        var (round, off, gap) = LeverOf(h);
+        double play = h.Play, reach = round + off, pivot = -half + play + .6 - reach, at = hasLeft && !isGuide ? 0 : far - gap - 5, guide = GuideHalf(jig);
         static (double, double) Same((double X, double Y) q) => q;
         static (double, double) Swapped((double X, double Y) q) => (q.Y, q.X);
         void Outer(double from, Func<(double X, double Y), (double X, double Y)> map)
         {
-            foreach (var (a, b) in hasLevers ? new[] { (from, at - gap), (at + gap, far) } : new[] { (from, far) })
+            // The drill goes through the wall in front only.
+            var gaps = new List<(double From, double To)>();
+            if (isGuide && !hasFront && map == Same) gaps.Add((Bite - guide, guide - Bite));
+            if (hasLevers) gaps.Add((at - gap, at + gap));
+            double begin = from;
+            var walls = new List<(double From, double To)>();
+            foreach (var (a, b) in gaps) { walls.Add((begin, a)); begin = b; }
+            walls.Add((begin, far));
+            foreach (var (a, b) in walls)
                 if (b - a > .5) Wall(m => Map(Outlines.Rectangle(Rect2.Between((a, -side), (b, -half - m))), map));
         }
         if (!hasFront) Outer(-left, Same);
+        if (isGuide) low = -Math.Max(high, DrillGuide(mesh, half + mouth, guide, floor));
         if (!hasLeft) Outer(-front, Swapped);
         double thick = Math.Min(high - 1, 12), screw = 2.1 + printer.HoleExtra / 2;
         var levers = new List<Solid>();
@@ -200,9 +224,36 @@ sealed class JigAids
         if (!hasLevers) made.Hints.Add("Put one on each corner of the edges, above and below, while the glue sets.");
 
         double t = jig.Board / 2, longer = far + 40;
-        Wood(Outlines.Rectangle(Rect2.Between((hasLeft ? -longer : -t, -t), (longer, t))), -high - 50, -.02);
-        Wood(Outlines.Rectangle(Rect2.Between((-t, t + .05), (t, longer))), -high - 50, -.02);
-        if (hasFront) Wood(Outlines.Rectangle(Rect2.Between((-t, -longer), (t, -t - .05))), -high - 50, -.02);
+        Wood(Outlines.Rectangle(Rect2.Between((hasLeft ? -longer : -t, -t), (longer, t))), low - 50, -.02);
+        Wood(Outlines.Rectangle(Rect2.Between((-t, t + .05), (t, longer))), low - 50, -.02);
+        if (hasFront) Wood(Outlines.Rectangle(Rect2.Between((-t, -longer), (t, -t - .05))), low - 50, -.02);
+    }
+
+    /// <summary>A block at the front of a holder that guides a drill through one panel into the middle of the next.</summary>
+    /// <param name="from">From the middle of the panel to the block.</param>
+    /// <returns>How far it reaches down.</returns>
+    double DrillGuide(TriangleMesh mesh, double from, double half, double floor)
+    {
+        var (holes, d) = (jig.Holes, jig.Drill);
+        double r = half - 4 + printer.HoleExtra / 2, narrow = Math.Min(r, jig.Cut / 2 + printer.HoleExtra / 2 + .5), length = holes.Guide;
+        bool hasSleeve = r - narrow >= .1;
+        if (hasSleeve && 1 + r - narrow > length - 2) length = 3 + r - narrow;
+        double first = Math.Max(holes.First, r + 1.5), step = Math.Max(holes.Spacing, 2 * r + 2);
+        if (first > holes.First + .01) made.Notes.Add($"The first hole is {first:0.#} mm from the edge, because it needs the room.");
+        if (holes.Count > 1 && step > holes.Spacing + .01) made.Notes.Add($"The holes are {step:0.#} mm apart, because they need the room.");
+        double end = Math.Max(jig.Holder.Height, first + (holes.Count - 1) * step + r + 4);
+        Hole Bore(double z)
+        {
+            (Outline, double) Ring(double radius, double at) => (Circle(0, z, radius), at);
+            return new(hasSleeve ? new[] { Ring(narrow, 0), Ring(narrow, 1), Ring(r, 1 + r - narrow), Ring(r, length) } : new[] { Ring(r, 0), Ring(r, length) });
+        }
+        Block.Add(mesh, Outlines.Rectangle(Rect2.Between((-half, -end), (half, floor))), Enumerable.Range(0, holes.Count).Select(i => Bore(-first - i * step)).ToList(), 0, length, (u, v, t) => new(u, -from - t, v));
+        // The panel has some play, so the block is not quite at the wood.
+        double stop = JigModelBuilder.SleeveIn(jig, length, holes.Count * jig.Copies, made.Notes, made.Hardware) + from - jig.Board / 2 + jig.Board + jig.Deep;
+        made.Hints.Add($"Stop on the drill: {Size(Math.Round(stop, 1))} from its tip, for holes that go through the first panel and {Size(jig.Deep)} into the next.");
+        if (d.HasInsert) made.Hints.Add($"The hole of {Size(jig.Cut)} for the insert goes through the first panel too. Use a bolt with a wide head or a washer there.");
+        if (jig.Cut > jig.Board / 2) made.Notes.Add($"Holes of {Size(jig.Cut)} can split the edge of a panel of {Size(jig.Board)}.");
+        return end;
     }
 
     /// <summary>Turns all faces around, after a mesh was mirrored.</summary>

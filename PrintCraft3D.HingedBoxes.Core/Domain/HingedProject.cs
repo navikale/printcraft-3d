@@ -7,6 +7,8 @@ namespace PrintCraft3D.HingedBoxes.Domain;
 public sealed record HingedProject
 {
     public string Name { get; init; } = "Untitled";
+    /// <summary>The ready-made design that it began with, to show its name. Null for none.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public string? Template { get; init; }
     /// <summary>Joints that hold neighboring boxes together, at the left and the right side of their bases.</summary>
     public SideJoint SideJoint { get; init; }
     public SideLink SideLink { get; init; } = new();

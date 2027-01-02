@@ -15,7 +15,10 @@ public static class JigSets
     static Jig Router(string name, Routing router) => Of(JigKind.Router, name) with { Router = router };
     static Jig Block(string name, Setup setup) => Of(JigKind.Setup, name) with { Setup = setup };
 
-    public static IReadOnlyList<JigSet> All { get; } = new JigSet[]
+    /// <summary>Each jig remembers which one it began with.</summary>
+    public static IReadOnlyList<JigSet> All { get; } = Ready().Select(set => set with { Create = () => set.Create() with { Template = set.Name } }).ToList();
+
+    static JigSet[] Ready() => new JigSet[]
     {
         new(Drilling, "Straight drill guide", "One hole of 8 mm at a right angle, 20 mm from the edge.", () => Of(JigKind.Drill, "Drill guide 8") with { Thickness = 25, Margin = 20, Drill = new() { Bit = 8, Columns = 1, Depth = 25 }, Fence = new() { Front = 20 } }),
         new(Drilling, "Row of holes with sleeves", "Four holes for a 5 mm drill in metal sleeves of 8 mm.", () => Of(JigKind.Drill, "Sleeve guide 5") with { Thickness = 16, Drill = new() { HasSleeve = true }, HasTest = true }),
@@ -30,6 +33,7 @@ public static class JigSets
 
         new(Cabinets, "Shelf pins, 32 mm system", "Seven holes of 5 mm, 37 mm from the edge, and a pin to go on with the row.", () => Of(JigKind.ShelfPins, "Shelf pins 32")),
         new(Cabinets, "Shelf pins, 1/4 in", "Holes 1 1/4 in apart, with a pin to go on with the row.", () => Of(JigKind.ShelfPins, "Shelf pins 1-4 in") with { IsInch = true, Drill = new() { Bit = Inch / 4, Columns = 6, SpacingX = 1.25 * Inch, Depth = .375 * Inch }, Fence = new() { Front = 1.5 * Inch } }),
+        new(Cabinets, "Shelf pins in metal inserts", "Holes of 7 mm for brass inserts of 10 mm, which take pins of 5 mm.", () => Of(JigKind.ShelfPins, "Shelf pin inserts") with { Drill = new() { Columns = 7, HasInsert = true, Insert = 7, InsertLength = 10 } }),
         new(Cabinets, "Long row of shelf pins", "13 holes in two pieces that are joined with rails.", () => Of(JigKind.ShelfPins, "Shelf pins long") with { Drill = new() { Columns = 13 } }),
         new(Cabinets, "Handles, 128 mm", "Two holes near the corner of a door.", () => Of(JigKind.Hardware, "Handle 128")),
         new(Cabinets, "Knobs on doors", "One hole, 40 mm from both edges.", () => Of(JigKind.Hardware, "Knob") with { Hardware = new() { Kind = HardwareKind.Knob }, Fence = new() { Kind = FenceKind.Corner, Front = 40, Side = 40 } }),
@@ -47,6 +51,9 @@ public static class JigSets
 
         new(Assembly, "Corner holder, 18 mm panels", "Goes over the edges of two panels, and holds them square.", () => Of(JigKind.Panels, "Corner holder 18") with { Copies = 4 }),
         new(Assembly, "Corner holder with levers", "Two levers clamp the panels. Each turns on an M4 screw.", () => Of(JigKind.Panels, "Corner clamp 18") with { Holder = new() { HasLever = true, Arm = 60, Height = 25 } }),
+        new(Assembly, "Corner holder with a drill guide", "Two holes of 4 mm through one panel into the middle of the next, for screws.", () => Of(JigKind.Panels, "Corner drill guide 18") with { Holes = new() { IsOn = true } }),
+        new(Assembly, "Corner holder for metal inserts", "Holes of 8 mm for threaded inserts of M6, 13 mm long. Type the sizes of yours.", () => Of(JigKind.Panels, "Insert guide 18") with { Holes = new() { IsOn = true }, Drill = new() { HasInsert = true } }),
+        new(Assembly, "T holder with sleeves and a lever", "Steel sleeves guide a 4 mm drill into the end of a shelf, while a lever clamps it.", () => Of(JigKind.Panels, "T drill guide 18") with { Holder = new() { Joint = PanelJoint.Tee, HasLever = true, Arm = 60, Height = 25 }, Holes = new() { IsOn = true }, Drill = new() { Bit = 4, Depth = 30, HasSleeve = true, Sleeve = 8, SleeveLength = 12 } }),
         new(Assembly, "T holder, 18 mm panels", "For a shelf or a middle wall.", () => Of(JigKind.Panels, "T holder 18") with { Copies = 2, Holder = new() { Joint = PanelJoint.Tee } }),
         new(Assembly, "Drawer fronts, 3 mm gap", "Four clips that keep fronts of 18 mm apart.", () => Of(JigKind.Fronts, "Front spacer 3")),
         new(Assembly, "Clamping square, 120 mm", "Lies in a corner, with an opening for clamps.", () => Of(JigKind.Clamping, "Square 120")),
@@ -65,12 +72,10 @@ public static class JigSets
 
 /// <summary>Puts a ready-made jig in the place of the selected one, or beside it.</summary>
 public sealed record UseSet(JigSet Set, bool IsAdded = false) : ICommand;
-/// <summary>Makes the selected jig one of another kind, with measures that are usual for it.</summary>
-public sealed record ChangeKind(JigKind Kind) : ICommand;
 
-public sealed class PresetsFeature : IFeature<JigDocument>, ICommandHandler<UseSet, JigDocument>, ICommandHandler<ChangeKind, JigDocument>
+public sealed class PresetsFeature : IFeature<JigDocument>, ICommandHandler<UseSet, JigDocument>
 {
-    public void Register(CommandDispatcher<JigDocument> commands) => commands.Handle<UseSet>(this).Handle<ChangeKind>(this);
+    public void Register(CommandDispatcher<JigDocument> commands) => commands.Handle<UseSet>(this);
 
     public CommandResult Handle(UseSet command, JigDocument document)
     {
@@ -79,16 +84,5 @@ public sealed class PresetsFeature : IFeature<JigDocument>, ICommandHandler<UseS
         else list[document.Selected] = command.Set.Create();
         document.Project = document.Project with { Jigs = list };
         return CommandResult.Applied($"{command.Set.Name} {(command.IsAdded ? "added" : "applied")}.");
-    }
-
-    public CommandResult Handle(ChangeKind command, JigDocument document)
-    {
-        var old = document.SelectedJig;
-        if (old.Kind == command.Kind) return CommandResult.Cancelled();
-        var list = document.Project.Jigs.ToList();
-        // What belongs to the wood and the look stays.
-        list[document.Selected] = Jig.Usual(command.Kind) with { Copies = old.Copies, Board = old.Board, IsInch = old.IsInch, HasLabel = old.HasLabel, HasMarks = old.HasMarks, Split = old.Split };
-        document.Project = document.Project with { Jigs = list };
-        return CommandResult.Done;
     }
 }

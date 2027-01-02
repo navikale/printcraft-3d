@@ -24,6 +24,7 @@ sealed class PreviewArea
     readonly OrbitCamera camera;
     readonly ResizeHandles handles;
     readonly SizeMarks sizes;
+    readonly TextBlock template = PresetMenu.Mark();
     readonly TextBlock title = new() { FontSize = 13, FontWeight = FontWeights.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis };
     readonly TextBlock details = Ui.Text("", "Caption"), notes = Ui.Text("", "Caption");
     readonly Border notesChip;
@@ -65,7 +66,7 @@ sealed class PreviewArea
 
         var view = Ui.Fill(new DockPanel(), new UIElement[]
         {
-            Ui.Stack(title, details.Spaced(0, 3, 0, 0)).Spaced(12, 7, 12, 6).Docked(Dock.Top),
+            Ui.Stack(template, title, details.Spaced(0, 3, 0, 0)).Spaced(12, 7, 12, 6).Docked(Dock.Top),
             Ui.Fill(new Grid { ClipToBounds = true }, new UIElement[] { viewport, sizes, surface, sizes.Grips, handles.View, notesChip, hint })
         });
         view.SetResourceReference(Panel.BackgroundProperty, "CanvasSurface");
@@ -284,6 +285,7 @@ sealed class PreviewArea
         int index = Math.Min(session.Document.Selected, model.Jigs.Count - 1);
         var jig = model.Jigs[index];
         string Size(params double[] sizes) => $"{string.Join(" × ", sizes.Select(units.Format))} {units.Label()}";
+        PresetMenu.Show(template, model.Project.Jigs[index].Template);
         title.Text = $"{jig.Name}  ·  {Size(jig.Size.X, jig.Size.Y, jig.Size.Z)}{(jig.Hints.Count > 0 ? $"  ·  {jig.Hints[0]}" : "")}";
         details.Text = $"About {jig.Material * PlaGramsPerCubicMillimeter:0} g of PLA  ·  all together {model.Parts.Sum(p => JigModelBuilder.Volume(p.Printed)) * PlaGramsPerCubicMillimeter:0} g, {model.Parts.Count} part{(model.Parts.Count == 1 ? "" : "s")}{(model.Hardware.Count > 0 ? $"  ·  to buy: {string.Join(", ", model.Hardware)}" : "")}";
         // What applies to several units is said once.

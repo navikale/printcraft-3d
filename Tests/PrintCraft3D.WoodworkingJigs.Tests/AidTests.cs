@@ -93,6 +93,78 @@ public class AidTests
         }
     }
 
+    /// <summary>A rod from the front, with its middle at a place on the panels.</summary>
+    static TriangleMesh Rod(double z, double radius, double from, double to)
+    {
+        var mesh = new TriangleMesh();
+        Solids.Prism(mesh, Outlines.Ellipse(new(-radius, z - radius, 2 * radius, 2 * radius), 48), null, (x, h, t) => new(x, -t, h), -to, -from);
+        return mesh;
+    }
+
+    public static IEnumerable<object[]> Guides => from joint in new[] { PanelJoint.Corner, PanelJoint.Tee } from lever in new[] { false, true } from v in Enumerable.Range(0, 4) select new object[] { joint, lever, v };
+
+    [Theory, MemberData(nameof(Guides))]
+    public void Drills_go_through_one_panel_into_the_middle_of_the_next(PanelJoint joint, bool hasLever, int variant)
+    {
+        bool hasSleeve = variant % 2 == 1, hasInsert = variant > 1;
+        var jig = Jig.Usual(JigKind.Panels) with
+        {
+            Holder = new() { Joint = joint, HasLever = hasLever, Arm = 60 }, Holes = new() { IsOn = true, Count = 3, First = 15, Spacing = 30, Guide = 20 },
+            Drill = new() { Bit = 4, Depth = 25, HasSleeve = hasSleeve, Sleeve = 12, SleeveLength = hasSleeve ? 30 : 0, HasInsert = hasInsert, Insert = 8, InsertLength = 13 }
+        };
+        double size = hasInsert ? 8 : 4, deep = hasInsert ? 14 : 25, outside = hasSleeve ? 12 : size;
+        var model = Build(jig);
+        Assert.DoesNotContain(model.Jigs[0].Notes, n => n.Contains("room"));
+        Assert.Equal(hasLever, model.Parts.Any(p => p.Name.Contains("lever")));
+        var meshes = model.Parts.Select(p => Back(model, p.Assembled)).ToList();
+        double front = meshes[0].Vertices.Min(v => v.Y);
+        foreach (double depth in new[] { 15, 45, 75.0 })
+        {
+            // The drill is free from far in front up to the end of the second panel, and is guided.
+            Assert.All(meshes, mesh => Assert.True(Shared(mesh, Rod(-depth, size / 2, -120, 60)) < .01, "The drill touches the jig."));
+            Assert.True(Shared(meshes[0], Rod(-depth, size / 2 + .8, -120, 60)) > 1, "The drill is not guided.");
+            if (!hasSleeve) continue;
+            // Its sleeve stands on a shoulder in front of the wood.
+            double half = 9 + .15 + .8, shoulder = half + 1 + (12 - size) / 2 - .5;
+            Assert.All(meshes, mesh => Assert.True(Shared(mesh, Rod(-depth, 6, -120, -shoulder)) < .01, "The sleeve does not go in."));
+            Assert.True(Shared(meshes[0], Rod(-depth, 6, -120, -half)) > 1, "The sleeve falls through.");
+        }
+        // Where the stop meets the jig, or the sleeve that stands out of it
+        double start = 9 + .15 + .8 + (hasSleeve ? 1 + (12 - size) / 2 - .5 + 30 : 20);
+        string hint = model.Jigs[0].Hints.Single(h => h.StartsWith("Stop on the drill: "));
+        Assert.Equal(start + 9 + deep, double.Parse(hint["Stop on the drill: ".Length..hint.IndexOf(" mm")], CultureInfo.InvariantCulture), 1);
+        Assert.Equal(hasSleeve, model.Hardware.Any(h => h.StartsWith($"3 drill sleeves {size} x 12 mm, 30 mm long")));
+    }
+
+    [Fact]
+    public void Jigs_without_room_for_a_drill_say_why()
+    {
+        foreach (var jig in new[] { Jig.Usual(JigKind.Fronts), Jig.Usual(JigKind.Clamping), Jig.Usual(JigKind.Clamping) with { Clamp = new() { Kind = ClampKind.Blocks } }, Jig.Usual(JigKind.Panels) with { Holder = new() { Joint = PanelJoint.Cross } } })
+        {
+            Assert.NotNull(Conflicts.Holes(jig));
+            Assert.Equal(Build(jig).Parts[0].Printed.Vertices, Build(jig with { Holes = new() { IsOn = true } }).Parts[0].Printed.Vertices);
+        }
+        // Short arms have no room for a lever beside the drill.
+        var narrow = Jig.Usual(JigKind.Panels) with { Board = 12, Holder = new() { Arm = 30, HasLever = true }, Holes = new() { IsOn = true }, Drill = new() { HasSleeve = true, Sleeve = 12 } };
+        Assert.Contains("lever", Conflicts.Lever(narrow));
+        Assert.Single(Build(narrow).Parts);
+    }
+
+    [Theory]
+    [InlineData(0, 16)]
+    [InlineData(12, 16)]
+    [InlineData(20, 22.5)]
+    public void The_stop_on_the_drill_knows_the_sleeve_and_the_insert(double sleeve, double top)
+    {
+        // The shoulder of a sleeve of 12 mm around a hole of 8 mm is 2.5 mm high.
+        var jig = new Jig { Thickness = 16, Drill = new() { Columns = 1, HasSleeve = true, Sleeve = 12, SleeveLength = sleeve, HasInsert = true, Insert = 8, InsertLength = 10 } };
+        var model = Build(jig);
+        Assert.StartsWith($"Stop on the drill: {(top + 11).ToString(CultureInfo.InvariantCulture)} mm", model.Jigs[0].Hints[0]);
+        var probe = new Probe(Back(model, model.Parts[0].Assembled));
+        foreach (var (radius, isFree) in new[] { (5.9, true), (6.3, false) }) Assert.Equal(isFree, !probe.IsSolid(radius, 37, 8));
+        foreach (var (radius, isFree) in new[] { (4.2, true), (5.5, false) }) Assert.Equal(isFree, !probe.IsSolid(radius, 37, .5));
+    }
+
     /// <summary>The middle of the hole for a screw in front of the outer wall.</summary>
     static (double X, double Y) Hinge(TriangleMesh mesh, double half)
     {

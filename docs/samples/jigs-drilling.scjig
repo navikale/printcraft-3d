@@ -9,6 +9,7 @@
   "Jigs": [
     {
       "Name": "Drill guide 8",
+      "Template": "Straight drill guide",
       "Copies": 1,
       "Kind": "Drill",
       "Thickness": 25,
@@ -19,6 +20,10 @@
         "Bit": 8,
         "HasSleeve": false,
         "Sleeve": 8,
+        "SleeveLength": 0,
+        "HasInsert": false,
+        "Insert": 8,
+        "InsertLength": 13,
         "Columns": 1,
         "SpacingX": 32,
         "Rows": 1,
@@ -81,6 +86,13 @@
         "HasWindow": true,
         "HasLever": false
       },
+      "Holes": {
+        "IsOn": false,
+        "Count": 2,
+        "First": 20,
+        "Spacing": 32,
+        "Guide": 15
+      },
       "Front": {
         "Gap": 3,
         "Length": 50,
@@ -124,6 +136,7 @@
     },
     {
       "Name": "Sleeve guide 5",
+      "Template": "Row of holes with sleeves",
       "Copies": 1,
       "Kind": "Drill",
       "Thickness": 16,
@@ -134,6 +147,10 @@
         "Bit": 5,
         "HasSleeve": true,
         "Sleeve": 8,
+        "SleeveLength": 0,
+        "HasInsert": false,
+        "Insert": 8,
+        "InsertLength": 13,
         "Columns": 4,
         "SpacingX": 32,
         "Rows": 1,
@@ -196,6 +213,13 @@
         "HasWindow": true,
         "HasLever": false
       },
+      "Holes": {
+        "IsOn": false,
+        "Count": 2,
+        "First": 20,
+        "Spacing": 32,
+        "Guide": 15
+      },
       "Front": {
         "Gap": 3,
         "Length": 50,
@@ -239,6 +263,7 @@
     },
     {
       "Name": "Angled 15",
+      "Template": "Angled holes, 15\u00B0",
       "Copies": 1,
       "Kind": "Drill",
       "Thickness": 20,
@@ -249,6 +274,10 @@
         "Bit": 10,
         "HasSleeve": false,
         "Sleeve": 8,
+        "SleeveLength": 0,
+        "HasInsert": false,
+        "Insert": 8,
+        "InsertLength": 13,
         "Columns": 3,
         "SpacingX": 40,
         "Rows": 2,
@@ -311,6 +340,13 @@
         "HasWindow": true,
         "HasLever": false
       },
+      "Holes": {
+        "IsOn": false,
+        "Count": 2,
+        "First": 20,
+        "Spacing": 32,
+        "Guide": 15
+      },
       "Front": {
         "Gap": 3,
         "Length": 50,
@@ -354,6 +390,7 @@
     },
     {
       "Name": "Grid 20",
+      "Template": "Grid of holes",
       "Copies": 1,
       "Kind": "Drill",
       "Thickness": 12,
@@ -364,6 +401,10 @@
         "Bit": 6,
         "HasSleeve": false,
         "Sleeve": 8,
+        "SleeveLength": 0,
+        "HasInsert": false,
+        "Insert": 8,
+        "InsertLength": 13,
         "Columns": 5,
         "SpacingX": 20,
         "Rows": 4,
@@ -426,6 +467,13 @@
         "HasWindow": true,
         "HasLever": false
       },
+      "Holes": {
+        "IsOn": false,
+        "Count": 2,
+        "First": 20,
+        "Spacing": 32,
+        "Guide": 15
+      },
       "Front": {
         "Gap": 3,
         "Length": 50,
@@ -469,6 +517,7 @@
     },
     {
       "Name": "Quarter inch",
+      "Template": "Marking plate, 1/4 in holes",
       "Copies": 1,
       "Kind": "Drill",
       "Thickness": 6,
@@ -479,6 +528,10 @@
         "Bit": 6.35,
         "HasSleeve": false,
         "Sleeve": 8,
+        "SleeveLength": 0,
+        "HasInsert": false,
+        "Insert": 8,
+        "InsertLength": 13,
         "Columns": 4,
         "SpacingX": 50.8,
         "Rows": 1,
@@ -540,6 +593,13 @@
         "Play": 0.3,
         "HasWindow": true,
         "HasLever": false
+      },
+      "Holes": {
+        "IsOn": false,
+        "Count": 2,
+        "First": 20,
+        "Spacing": 32,
+        "Guide": 15
       },
       "Front": {
         "Gap": 3,

@@ -7,6 +7,8 @@ namespace PrintCraft3D.TiltBins.Domain;
 public sealed record TiltProject
 {
     public string Name { get; init; } = "Untitled";
+    /// <summary>The ready-made design that it began with, to show its name. Null for none.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public string? Template { get; init; }
     public TiltJoints Joints { get; init; } = new();
     public Printer Printer { get; init; } = new();
     public IReadOnlyList<TiltUnit> Units { get; init; } = Array.Empty<TiltUnit>();

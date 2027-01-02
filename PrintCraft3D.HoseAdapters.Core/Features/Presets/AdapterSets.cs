@@ -55,8 +55,9 @@ public sealed class PresetsFeature : IFeature<AdapterDocument>, ICommandHandler<
     public CommandResult Handle(UseSet command, AdapterDocument document)
     {
         var list = document.Project.Adapters.ToList();
-        if (command.IsAdded) list.Insert(++document.Selected, command.Set.Create());
-        else list[document.Selected] = command.Set.Create();
+        var made = command.Set.Create() with { Template = command.Set.Name };
+        if (command.IsAdded) list.Insert(++document.Selected, made);
+        else list[document.Selected] = made;
         document.Project = document.Project with { Adapters = list };
         return CommandResult.Applied($"{command.Set.Name} {(command.IsAdded ? "added" : "applied")}.");
     }

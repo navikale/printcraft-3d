@@ -106,7 +106,7 @@ sealed class PreviewArea
         PreviewResizeModeBox.SelectedIndex = project.SharedDivider ? 1 : 0;
         refreshing = false;
         ShowLidsCheck.Visibility = project.Bins.Any(b => b.Lid is not null) ? Visibility.Visible : Visibility.Collapsed;
-        DrawerSizeText.Text = $"Plate inside: {units.Format(project.DrawerWidth)} × {units.Format(project.DrawerDepth)} {units.Label()}{(project.HasShapedDrawer ? $" · {project.DrawerShape!.Name}" : "")}";
+        DrawerSizeText.Text = $"{(string.IsNullOrEmpty(project.Template) ? "" : $"Ready-made: {project.Template}  ·  ")}Plate inside: {units.Format(project.DrawerWidth)} × {units.Format(project.DrawerDepth)} {units.Label()}{(project.HasShapedDrawer ? $" · {project.DrawerShape!.Name}" : "")}";
         var large = project.Bins.Where(b => !project.Printer.Fits(b)).Select(b => b.Name).ToList();
         if (large.Count > 0) DrawerSizeText.Text += $"  ·  Too large for the printer: {string.Join(", ", large)}";
         hovered = -1;

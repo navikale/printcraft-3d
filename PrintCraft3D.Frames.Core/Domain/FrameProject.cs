@@ -7,6 +7,8 @@ namespace PrintCraft3D.Frames.Domain;
 public sealed record FrameProject
 {
     public string Name { get; init; } = "Untitled";
+    /// <summary>The ready-made design that it began with, to show its name. Null for none.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public string? Template { get; init; }
     /// <summary>Rectangular frames hang together side by side, with loose keys in pockets at their backs.</summary>
     public bool HasSideKeys { get; init; }
     public Printer Printer { get; init; } = new();

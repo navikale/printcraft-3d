@@ -270,7 +270,7 @@ public class JigTests
         var usual = Jig.Usual(kind);
         var all = (from fence in Enum.GetValues<FenceKind>() where Conflicts.Fence(usual, fence) is null || kind == JigKind.Router
                    from isMirrored in new[] { false, true } where !isMirrored || fence == FenceKind.Corner
-                   from variant in Enumerable.Range(0, kind switch { JigKind.Router => 30, JigKind.Hardware => 8, JigKind.Dowels => 6, JigKind.Setup => 3, JigKind.Panels => 12, JigKind.Clamping => 10, _ => 4 })
+                   from variant in Enumerable.Range(0, kind switch { JigKind.Router => 30, JigKind.Hardware => 8, JigKind.Dowels => 6, JigKind.Setup => 3, JigKind.Panels => 24, JigKind.Clamping => 10, _ => 4 })
                    select (fence, isMirrored, variant)).ToList();
         Parallel.ForEach(all, c =>
         {
@@ -278,10 +278,10 @@ public class JigTests
             var jig = usual with
             {
                 Fence = usual.Fence with { Kind = fence, IsMirrored = isMirrored }, HasTest = true, CornerRadius = v % 2 * 8,
-                Drill = usual.Drill with { HasSleeve = v % 2 == 1, Sleeve = 12, Rows = 2, Angle = v / 2 * 25 },
+                Drill = usual.Drill with { HasSleeve = v % 2 == 1, Sleeve = 12, Rows = 2, Angle = v / 2 * 25, HasInsert = v % 4 > 1, SleeveLength = v % 3 * 10 }, Holes = new() { IsOn = v > 11, Count = v % 4 + 1, Guide = 10 + v },
                 Joint = (DowelJoint)(v % 3), DowelOffset = v % 2 * 8, Hardware = usual.Hardware with { Kind = (HardwareKind)(v % 4), IsUpright = v > 3 },
                 Router = new() { Shape = (RouterShape)(v % 5), Use = (RouterUse)(v / 5 % 3), HasScrews = v > 14 }, Setup = usual.Setup with { Kind = (SetupKind)(v % 3) },
-                Pocket = new() { Angle = 6 + 4 * v, Bit = 6.35 + v, Base = 60 + 20 * v }, Holder = new() { Joint = (PanelJoint)(v % 3), HasLever = v / 3 % 2 == 1, Height = v > 5 ? 30 : 15, HasWindow = v % 2 == 0, Wall = v > 5 ? 3 : 5 },
+                Pocket = new() { Angle = 6 + 4 * v, Bit = 6.35 + v, Base = 60 + 20 * v }, Holder = new() { Joint = (PanelJoint)(v % 3), HasLever = v / 3 % 2 == 1, Height = v > 5 ? 30 : 15, HasWindow = v % 2 == 0, Wall = v > 5 ? 3 : 5, Arm = v > 17 ? 80 : 45 },
                 Front = new() { Gap = 1.5 + v, HasBack = v % 2 == 0 }, Clamp = new() { Kind = (ClampKind)(v % 2), Angle = new[] { 90, 60, 45, 120, 150 }[v / 2 % 5], Length = 80 }, Gauge = new() { IsNarrow = v % 2 == 1, RodOffset = v - 2, Largest = 20 + 30 * v }
             };
             AssertPrintable(Build(jig), $"{kind} {c}");

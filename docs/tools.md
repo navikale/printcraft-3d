@@ -195,7 +195,8 @@ Guides for the drill, the router and the saw. Measures are taken from the edges 
 - **Router templates**: rectangle, circle, slot, polygon or the rounded corner of a board, with an opening, to go around, or both for an inlay. Type the size of the cut, the bit, and the guide bushing or bearing. The template is worked out from them.
 - **Setup blocks**: stairs and spacers for heights and gaps, and wedges for angles.
 - **Pocket holes**: a slope that guides a trim router, with a stop where the pocket ends. The screw leaves the end of the board in its middle. The text above the preview tells how far the bit stands out.
-- **Holders for panels**: go over the edges of panels at a corner, a T or a cross, with a window to see the joint, and levers that clamp.
+- **Holders for panels**: go over the edges of panels at a corner, a T or a cross, with a window to see the joint, and levers that clamp. At a corner or a T, a drill guide leads the drill through one panel into the middle of the next.
+- **Metal parts**: type the hole and the length of threaded inserts or inserts for shelf pins, and the outside and the length of drill sleeves. The holes and the stop on the drill are worked out from them.
 - **Spacers for drawer fronts**: clips that keep the same gap between fronts.
 - **Clamping squares and blocks**: for corners of 30 to 150 degrees, as a square with an opening for clamps, or as two blocks for one clamp across the corner.
 - **Radius gauge**: wings for the end of a caliper. The depth rod then measures the radius of a curve that bulges out. Type the measures of the caliper, and print the test piece first.
@@ -203,7 +204,7 @@ Guides for the drill, the router and the saw. Measures are taken from the edges 
 - **Labels** with the sizes are cut into the surface, in millimeters or as fractions of an inch.
 - **Pieces**: plates that are too long for the printer are cut between the holes, and joined with rails, rails that click, keys or magnets.
 - **Fit**: one value for the project makes printed holes wider, and a test piece with the same hole shows whether it is right. The text above the preview tells where the stop on the drill goes, and which sleeves to buy.
-- 36 ready-made jigs, several jigs in one project, and export as 3MF, STL or a ZIP print kit. **Paper templates** are SVG files in true size. Projects are saved as `.scjig` files (JSON format).
+- 40 ready-made jigs, several jigs in one project, and export as 3MF, STL or a ZIP print kit. **Paper templates** are SVG files in true size. Projects are saved as `.scjig` files (JSON format).
 
 Jigs print without supports. Try each on scrap wood, clamp it, and replace it when it is worn.
 

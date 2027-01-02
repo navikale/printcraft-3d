@@ -20,6 +20,19 @@ public sealed class SessionTests : IDisposable
     public void Dispose() => Directory.Delete(folder, true);
 
     [Fact]
+    public void Files_keep_the_name_of_the_ready_made_design()
+    {
+        var session = Start().Session;
+        session.Execute(new UseSet(TiltSets.All[1]));
+        string path = Path.Combine(folder, "template" + ".project");
+        session.Save(path);
+        session.New();
+        Assert.Null(session.Project.Template);
+        session.Open(path);
+        Assert.Equal(TiltSets.All[1].Name, session.Project.Template);
+    }
+
+    [Fact]
     public void Edits_can_be_undone_and_survive_a_restart()
     {
         var session = Start().Session;

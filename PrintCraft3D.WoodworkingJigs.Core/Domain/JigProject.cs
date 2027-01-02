@@ -43,6 +43,13 @@ public sealed record Drilling
     public bool HasSleeve { get; init; }
     /// <summary>Outside of the sleeve.</summary>
     public double Sleeve { get; init; } = 8;
+    /// <summary>Of the sleeve, or 0 if it ends with the plate.</summary>
+    public double SleeveLength { get; init; }
+    /// <summary>Holes in the wood are for threaded inserts or other parts of metal, which give them their size.</summary>
+    public bool HasInsert { get; init; }
+    /// <summary>The hole that an insert needs, as its maker says, and how long it is.</summary>
+    public double Insert { get; init; } = 8;
+    public double InsertLength { get; init; } = 13;
     public int Columns { get; init; } = 4;
     public double SpacingX { get; init; } = 32;
     public int Rows { get; init; } = 1;
@@ -51,6 +58,18 @@ public sealed record Drilling
     public double Angle { get; init; }
     /// <summary>How deep the hole in the wood is, for the stop on the drill.</summary>
     public double Depth { get; init; } = 12;
+}
+
+/// <summary>Holes through one panel into the end of the next, drilled through a holder.</summary>
+public sealed record JointHoles
+{
+    public bool IsOn { get; init; }
+    public int Count { get; init; } = 2;
+    /// <summary>From the edge of the panels, which the holder goes over, to the first hole.</summary>
+    public double First { get; init; } = 20;
+    public double Spacing { get; init; } = 32;
+    /// <summary>How long the holder guides the drill.</summary>
+    public double Guide { get; init; } = 15;
 }
 
 /// <summary>How a plate lies on the board.</summary>
@@ -188,6 +207,8 @@ public sealed record Split
 public sealed record Jig
 {
     public string Name { get; init; } = "Jig";
+    /// <summary>The ready-made design that it began with, to show its name. Null for none.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public string? Template { get; init; }
     public int Copies { get; init; } = 1;
     public JigKind Kind { get; init; }
     /// <summary>Of the plate, which guides the drill over this length.</summary>
@@ -207,6 +228,7 @@ public sealed record Jig
     public Setup Setup { get; init; } = new();
     public Pocket Pocket { get; init; } = new();
     public Holder Holder { get; init; } = new();
+    public JointHoles Holes { get; init; } = new();
     public FrontSpacer Front { get; init; } = new();
     public Clamping Clamp { get; init; } = new();
     public Gauge Gauge { get; init; } = new();
@@ -221,6 +243,11 @@ public sealed record Jig
     /// <summary>Adds a small block with the same holes, to try the fit first.</summary>
     public bool HasTest { get; init; }
 
+    /// <summary>Whether a drill goes through holes of the jig.</summary>
+    [JsonIgnore] public bool IsGuide => IsDrilled || Holes.IsOn && Conflicts.Holes(this) is null;
+    /// <summary>Diameter and depth of the holes in the wood. An insert has a little room below it.</summary>
+    [JsonIgnore] public double Cut => Drill.HasInsert && Conflicts.Insert(this) is null ? Drill.Insert : Drill.Bit;
+    [JsonIgnore] public double Deep => Drill.HasInsert && Conflicts.Insert(this) is null ? Drill.InsertLength + 1 : Drill.Depth;
     [JsonIgnore] public bool IsDrilled => Kind is JigKind.Drill or JigKind.ShelfPins or JigKind.Dowels or JigKind.Hardware;
     /// <summary>A plate that lies on the wood and can be cut for the printer. Everything else has a shape of its own.</summary>
     [JsonIgnore] public bool IsPlate => IsDrilled || Kind == JigKind.Router;
@@ -236,7 +263,7 @@ public sealed record Jig
         JigKind.Router => new() { Name = "Router template", Kind = kind, Thickness = 8, Margin = 35, Fence = new() { Kind = FenceKind.None, Front = 40 } },
         JigKind.Setup => new() { Name = "Setup block", Kind = kind, Fence = new() { Kind = FenceKind.None } },
         JigKind.PocketHoles => new() { Name = "Pocket hole jig", Kind = kind, Margin = 15, Fence = new() { Kind = FenceKind.None, Height = 12 } },
-        JigKind.Panels => new() { Name = "Panel holder", Kind = kind, Fence = new() { Kind = FenceKind.None } },
+        JigKind.Panels => new() { Name = "Panel holder", Kind = kind, Drill = new() { Bit = 4, Depth = 30 }, Fence = new() { Kind = FenceKind.None } },
         JigKind.Fronts => new() { Name = "Front spacer", Kind = kind, Copies = 4, Fence = new() { Kind = FenceKind.None } },
         JigKind.Clamping => new() { Name = "Clamping square", Kind = kind, Thickness = 20, Margin = 14, Fence = new() { Kind = FenceKind.None } },
         JigKind.RadiusGauge => new() { Name = "Radius gauge", Kind = kind, HasTest = true, Fence = new() { Kind = FenceKind.None } },

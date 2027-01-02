@@ -21,6 +21,19 @@ public sealed class SessionTests : IDisposable
     static BracketSet Set(string name) => BracketSets.All.Single(s => s.Name == name);
 
     [Fact]
+    public void Files_keep_the_name_of_the_ready_made_design()
+    {
+        var session = Start().Session;
+        session.Execute(new UseSet(BracketSets.All[1]));
+        string path = Path.Combine(folder, "template" + ".project");
+        session.Save(path);
+        session.New();
+        Assert.Null(session.Project.Brackets[0].Template);
+        session.Open(path);
+        Assert.Equal(BracketSets.All[1].Name, session.Project.Brackets[0].Template);
+    }
+
+    [Fact]
     public void Edits_can_be_undone_and_survive_a_restart()
     {
         var session = Start().Session;

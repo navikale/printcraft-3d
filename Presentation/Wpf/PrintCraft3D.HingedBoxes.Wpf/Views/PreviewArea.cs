@@ -28,6 +28,7 @@ sealed class PreviewArea
     readonly InsideMarks inside;
     /// <summary>The project with what is dragged inside in its new place.</summary>
     HingedProject? moved;
+    readonly TextBlock template = PresetMenu.Mark();
     readonly TextBlock title = new() { FontSize = 13, FontWeight = FontWeights.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis };
     readonly TextBlock details = Ui.Text("", "Caption"), notes = Ui.Text("", "Caption");
     readonly Border notesChip;
@@ -70,7 +71,7 @@ sealed class PreviewArea
 
         var view = Ui.Fill(new DockPanel(), new UIElement[]
         {
-            Ui.Stack(title, details.Spaced(0, 3, 0, 0)).Spaced(12, 7, 12, 6).Docked(Dock.Top),
+            Ui.Stack(template, title, details.Spaced(0, 3, 0, 0)).Spaced(12, 7, 12, 6).Docked(Dock.Top),
             Ui.Fill(new Grid { ClipToBounds = true }, new UIElement[] { viewport, sizes, inside, surface, sizes.Grips, handles.View, notesChip, hint })
         });
         view.SetResourceReference(Panel.BackgroundProperty, "CanvasSurface");
@@ -328,6 +329,7 @@ sealed class PreviewArea
         int index = Math.Min(session.Document.Selected, model.Boxes.Count - 1);
         var (box, design) = (model.Boxes[index], model.Project.Boxes[index]);
         string Size(params double[] sizes) => $"{string.Join(" × ", sizes.Select(units.Format))} {units.Label()}";
+        PresetMenu.Show(template, model.Project.Template);
         title.Text = $"{box.Name}  ·  inside {Size(design.Width, design.Depth, design.BaseHeight + design.LidHeight)}  ·  outside {Size(box.Outside.X, box.Outside.Y, box.Outside.Z)}{(box.Holes > 0 ? $"  ·  {box.Holes} holes" : "")}";
         details.Text = $"Holds {box.Capacity / 1000:0} ml  ·  about {box.Material * PlaGramsPerCubicMillimeter:0} g of PLA{(box.Screws.Count > 0 ? $"  ·  screws: {string.Join(", ", box.Screws)}" : "")}  ·  all together {model.Boxes.Sum(b => b.Material) * PlaGramsPerCubicMillimeter:0} g, {model.Parts.Count(p => p.IsPrinted)} parts";
         var all = model.Boxes.SelectMany(b => b.Notes.Select(n => $"{b.Name}: {n}")).ToList();

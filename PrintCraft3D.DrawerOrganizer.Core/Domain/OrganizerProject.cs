@@ -9,6 +9,8 @@ public sealed class OrganizerProject
     public const string DefaultName = "Drawer Organizer";
 
     public string Name { get; set; } = DefaultName;
+    /// <summary>The ready-made design that it began with, to show its name. Null for none.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public string? Template { get; set; }
     public double DrawerWidth { get; set; } = 215.9;
     public double DrawerDepth { get; set; } = 127;
     /// <summary>The outline of the drawer within its width and depth, or null for a rectangle.</summary>

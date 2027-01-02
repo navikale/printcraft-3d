@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using PrintCraft3D.Geometry;
 
 namespace PrintCraft3D.Canisters.Domain;
@@ -6,6 +7,8 @@ namespace PrintCraft3D.Canisters.Domain;
 public sealed record CanisterProject
 {
     public string Name { get; init; } = "Untitled";
+    /// <summary>The ready-made design that it began with, to show its name. Null for none.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public string? Template { get; init; }
     public CanisterFrame Frame { get; init; } = new();
     /// <summary>The lid of a stack, and of every separate jar that has none of its own.</summary>
     public LidDesign Lid { get; init; } = new();

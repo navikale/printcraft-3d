@@ -28,6 +28,7 @@ sealed class PreviewArea
     readonly InsideMarks inside;
     /// <summary>The project with what is dragged inside in its new place.</summary>
     CanisterProject? moved;
+    readonly TextBlock template = PresetMenu.Mark();
     readonly TextBlock title = new() { FontSize = 13, FontWeight = FontWeights.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis };
     readonly TextBlock details = Ui.Text("", "Caption"), notes = Ui.Text("", "Caption");
     readonly Border notesChip;
@@ -70,7 +71,7 @@ sealed class PreviewArea
 
         var view = Ui.Fill(new DockPanel(), new UIElement[]
         {
-            Ui.Stack(title, details.Spaced(0, 3, 0, 0)).Spaced(12, 7, 12, 6).Docked(Dock.Top),
+            Ui.Stack(template, title, details.Spaced(0, 3, 0, 0)).Spaced(12, 7, 12, 6).Docked(Dock.Top),
             Ui.Fill(new Grid { ClipToBounds = true }, new UIElement[] { viewport, sizes, inside, surface, sizes.Grips, handles.View, notesChip, hint })
         });
         view.SetResourceReference(Panel.BackgroundProperty, "CanvasSurface");
@@ -343,6 +344,7 @@ sealed class PreviewArea
         bool isLong = frame.Shape is BodyShape.Oval or BodyShape.Rectangle;
         double narrow = Body.Narrowest(frame);
         string Size(params double[] sizes) => $"{string.Join(" × ", sizes.Select(units.Format))} {units.Label()}";
+        PresetMenu.Show(template, model.Project.Template);
         title.Text = $"{canister.Name}  ·  {(isLong ? Size(frame.Length, frame.Size) : Size(frame.Size))} wide, {Size(frame.IsOpen ? design.Height + Feet.Rise(design.Feet) : design.Height + HingedLids.Neck(model.Project, index))} high{(frame.IsOpen && design.FrontHeight > 0 ? $", {Size(design.FrontHeight)} at the front" : "")}{(frame.IsOpen ? "" : $"  ·  opening {(isLong && (frame.HasShapedNeck || HingedLids.Neck(model.Project, index) == 0) ? Size(canister.Opening + frame.Length - narrow, canister.Opening + frame.Size - narrow) : Size(canister.Opening))}")}";
         details.Text = $"Holds {canister.Capacity / 1000:0} ml  ·  about {canister.Material * PlaGramsPerCubicMillimeter:0} g of PLA  ·  all together {Size(model.Height)} high, {model.Canisters.Sum(c => c.Material) * PlaGramsPerCubicMillimeter:0} g, {model.Parts.Count} parts";
         var all = model.Canisters.SelectMany(b => b.Notes.Select(n => $"{b.Name}: {n}")).ToList();

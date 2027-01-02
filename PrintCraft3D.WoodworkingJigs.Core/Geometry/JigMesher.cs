@@ -94,7 +94,7 @@ sealed class JigMesher
     /// <summary>A pin that holds the jig at the last hole, to go on with the row.</summary>
     public static Solid Pin(Jig jig, (double X, double Y) at)
     {
-        double r = Math.Max(.4, jig.Drill.Bit / 2 - .08), head = r + 3, length = jig.Thickness + Math.Min(jig.Drill.Depth, 15) - 1, bevel = Math.Min(.5, r / 3);
+        double r = Math.Max(.4, jig.Cut / 2 - .08), head = r + 3, length = jig.Thickness + Math.Min(jig.Deep, 15) - 1, bevel = Math.Min(.5, r / 3);
         var mesh = new TriangleMesh();
         Solids.Lathe(mesh, new[] { (head, 0.0), (head, 4), (r, 4), (r, 4 + length - bevel), (r - bevel, 4 + length) }, (x, y, z) => new(x, y, z));
         return new(" - index pin", JigModelBuilder.Transformed(mesh, v => new(at.X + v.X, at.Y - v.Y, jig.Thickness + 4 - v.Z)), mesh);

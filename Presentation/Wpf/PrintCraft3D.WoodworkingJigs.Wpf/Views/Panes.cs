@@ -18,12 +18,9 @@ sealed class JigPane
             form.Card("Jigs", List(session, form),
                 Ui.ToolRow(Ui.RowTool(Icons.Add, "Add a copy of this jig", () => session.Execute(new AddJig())), Ui.RowTool(Icons.Left, "Move to the left", () => session.Execute(new MoveJig(-1))), Ui.RowTool(Icons.Right, "Move to the right", () => session.Execute(new MoveJig(1))), Ui.RowTool(Icons.Delete, "Delete jig", () => session.Execute(new DeleteJig()), isDangerous: true))),
             form.Top(SetButton("Use a ready-made jig…", "Replace the selected jig", false).Spaced(0, 0, 0, PropertyRow.Gap), SetButton("Add a ready-made jig…", "Add one beside the selected jig", true).Spaced(0, 0, 0, PropertyRow.Gap)),
-            form.Section("Type",
+            form.Section("Name and copies",
                 form.Text("Name", () => It.Name, v => Set(It with { Name = v })),
-                form.Choice("Kind of jig", () => It.Kind, v => session.Execute(new ChangeKind(v)),
-                    (JigKind.Drill, "Drill guide"), (JigKind.ShelfPins, "Shelf pins"), (JigKind.Dowels, "Dowel joint"), (JigKind.Hardware, "Handles, knobs and hinges"), (JigKind.Router, "Router template"), (JigKind.Setup, "Setup blocks"), (JigKind.PocketHoles, "Pocket holes with a router"), (JigKind.Panels, "Holder for panels"), (JigKind.Fronts, "Spacer for drawer fronts"), (JigKind.Clamping, "Clamping square or blocks"), (JigKind.RadiusGauge, "Radius gauge for calipers")),
-                form.Count("Copies", () => It.Copies, v => Set(It with { Copies = v }), "How many of it are printed"),
-                form.Caption("Another type begins with measures that are usual for it. Undo brings the old one back.")),
+                form.Count("Copies", () => It.Copies, v => Set(It with { Copies = v }), "How many of it are printed")),
 
             When(j => j.Kind == JigKind.Dowels, form.Section("Joint",
                 form.Choice("Boards meet", () => It.Joint, v => Set(It with { Joint = v }), (DowelJoint.Edge, "Edge to edge, as a panel"), (DowelJoint.Corner, "At a corner"), (DowelJoint.Tee, "As a T, such as a shelf in a side")),
@@ -104,15 +101,19 @@ sealed class JigPane
                 form.Row(Cali("Sleeve length", g => g.Sleeve, (g, v) => g with { Sleeve = v }, 1), Cali("Play", g => g.Play, (g, v) => g with { Play = v }, .05, "More is looser")),
                 form.Check("Test piece", () => It.HasTest, on => Set(It with { HasTest = on }), "A short sleeve, to try the fit first"))),
 
+            When(j => j.Kind is JigKind.Panels or JigKind.Fronts or JigKind.Clamping, form.Section("Drill guide",
+                form.Check("Holes for the joint", () => It.Holes.IsOn, on => Set(It with { Holes = It.Holes with { IsOn = on } }), "Guides a drill through one panel into the middle of the next, while the holder keeps them square", () => Conflicts.Holes(It)),
+                When(j => !j.IsDrilled && j.IsGuide,
+                    form.Row(form.Count("Holes", () => It.Holes.Count, v => Set(It with { Holes = It.Holes with { Count = v } }), "1 to 6"), Joint("Apart", h => h.Spacing, (h, v) => h with { Spacing = v }, 1)),
+                    form.Row(Joint("From the edge", h => h.First, (h, v) => h with { First = v }, 1, "From the edges under the holder to the first hole"), Joint("Guide length", h => h.Guide, (h, v) => h with { Guide = v }, 1, "Longer guides keep the drill straighter")),
+                    Bore("Depth in the next", "In the second panel. The text above the preview says where the stop on the drill goes."),
+                    When(j => j.Drill.HasInsert, form.Caption("The hole for an insert goes through the first panel too. Use a bolt with a wide head or a washer there."))))),
             When(j => j.IsDrilled, form.Section("Holes",
-                form.Row(Drill("Drill diameter", d => d.Bit, (d, v) => d with { Bit = v }, .1), Drill("Hole depth", d => d.Depth, (d, v) => d with { Depth = v }, 1, "In the wood. The text above the preview says where the stop on the drill goes.")),
+                Bore("Hole depth", "In the wood. The text above the preview says where the stop on the drill goes."),
                 When(j => j.Kind is JigKind.Drill or JigKind.ShelfPins or JigKind.Dowels, form.Row(form.Count("Holes in a row", () => It.Drill.Columns, v => Set(It.Drill with { Columns = v })), Drill("Apart", d => d.SpacingX, (d, v) => d with { SpacingX = v }, 1, "From the middle of one hole to the next"))),
                 When(j => j.Kind == JigKind.Drill,
                     form.Row(form.Count("Rows", () => It.Drill.Rows, v => Set(It.Drill with { Rows = v })), Drill("Rows apart", d => d.SpacingY, (d, v) => d with { SpacingY = v }, 1)),
                     form.Count("Lean (°)", () => (int)Math.Round(It.Drill.Angle), v => Set(It.Drill with { Angle = v }), "-45 to 45. Positive angles lean away from the front edge.")),
-                form.Check("Metal sleeves", () => It.Drill.HasSleeve, on => Set(It.Drill with { HasSleeve = on }), "Holes take sleeves of steel, which a drill does not wear out"),
-                When(j => j.Drill.HasSleeve, Drill("Sleeve outside", d => d.Sleeve, (d, v) => d with { Sleeve = v }, .1), form.When(() => Conflicts.Sleeve(It) is not null, form.Status("The sleeve has to be larger than the drill by 1 mm or more. Holes are for the drill itself."))),
-                form.Length("Add to holes", () => Printer.HoleExtra, v => Set(Printer with { HoleExtra = v }), .05, "Printed holes come out small. This is added to the diameter of all holes in the project."),
                 form.Check("Test piece", () => It.HasTest, on => Set(It with { HasTest = on }), "A small block with the same hole, to try the fit first", () => Conflicts.Test(It)),
                 When(j => j.Kind == JigKind.ShelfPins, form.Caption("The index pin goes through the first hole of the jig into the last one that you drilled, to go on with the row.")))),
 
@@ -121,12 +122,24 @@ sealed class JigPane
                 form.Length("Print height", () => Printer.Height, v => Set(Printer with { Height = v })),
                 form.Caption("Plates that are too long are cut between the holes. Parts that do not fit are reported above the preview.")));
 
+        // The same for every jig that guides a drill.
+        UIElement Bore(string depth, string tip) => Ui.Stack(
+            When(j => !j.Drill.HasInsert || Conflicts.Insert(j) is not null, form.Row(Drill("Drill diameter", d => d.Bit, (d, v) => d with { Bit = v }, .1), Drill(depth, d => d.Depth, (d, v) => d with { Depth = v }, 1, tip))),
+            form.Check("Metal inserts in the wood", () => It.Drill.HasInsert, on => Set(It.Drill with { HasInsert = on }), "Holes get the size for threaded inserts, or for inserts of shelf pins", () => Conflicts.Insert(It)),
+            When(j => j.Drill.HasInsert && Conflicts.Insert(j) is null,
+                form.Row(Drill("Hole for it", d => d.Insert, (d, v) => d with { Insert = v }, .1, "The drill that the maker of the insert names, not the outside of its thread"), Drill("Insert length", d => d.InsertLength, (d, v) => d with { InsertLength = v }, .5, "Holes are 1 mm deeper"))),
+            form.Check("Metal sleeves in the jig", () => It.Drill.HasSleeve, on => Set(It.Drill with { HasSleeve = on }), "Sleeves of steel guide the drill, which does not wear them out"),
+            When(j => j.Drill.HasSleeve,
+                form.Row(Drill("Sleeve outside", d => d.Sleeve, (d, v) => d with { Sleeve = v }, .1, "Its inside is as wide as the drill"), Drill("Sleeve length", d => d.SleeveLength, (d, v) => d with { SleeveLength = v }, 1, "0 if it ends with the jig. The stop on the drill is worked out for a sleeve that stands out.")),
+                form.When(() => Conflicts.Sleeve(It) is not null, form.Status("The sleeve has to be larger than the drill by 1 mm or more. Holes are for the drill itself."))),
+            form.Length("Add to holes", () => Printer.HoleExtra, v => Set(Printer with { HoleExtra = v }), .05, "Printed holes come out small. This is added to the diameter of all holes in the project."));
         UIElement When(Func<Jig, bool> condition, params UIElement[] content) => form.When(() => condition(It), content);
         FrameworkElement Length(string name, Func<Jig, double> read, Func<Jig, double, Jig> write, double step, string? tip = null) => form.Length(name, () => read(It), v => Set(write(It, v)), step, tip);
         FrameworkElement Drill(string name, Func<Drilling, double> read, Func<Drilling, double, Drilling> write, double step, string? tip = null) => Length(name, j => read(j.Drill), (j, v) => j with { Drill = write(j.Drill, v) }, step, tip);
         FrameworkElement Hard(string name, Func<Hardware, double> read, Func<Hardware, double, Hardware> write, double step, string? tip = null) => Length(name, j => read(j.Hardware), (j, v) => j with { Hardware = write(j.Hardware, v) }, step, tip);
         FrameworkElement Cut(string name, Func<Routing, double> read, Func<Routing, double, Routing> write, double step, string? tip = null) => Length(name, j => read(j.Router), (j, v) => j with { Router = write(j.Router, v) }, step, tip);
         FrameworkElement Pock(string name, Func<Pocket, double> read, Func<Pocket, double, Pocket> write, double step, string? tip = null) => Length(name, j => read(j.Pocket), (j, v) => j with { Pocket = write(j.Pocket, v) }, step, tip);
+        FrameworkElement Joint(string name, Func<JointHoles, double> read, Func<JointHoles, double, JointHoles> write, double step, string? tip = null) => Length(name, j => read(j.Holes), (j, v) => j with { Holes = write(j.Holes, v) }, step, tip);
         FrameworkElement Hold(string name, Func<Holder, double> read, Func<Holder, double, Holder> write, double step, string? tip = null) => Length(name, j => read(j.Holder), (j, v) => j with { Holder = write(j.Holder, v) }, step, tip);
         FrameworkElement Clip(string name, Func<FrontSpacer, double> read, Func<FrontSpacer, double, FrontSpacer> write, double step, string? tip = null) => Length(name, j => read(j.Front), (j, v) => j with { Front = write(j.Front, v) }, step, tip);
         FrameworkElement Cali(string name, Func<Gauge, double> read, Func<Gauge, double, Gauge> write, double step, string? tip = null) => Length(name, j => read(j.Gauge), (j, v) => j with { Gauge = write(j.Gauge, v) }, step, tip);

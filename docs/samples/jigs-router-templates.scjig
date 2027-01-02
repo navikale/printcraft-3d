@@ -9,6 +9,7 @@
   "Jigs": [
     {
       "Name": "Recess 100 x 60",
+      "Template": "Rectangular recess",
       "Copies": 1,
       "Kind": "Router",
       "Thickness": 8,
@@ -19,6 +20,10 @@
         "Bit": 5,
         "HasSleeve": false,
         "Sleeve": 8,
+        "SleeveLength": 0,
+        "HasInsert": false,
+        "Insert": 8,
+        "InsertLength": 13,
         "Columns": 4,
         "SpacingX": 32,
         "Rows": 1,
@@ -81,6 +86,13 @@
         "HasWindow": true,
         "HasLever": false
       },
+      "Holes": {
+        "IsOn": false,
+        "Count": 2,
+        "First": 20,
+        "Spacing": 32,
+        "Guide": 15
+      },
       "Front": {
         "Gap": 3,
         "Length": 50,
@@ -124,6 +136,7 @@
     },
     {
       "Name": "Recess 70",
+      "Template": "Round recess",
       "Copies": 1,
       "Kind": "Router",
       "Thickness": 8,
@@ -134,6 +147,10 @@
         "Bit": 5,
         "HasSleeve": false,
         "Sleeve": 8,
+        "SleeveLength": 0,
+        "HasInsert": false,
+        "Insert": 8,
+        "InsertLength": 13,
         "Columns": 4,
         "SpacingX": 32,
         "Rows": 1,
@@ -196,6 +213,13 @@
         "HasWindow": true,
         "HasLever": false
       },
+      "Holes": {
+        "IsOn": false,
+        "Count": 2,
+        "First": 20,
+        "Spacing": 32,
+        "Guide": 15
+      },
       "Front": {
         "Gap": 3,
         "Length": 50,
@@ -239,6 +263,7 @@
     },
     {
       "Name": "Hand hold",
+      "Template": "Slot for a hand hold",
       "Copies": 1,
       "Kind": "Router",
       "Thickness": 8,
@@ -249,6 +274,10 @@
         "Bit": 5,
         "HasSleeve": false,
         "Sleeve": 8,
+        "SleeveLength": 0,
+        "HasInsert": false,
+        "Insert": 8,
+        "InsertLength": 13,
         "Columns": 4,
         "SpacingX": 32,
         "Rows": 1,
@@ -311,6 +340,13 @@
         "HasWindow": true,
         "HasLever": false
       },
+      "Holes": {
+        "IsOn": false,
+        "Count": 2,
+        "First": 20,
+        "Spacing": 32,
+        "Guide": 15
+      },
       "Front": {
         "Gap": 3,
         "Length": 50,
@@ -354,6 +390,7 @@
     },
     {
       "Name": "Corner 25",
+      "Template": "Rounded corners, 25 mm",
       "Copies": 1,
       "Kind": "Router",
       "Thickness": 8,
@@ -364,6 +401,10 @@
         "Bit": 5,
         "HasSleeve": false,
         "Sleeve": 8,
+        "SleeveLength": 0,
+        "HasInsert": false,
+        "Insert": 8,
+        "InsertLength": 13,
         "Columns": 4,
         "SpacingX": 32,
         "Rows": 1,
@@ -426,6 +467,13 @@
         "HasWindow": true,
         "HasLever": false
       },
+      "Holes": {
+        "IsOn": false,
+        "Count": 2,
+        "First": 20,
+        "Spacing": 32,
+        "Guide": 15
+      },
       "Front": {
         "Gap": 3,
         "Length": 50,
@@ -469,6 +517,7 @@
     },
     {
       "Name": "Hexagon inlay",
+      "Template": "Hexagon inlay",
       "Copies": 1,
       "Kind": "Router",
       "Thickness": 8,
@@ -479,6 +528,10 @@
         "Bit": 5,
         "HasSleeve": false,
         "Sleeve": 8,
+        "SleeveLength": 0,
+        "HasInsert": false,
+        "Insert": 8,
+        "InsertLength": 13,
         "Columns": 4,
         "SpacingX": 32,
         "Rows": 1,
@@ -541,6 +594,13 @@
         "HasWindow": true,
         "HasLever": false
       },
+      "Holes": {
+        "IsOn": false,
+        "Count": 2,
+        "First": 20,
+        "Spacing": 32,
+        "Guide": 15
+      },
       "Front": {
         "Gap": 3,
         "Length": 50,
@@ -584,6 +644,7 @@
     },
     {
       "Name": "Pocket holes 18",
+      "Template": "Pocket holes, 18 mm board",
       "Copies": 1,
       "Kind": "PocketHoles",
       "Thickness": 12,
@@ -594,6 +655,10 @@
         "Bit": 5,
         "HasSleeve": false,
         "Sleeve": 8,
+        "SleeveLength": 0,
+        "HasInsert": false,
+        "Insert": 8,
+        "InsertLength": 13,
         "Columns": 4,
         "SpacingX": 32,
         "Rows": 1,
@@ -656,6 +721,13 @@
         "HasWindow": true,
         "HasLever": false
       },
+      "Holes": {
+        "IsOn": false,
+        "Count": 2,
+        "First": 20,
+        "Spacing": 32,
+        "Guide": 15
+      },
       "Front": {
         "Gap": 3,
         "Length": 50,
@@ -699,6 +771,7 @@
     },
     {
       "Name": "Pocket holes 3-4 in",
+      "Template": "Pocket holes, 3/4 in board",
       "Copies": 1,
       "Kind": "PocketHoles",
       "Thickness": 12,
@@ -709,6 +782,10 @@
         "Bit": 5,
         "HasSleeve": false,
         "Sleeve": 8,
+        "SleeveLength": 0,
+        "HasInsert": false,
+        "Insert": 8,
+        "InsertLength": 13,
         "Columns": 4,
         "SpacingX": 32,
         "Rows": 1,
@@ -770,6 +847,13 @@
         "Play": 0.3,
         "HasWindow": true,
         "HasLever": false
+      },
+      "Holes": {
+        "IsOn": false,
+        "Count": 2,
+        "First": 20,
+        "Spacing": 32,
+        "Guide": 15
       },
       "Front": {
         "Gap": 3,

@@ -67,6 +67,20 @@ static class PresetMenu
     /// <summary>One picture is built at a time, so moving across a menu does not take all of the processor.</summary>
     static readonly SemaphoreSlim turn = new(1);
 
+    /// <summary>A line above a preview for the name of the ready-made design that is used.</summary>
+    public static TextBlock Mark()
+    {
+        var mark = Ui.Text("", "Caption").Spaced(0, 0, 0, 3);
+        (mark.TextTrimming, mark.Visibility, mark.ToolTip) = (TextTrimming.CharacterEllipsis, Visibility.Collapsed, "The ready-made design that this began with. Your changes are kept.");
+        return mark;
+    }
+
+    public static void Show(TextBlock mark, string? name)
+    {
+        mark.Text = $"Ready-made: {name}";
+        mark.Visibility = Ui.VisibleIf(!string.IsNullOrEmpty(name));
+    }
+
     /// <summary>A button that opens the menu.</summary>
     public static Button Button(object content, string tip, IEnumerable<PresetChoice> choices)
     {

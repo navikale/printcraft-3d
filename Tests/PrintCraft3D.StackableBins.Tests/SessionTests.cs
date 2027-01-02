@@ -52,6 +52,21 @@ public sealed class SessionTests : IUserInteraction, IDisposable
     }
 
     [Fact]
+    public void Files_keep_the_name_of_the_ready_made_design()
+    {
+        var session = Start().Session;
+        session.Execute(new UseStackSet(StackSets.All[1]));
+        string path = Path.Combine(folder, "template" + ".project");
+        session.Save(path);
+        session.New();
+        Assert.Null(session.Project.Template);
+        session.Open(path);
+        Assert.Equal(StackSets.All[1].Name, session.Project.Template);
+        session.Execute(new UsePreset(BinPresets.For(session.Project.Kind)[^1]));
+        Assert.Equal(BinPresets.For(session.Project.Kind)[^1].Name, session.Project.Bins[0].Template);
+    }
+
+    [Fact]
     public void Changes_can_be_undone_and_redone()
     {
         double before = Session.Document.SelectedBin.Height;

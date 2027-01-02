@@ -63,7 +63,7 @@ public sealed class JigLayout
     // ---- Holes
 
     /// <summary>Radius of what goes through the plate: the drill or its sleeve.</summary>
-    double Radius => (jig.Drill.HasSleeve && Conflicts.Sleeve(jig) is null ? jig.Drill.Sleeve : jig.Drill.Bit) / 2 + printer.HoleExtra / 2;
+    double Radius => (jig.Drill.HasSleeve && Conflicts.Sleeve(jig) is null ? jig.Drill.Sleeve : jig.Cut) / 2 + printer.HoleExtra / 2;
     double Lean => jig.Kind is JigKind.Drill ? jig.Drill.Angle * Math.PI / 180 : 0;
     /// <summary>Half of a hole from front to back, which is longer if it leans.</summary>
     double Half => Radius / Math.Cos(Lean);
@@ -73,7 +73,7 @@ public sealed class JigLayout
     {
         double tan = Math.Tan(Lean), cos = Math.Cos(Lean), r = Radius;
         (Outline, double) Ring(double radius, double z) => (Outlines.Ellipse(new(x - radius, y + z * tan - radius / cos, 2 * radius, 2 * radius / cos), 48), z);
-        double narrow = jig.Drill.Bit / 2 + printer.HoleExtra / 2 + .5;
+        double narrow = jig.Cut / 2 + printer.HoleExtra / 2 + .5;
         if (r - narrow < .1 || 1 + r - narrow > thickness - 2) return new(new[] { Ring(r, 0), Ring(r, thickness) });
         return new(new[] { Ring(narrow, 0), Ring(narrow, 1), Ring(r, 1 + r - narrow), Ring(r, thickness) });
     }
@@ -291,10 +291,10 @@ public sealed class JigLayout
         var (d, h, r) = (jig.Drill, jig.Hardware, jig.Router);
         return jig.Kind switch
         {
-            JigKind.Dowels => $"{S(d.Bit)} {unit}{what}",
-            JigKind.Hardware => h.Kind switch { HardwareKind.Handle => $"{S(h.Spacing)} {unit}", HardwareKind.HingeCup => $"Cup {S(h.Cup)} {unit}", HardwareKind.MountingPlate => $"{S(jig.Fence.Front)} x {S(32)} {unit}", _ => $"{S(d.Bit)} {unit}" },
+            JigKind.Dowels => $"{S(jig.Cut)} {unit}{what}",
+            JigKind.Hardware => h.Kind switch { HardwareKind.Handle => $"{S(h.Spacing)} {unit}", HardwareKind.HingeCup => $"Cup {S(h.Cup)} {unit}", HardwareKind.MountingPlate => $"{S(jig.Fence.Front)} x {S(32)} {unit}", _ => $"{S(jig.Cut)} {unit}" },
             JigKind.Router => $"{r.Shape switch { RouterShape.Circle => $"D {S(r.Width)}", RouterShape.Polygon => S(r.Width), RouterShape.Corner => $"R {S(RouterShapes.Radius(r))}", _ => $"{S(r.Width)} x {S(r.Depth)}" }} {unit}{what}",
-            _ => d.Columns * d.Rows > 1 ? $"{S(d.Bit)} x {S(d.Columns > 1 ? d.SpacingX : d.SpacingY)} {unit}" : $"{S(d.Bit)} {unit}"
+            _ => d.Columns * d.Rows > 1 ? $"{S(jig.Cut)} x {S(d.Columns > 1 ? d.SpacingX : d.SpacingY)} {unit}" : $"{S(jig.Cut)} {unit}"
         };
     }
 

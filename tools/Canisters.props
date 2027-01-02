@@ -1,7 +1,7 @@
 <Project>
   <PropertyGroup>
     <ToolTitle>Canisters &amp; Trays</ToolTitle>
-    <Version>1.2.0</Version>
+    <Version>1.2.1</Version>
     <!-- The oldest version of the app that has all that the tool uses -->
     <MinimumAppVersion>1.2.0</MinimumAppVersion>
   </PropertyGroup>

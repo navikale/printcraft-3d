@@ -9,6 +9,7 @@
   "Jigs": [
     {
       "Name": "Dowel corner 18",
+      "Template": "Corner joint, 18 mm board",
       "Copies": 1,
       "Kind": "Dowels",
       "Thickness": 15,
@@ -19,6 +20,10 @@
         "Bit": 8,
         "HasSleeve": false,
         "Sleeve": 8,
+        "SleeveLength": 0,
+        "HasInsert": false,
+        "Insert": 8,
+        "InsertLength": 13,
         "Columns": 2,
         "SpacingX": 32,
         "Rows": 1,
@@ -81,6 +86,13 @@
         "HasWindow": true,
         "HasLever": false
       },
+      "Holes": {
+        "IsOn": false,
+        "Count": 2,
+        "First": 20,
+        "Spacing": 32,
+        "Guide": 15
+      },
       "Front": {
         "Gap": 3,
         "Length": 50,
@@ -124,6 +136,7 @@
     },
     {
       "Name": "Dowel T 18",
+      "Template": "Shelf in a side, 18 mm board",
       "Copies": 1,
       "Kind": "Dowels",
       "Thickness": 15,
@@ -134,6 +147,10 @@
         "Bit": 8,
         "HasSleeve": false,
         "Sleeve": 8,
+        "SleeveLength": 0,
+        "HasInsert": false,
+        "Insert": 8,
+        "InsertLength": 13,
         "Columns": 2,
         "SpacingX": 32,
         "Rows": 1,
@@ -196,6 +213,13 @@
         "HasWindow": true,
         "HasLever": false
       },
+      "Holes": {
+        "IsOn": false,
+        "Count": 2,
+        "First": 20,
+        "Spacing": 32,
+        "Guide": 15
+      },
       "Front": {
         "Gap": 3,
         "Length": 50,
@@ -239,6 +263,7 @@
     },
     {
       "Name": "Dowel edge 20",
+      "Template": "Panel glue-up, 20 mm board",
       "Copies": 1,
       "Kind": "Dowels",
       "Thickness": 15,
@@ -249,6 +274,10 @@
         "Bit": 8,
         "HasSleeve": false,
         "Sleeve": 8,
+        "SleeveLength": 0,
+        "HasInsert": false,
+        "Insert": 8,
+        "InsertLength": 13,
         "Columns": 3,
         "SpacingX": 40,
         "Rows": 1,
@@ -311,6 +340,13 @@
         "HasWindow": true,
         "HasLever": false
       },
+      "Holes": {
+        "IsOn": false,
+        "Count": 2,
+        "First": 20,
+        "Spacing": 32,
+        "Guide": 15
+      },
       "Front": {
         "Gap": 3,
         "Length": 50,
@@ -354,6 +390,7 @@
     },
     {
       "Name": "Dowel corner 3-4 in",
+      "Template": "Corner joint, 3/4 in board",
       "Copies": 1,
       "Kind": "Dowels",
       "Thickness": 15,
@@ -364,6 +401,10 @@
         "Bit": 9.524999999999999,
         "HasSleeve": false,
         "Sleeve": 8,
+        "SleeveLength": 0,
+        "HasInsert": false,
+        "Insert": 8,
+        "InsertLength": 13,
         "Columns": 2,
         "SpacingX": 38.099999999999994,
         "Rows": 1,
@@ -425,6 +466,13 @@
         "Play": 0.3,
         "HasWindow": true,
         "HasLever": false
+      },
+      "Holes": {
+        "IsOn": false,
+        "Count": 2,
+        "First": 20,
+        "Spacing": 32,
+        "Guide": 15
       },
       "Front": {
         "Gap": 3,

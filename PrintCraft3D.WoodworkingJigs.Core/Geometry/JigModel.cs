@@ -88,9 +88,9 @@ public sealed class JigModelBuilder
         {
             int drilled = layout.Plates.Sum(p => p.Holes.Count);
             double lean = jig.Kind == JigKind.Drill ? Math.Cos(d.Angle * Math.PI / 180) : 1;
-            hints.Add($"Stop on the drill: {Measure.WithUnit(jig.Thickness / lean + d.Depth, jig.IsInch)} from its tip, for holes of {Measure.WithUnit(d.Depth, jig.IsInch)}.");
+            double stop = SleeveIn(jig, jig.Thickness / lean, drilled * jig.Copies, notes, hardware);
+            hints.Add($"Stop on the drill: {Measure.WithUnit(stop + jig.Deep, jig.IsInch)} from its tip, for holes of {Measure.WithUnit(jig.Deep, jig.IsInch)}.");
             if (jig.HasTest) solids.Add(JigMesher.Test(jig, layout, right + 10));
-            if (d.HasSleeve && Conflicts.Sleeve(jig) is null) hardware.Add(($"drill sleeve {d.Bit:0.##} x {d.Sleeve:0.##} mm, up to {jig.Thickness - 1:0.#} mm long", $"drill sleeves {d.Bit:0.##} x {d.Sleeve:0.##} mm, up to {jig.Thickness - 1:0.#} mm long", drilled * jig.Copies));
             if (jig.Fence.Height > jig.Board && jig.Kind != JigKind.Dowels && jig.FenceUsed != FenceKind.None) notes.Add("The stops reach further down than the board. Let it stand out over the table, or make them lower.");
         }
         if (jig.Kind == JigKind.Router)
@@ -102,6 +102,20 @@ public sealed class JigModelBuilder
         if (cuts > 0 && layout.Seam?.Guide is { } guide) hints.Add(guide);
         if (cuts > 0 && !jig.Split.IsGlued && jig.Split.Link.Kind == SideJointKind.Magnets) { int count = 2 * layout.Plates.Sum(p => p.Joints.Count) * jig.Copies; string size = $"{jig.Split.Link.MagnetDiameter:0.##} x {jig.Split.Link.MagnetThickness:0.##} mm"; hardware.Add(($"magnet {size}", $"magnets {size}", count)); }
         return new(solids, notes, hints, fittings, hardware);
+    }
+
+    /// <summary>What holes with sleeves need.</summary>
+    /// <returns>From the wood to where the stop on the drill meets the jig, or a sleeve that stands out of it.</returns>
+    internal static double SleeveIn(Jig jig, double guide, int count, List<string> notes, List<(string, string, int)> hardware)
+    {
+        var d = jig.Drill;
+        if (!d.HasSleeve || Conflicts.Sleeve(jig) is not null) return guide;
+        // The sleeve stands on a shoulder above the wood.
+        double room = guide - 1 - Math.Max(0, (d.Sleeve - jig.Cut) / 2 - .5), length = d.SleeveLength > 0 ? d.SleeveLength : Math.Floor(room * 10) / 10, over = length - room;
+        string Name(string what) => $"{what} {jig.Cut:0.##} x {d.Sleeve:0.##} mm, {(d.SleeveLength > 0 ? "" : "up to ")}{length:0.#} mm long";
+        hardware.Add((Name("drill sleeve"), Name("drill sleeves"), count));
+        if (over > length / 2) notes.Add($"The sleeves stand out by {over:0.#} mm of their {length:0.#} mm. Make the jig thicker where it guides the drill, so that they are held.");
+        return guide + Math.Max(0, over);
     }
 
     static bool Fits(V3 size, Printer p) => size.Z <= p.Height && (size.X <= p.Width && size.Y <= p.Depth || size.X <= p.Depth && size.Y <= p.Width);
