@@ -59,7 +59,7 @@ static class HookFields
             form.When(() => Is(HookKind.PlateAbove, HookKind.PlateSides),
                 form.Row(form.Count("Screws", () => read().Count, v => write(read() with { Count = v }), "Up to 4. Plates at both sides share them, with the same number at each."), Screw()),
                 form.Length("Plate thickness", () => read().Thickness, v => write(read() with { Thickness = v }), .2)),
-            form.Caption("Hooks hang it over the edge of a panel, a shelf or a larger box. Loose hooks are printed lying, which is strong and needs no supports. Keyholes, magnets and plates hold it on a wall, and print without supports. Pegs go into a pegboard, and are printed lying as well. Measure how thick the board is. A French cleat hangs on a strip with an edge of 45°, which the tool Brackets and Holders has. Vertical puts the plate above the back, horizontal puts one at its left and right. Screwdrivers reach the screws from the front."),
+            form.Caption("Hooks hang it over the edge of a panel, a shelf or a larger box. Loose hooks are printed lying, which is strong and needs no supports. Keyholes, magnets and plates hold it on a wall, and print without supports. A lid with its hinge at the back still opens: the mounting goes below the hinge, and a high lid turns at its upper edge. Pegs go into a pegboard, and are printed lying as well. Measure how thick the board is. A French cleat hangs on a strip with an edge of 45°, which the tool Brackets and Holders has. Vertical puts the plate above the back, horizontal puts one at its left and right. Screwdrivers reach the screws from the front."),
             Ui.Stack(more));
 
         // Each board has its usual thickness, and pegs that suit it.

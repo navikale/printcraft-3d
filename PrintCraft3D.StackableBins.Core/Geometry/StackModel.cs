@@ -75,7 +75,7 @@ public sealed class StackModelBuilder
                 {
                     var hook = HookOf(project, i, g);
                     var middles = hook.Places(g.StraightLength(Walls.Back));
-                    double from = layout.RimStart - .1;
+                    double from = HookTop(project, i, g);
                     hooks = (hook, middles, LidHinge.Place(HingeSide.Back, HingeAt(g, HingeSide.Back, from)));
                     layout.Reserved.AddRange(middles.SelectMany(hook.Blocks).Select(b => (Walls.Back, new Rect2(b.U - b.Half, from + b.From, 2 * b.Half, b.To - b.From))));
                     foreach (double u in middles) hook.AddToWall(knuckles, hooks.Value.Place, u);
@@ -196,7 +196,7 @@ public sealed class StackModelBuilder
                 foreach (double u in latchPlaces) latching!.AddToLid(lid.Mesh, LidHinge.Place(bin.Lid.Hinge.Opposite(), HingeAt(covered, bin.Lid.Hinge.Opposite(), g.OutsideStart)), u);
                 // Printed upside down, so the visible side is smooth and nothing hangs in the air.
                 Add(PartKind.Lid, $"{bin.Name} lid", lid, Transformed(lid.Mesh, v => new(v.X, covered.Frame.Depth - v.Y, top - v.Z)), z, g.Frame.Depth - covered.Frame.Depth);
-                if (hinge is not null) own[^1] = own[^1] with { Opened = Moved(Transformed(lid.Mesh, v => hinge.Value.Shape.Opened(v, bin.Lid.Hinge, at, 100)), 0, y + g.Frame.Depth - covered.Frame.Depth, z) };
+                if (hinge is not null) own[^1] = own[^1] with { Opened = Moved(Transformed(lid.Mesh, v => hinge.Value.Shape.Opened(v, bin.Lid.Hinge, at, hooks is not null && bin.Hooks.IsAgainstWall && bin.Lid.Hinge == HingeSide.Back ? 90 : 100)), 0, y + g.Frame.Depth - covered.Frame.Depth, z) };
                 if (hasSeal) Add(PartKind.Seal, $"{bin.Name} seal", mesher.Seal(), null, z);
                 else if (bin.Lid.Finish.HasSeal) notes.Add(hasOpenFront ? "There is no seal, because the front is open." : "There is no seal, because snap latches take up the room for it.");
                 if (mesher.LidOverhang(bin.Lid, isLatched) < bin.Lid.Finish.Overhang - .01) notes.Add($"The lid stands out only {mesher.LidOverhang(bin.Lid, isLatched):0.#} mm, because latches are beside it.");
@@ -263,14 +263,29 @@ public sealed class StackModelBuilder
 
     /// <summary>How far a lid or anything on the walls stands out.</summary>
     static double OverhangOf(FrameGeometry g, BinLayout layout, BinDesign bin) => new[] { g.Frame.LipWidth, new PartMesher(g, null!).LidOverhang(bin.Lid, layout.Arms.Count > 0), layout.Ribs.Count > 0 ? bin.Ribs.Depth : 0 }.Max();
+    /// <summary>The hinge of a flat lid at the back of the top bin, above its mounting. Null for none.</summary>
+    static LidHinge? HingeAbove(StackProject p, int index, FrameGeometry g)
+    {
+        var bin = p.Bins[index];
+        if (index < p.Bins.Count - 1 || bin.Lid is not { Style: LidStyle.Flat, Hinge: HingeSide.Back } || Conflicts.Hinge(p, index, HingeSide.Back) is not null) return null;
+        var mesher = new PartMesher(g, null!);
+        double lid = Math.Max(mesher.LidOverhang(bin.Lid, true), mesher.LidOverhang(bin.Lid, false));
+        return LidHinge.Outside(bin.Lid.Thickness, g.Frame.Wall, Math.Max(Math.Max(g.Frame.LipWidth, lid), bin.Ribs.PerWall > 0 ? bin.Ribs.Depth : 0));
+    }
+    /// <summary>The upper end of the mounting at the back, below the rim and the hinge of the lid.</summary>
+    internal static double HookTop(StackProject p, int index, FrameGeometry g)
+    {
+        double height = p.Bins[index].Height, rim = g.RimStart(height) - .1;
+        return HingeAbove(p, index, g) is { } hinge ? Math.Min(rim, height + g.RimLand - hinge.Below - .5) : rim;
+    }
     /// <summary>The mounting at the back of a bin, with what is around it.</summary>
     internal static WallHook HookOf(StackProject p, int index, FrameGeometry g)
     {
         var bin = p.Bins[index];
         bool isTop = index == p.Bins.Count - 1, isHinged = isTop && bin.Lid is { Style: LidStyle.Flat, Hinge: HingeSide.Left or HingeSide.Right };
         double lid = isTop && bin.Lid.Style == LidStyle.Flat ? new PartMesher(g, null!).LidOverhang(bin.Lid, g.Frame.Latches != LatchSides.None) : 0, rim = Math.Max(Math.Max(g.Frame.LipWidth, lid), bin.Ribs.PerWall > 0 ? bin.Ribs.Depth : 0);
-        double side = Math.Max(rim + (isHinged ? 12 : 0), g.Frame.Latches == LatchSides.LeftAndRight ? Math.Max(g.LugReach, g.CatchReach) : 0), top = g.RimStart(bin.Height) - .1;
-        return new(bin.Hooks, g.Frame.Wall) { Room = new(g.StraightLength(Walls.Back), g.Frame.Width / 2 + side, bin.Height + g.RimLand - top, rim, top - g.WallStart - 1) };
+        double side = Math.Max(rim + (isHinged ? 12 : 0), g.Frame.Latches == LatchSides.LeftAndRight ? Math.Max(g.LugReach, g.CatchReach) : 0), top = HookTop(p, index, g);
+        return new(bin.Hooks, g.Frame.Wall) { Room = new(g.StraightLength(Walls.Back), g.Frame.Width / 2 + side, bin.Height + g.RimLand - top, rim, top - g.WallStart - 1) { Clear = HingeAbove(p, index, g) is { } hinge ? hinge.Reach + BackRoom.ToLean : 0 } };
     }
     internal static LidLatch LatchOf(FrameGeometry g, BinLayout layout, BinDesign bin, LidLatchKind kind) =>
         LidLatch.Outside(bin.Lid.Latch with { Kind = kind }, new PartMesher(g, null!).FlatLidEdge(bin.Lid, layout.Arms.Count > 0), g.Frame.Wall, OverhangOf(g, layout, bin), g.Frame.Wall, .4);

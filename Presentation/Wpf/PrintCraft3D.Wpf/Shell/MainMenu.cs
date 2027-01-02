@@ -1,5 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
+using System.Windows.Shapes;
 
 namespace PrintCraft3D.Shell;
 
@@ -12,9 +14,11 @@ sealed class MainMenu
     readonly IUnitPreferences units;
     readonly AppThemes themes;
     readonly Action openFiles, manageTools, exit;
+    readonly Action<bool> about;
 
-    public MainMenu(Menu bar, ToolHost tools, DockArea docks, IUnitPreferences units, AppThemes themes, Action openFiles, Action manageTools, Action exit) =>
-        (this.bar, this.tools, this.docks, this.units, this.themes, this.openFiles, this.manageTools, this.exit) = (bar, tools, docks, units, themes, openFiles, manageTools, exit);
+    /// <param name="about">Shows the version, and looks for a newer one right away if it is true.</param>
+    public MainMenu(Menu bar, ToolHost tools, DockArea docks, IUnitPreferences units, AppThemes themes, Action openFiles, Action manageTools, Action exit, Action<bool> about) =>
+        (this.bar, this.tools, this.docks, this.units, this.themes, this.openFiles, this.manageTools, this.exit, this.about) = (bar, tools, docks, units, themes, openFiles, manageTools, exit, about);
 
     /// <summary>Builds the menus for the open tool.</summary>
     public void Refresh()
@@ -44,7 +48,15 @@ sealed class MainMenu
             item.IsChecked = themes.Choice == id;
             return item;
         }
-        var view = new List<Control> { MenuEntry.Group("T_heme", AppThemes.All.Select(t => Theme(t.Name, t.Id)).Append<Control>(new Separator()).Append(Theme("Same as Windows", AppThemes.FollowWindows))), MenuEntry.Group("_Units", new[] { Unit("Inches", UnitSystem.Inches), Unit("Millimeters", UnitSystem.Millimeters) }) };
+        MenuItem Accent(string name, string id)
+        {
+            var item = MenuEntry.Create(name, () => themes.ChooseAccent(id));
+            item.IsChecked = themes.AccentChoice == id;
+            if (themes.SampleOf(id) is { } color) item.Icon = new Ellipse { Width = 12, Height = 12, Fill = new SolidColorBrush(color) };
+            return item;
+        }
+        var accents = Accents.All.Select(a => Accent(a.Name, a.Id)).Prepend<Control>(new Separator()).Prepend(Accent("Of the theme", Accents.OfTheme)).Append(new Separator()).Append(Accent("Same as Windows", Accents.FollowWindows));
+        var view = new List<Control> { MenuEntry.Group("T_heme", AppThemes.All.Select(t => Theme(t.Name, t.Id)).Append<Control>(new Separator()).Append(Theme("Same as Windows", AppThemes.FollowWindows))), MenuEntry.Group("_Accent color", accents), MenuEntry.Group("_Units", new[] { Unit("Inches", UnitSystem.Inches), Unit("Millimeters", UnitSystem.Millimeters) }) };
         if (docks.Panes.Count > 0) view.Add(MenuEntry.Create("_Reset panel layout", docks.Reset));
         Add("_View", docks.Panes.Select(p => MenuEntry.Create($"{p.Title} panel", () => docks.Reveal(p))), own?.View ?? none, view);
 
@@ -72,7 +84,7 @@ sealed class MainMenu
             }
         };
 
-        Add("_Help", own?.Help ?? none);
+        Add("_Help", own?.Help ?? none, new[] { MenuEntry.Create("Check for _updates…", () => about(true)), MenuEntry.Create("_About PrintCraft-3D", () => about(false)) });
     }
 
     static string? IconOf(IToolPlugin? tool)

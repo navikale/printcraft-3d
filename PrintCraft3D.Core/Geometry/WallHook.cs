@@ -45,6 +45,8 @@ public sealed record HookDesign
     [JsonIgnore] public bool IsHook => IsLoose || Kind == HookKind.Fixed;
     /// <summary>Its hooks are parts of their own that slide into holders.</summary>
     [JsonIgnore] public bool IsLoose => Kind is HookKind.Loose or HookKind.Pegboard or HookKind.Cleat;
+    /// <summary>There is a wall or a board behind it, also above its upper edge.</summary>
+    [JsonIgnore] public bool IsAgainstWall => Kind is not (HookKind.None or HookKind.Loose or HookKind.Fixed);
     [JsonIgnore] public bool IsPlate => Kind is HookKind.PlateAbove or HookKind.PlateSides;
     /// <summary>What it is, for messages.</summary>
     [JsonIgnore] public string Name => Kind switch { HookKind.Keyholes => "keyholes", HookKind.Magnets => "magnets", HookKind.PlateAbove or HookKind.PlateSides => "a screw plate", HookKind.Pegboard => "pegs", HookKind.Cleat => "a cleat", _ => "hooks" };
@@ -71,7 +73,13 @@ public sealed record HookDesign
 /// <param name="Up">How much further up the rim ends.</param>
 /// <param name="Out">How far a rim or a lid stands out from the back.</param>
 /// <param name="Down">How far down the back can carry something.</param>
-public readonly record struct BackRoom(double Length, double Side, double Up, double Out, double Down);
+public readonly record struct BackRoom(double Length, double Side, double Up, double Out, double Down)
+{
+    /// <summary>How far away the wall has to be at least, for a lid that opens in front of it.</summary>
+    public double Clear { get; init; }
+    /// <summary>What a lid that stands upright has as room before the wall, so that it leans back a little and stays open.</summary>
+    public const double ToLean = 3;
+}
 
 /// <summary>
 /// A hook and what holds it on a wall. As for hinges, places are given as distance out from the outside of the wall, height, and way along
@@ -106,9 +114,11 @@ public sealed record WallHook(HookDesign Design, double Wall)
     /// <summary>How far what is on the wall stands out, without the hook itself.</summary>
     public double Holder => IsLoose ? Deep : 0;
     /// <summary>Thickness of a loose part at its upper end. A rim or a lid that stands out has room before the wall.</summary>
-    double Neck => Design.Kind is HookKind.Pegboard or HookKind.Cleat ? Math.Max(IsBolted ? Math.Max(Design.Thickness, SinkOf(Pegs.BoltSize) + .8) : Design.Thickness, Room.Out + .4 - Deep - Apart) : Design.Thickness;
+    double Neck => Design.Kind is HookKind.Pegboard or HookKind.Cleat ? Math.Max(IsBolted ? Math.Max(Design.Thickness, SinkOf(Pegs.BoltSize) + .8) : Design.Thickness, Math.Max(Room.Out + .4, Room.Clear) - Deep - Apart) : Design.Thickness;
     /// <summary>How far the whole hook stands out.</summary>
     public double Reach => !Design.IsHook ? Depth : Design.Kind == HookKind.Pegboard ? PegReach : (IsLoose ? Deep + Apart + Neck : 0) + Design.Gap + (Design.Kind == HookKind.Cleat ? 0 : Design.Thickness);
+    /// <summary>Distance of the wall or board at the height of the hook. Only for what is mounted against one.</summary>
+    public double Face => !Design.IsHook ? Depth : (IsLoose ? Deep + Apart + Neck : 0) + (Design.Kind == HookKind.Cleat ? Design.Gap : 0);
     /// <summary>How far down it needs the wall.</summary>
     public double Below => !Design.IsHook ? High + Depth + Into + Most : IsLoose ? Cap + Tongue + Deep + Into + Most : Design.Thickness;
     double Most => Recede is null ? 0 : Math.Max(Recede(Half), Recede(-Half));
@@ -271,10 +281,11 @@ public sealed record WallHook(HookDesign Design, double Wall)
     double Sink => SinkOf(Design.Screw);
     double MagnetRadius => Design.MagnetDiameter / 2 + .1;
     /// <summary>Where plates begin, so that they pass behind a rim or a lid.</summary>
-    public double Start => Room.Out > 0 ? Room.Out + .4 : 0;
+    public double Start => Math.Max(Room.Out > 0 ? Room.Out + .4 : 0, Room.Clear - Own);
     double Plate => Math.Max(Design.Thickness, Sink + .8);
     /// <summary>How far a mounting for a wall stands out. All of it ends in one plane.</summary>
-    double Depth => Start + Design.Kind switch { HookKind.Keyholes => Hollow + Front, HookKind.Magnets => Design.MagnetThickness + 1, _ => Plate };
+    double Depth => Start + Own;
+    double Own => Design.Kind switch { HookKind.Keyholes => Hollow + Front, HookKind.Magnets => Design.MagnetThickness + 1, _ => Plate };
     /// <summary>Height of its upright part on the wall. A slope carries it.</summary>
     double High => Design.Kind switch { HookKind.Keyholes => 2 * (Rim + KeyholeShape.Head(Design.Screw)) + KeyholeShape.Up(Design.Screw), HookKind.Magnets => 2 * (Rim + MagnetRadius), HookKind.PlateAbove => 10, _ => Ears.Low };
     /// <summary>How many screws the plate above the back has.</summary>

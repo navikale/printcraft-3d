@@ -98,7 +98,8 @@ public class HookAndFlipTests
         static string? Reason(BinDesign bin, StackProject? p = null) => Conflicts.Hooks((p ?? new()) with { Bins = new[] { bin } }, 0);
         var bin = new BinDesign { Hooks = new() { Kind = HookKind.Loose } };
         Assert.Null(Reason(bin));
-        Assert.NotNull(Reason(bin with { Lid = new() { Style = LidStyle.Flat, Hinge = HingeSide.Back } }));
+        Assert.Null(Reason(bin with { Height = 90, Lid = new() { Style = LidStyle.Flat, Hinge = HingeSide.Back } }));
+        Assert.Contains("below the hinge", Reason(bin with { Height = 20, Lid = new() { Style = LidStyle.Flat, Hinge = HingeSide.Back } }));
         Assert.Null(Reason(bin with { Lid = new() { Style = LidStyle.Flat, Hinge = HingeSide.Left } }));
         Assert.NotNull(Reason(bin with { Height = 20 }));
         Assert.NotNull(Reason(bin, new() { Frame = new() { Latches = LatchSides.FrontAndBack } }));
@@ -168,5 +169,30 @@ public class HookAndFlipTests
         Assert.Null(Reason(new() { Bins = new[] { sides } }));
         Assert.Contains("Neighbors", Reason(new() { Frame = new() { SideJoint = SideJoint.Both }, Bins = new[] { sides } }));
         Assert.Contains("low", Reason(new() { Bins = new[] { sides with { Height = 30 } } }));
+    }
+
+    [Theory]
+    [InlineData(HookKind.Loose, 0)]
+    [InlineData(HookKind.Keyholes, 0)]
+    [InlineData(HookKind.Keyholes, 3)]
+    [InlineData(HookKind.Magnets, 3)]
+    [InlineData(HookKind.PlateSides, 0)]
+    [InlineData(HookKind.Pegboard, 3)]
+    [InlineData(HookKind.Cleat, 0)]
+    public void Hinged_lids_open_before_the_wall(HookKind kind, double lip)
+    {
+        foreach (var latches in new[] { LatchSides.None, LatchSides.LeftAndRight })
+        {
+            var bin = new BinDesign { Name = "A", Height = 110, Lid = new() { Style = LidStyle.Flat, Hinge = HingeSide.Back, Finish = new() { Overhang = 2 } }, Hooks = new() { Kind = kind, Gap = kind == HookKind.Pegboard ? 6 : 12 } };
+            var project = ProjectLimits.Apply(new() { Frame = new() { Width = 180, LipWidth = lip, Latches = latches }, Bins = new[] { bin } });
+            Assert.Null(Conflicts.Hooks(project, 0));
+            var model = AssertFits(project);
+            Assert.DoesNotContain(model.Bins[0].Notes, n => n.Contains("no hinge") || n.Contains("There are no"));
+            var lid = model.Parts.Single(p => p.Kind == PartKind.Lid);
+            foreach (var part in model.Parts.Where(p => p.Kind is PartKind.Bin or PartKind.Hook)) Assert.True(Probe.Interference(new(part.Assembled), new(lid.Opened!)) < .05, $"The open lid is in {part.Name}.");
+            if (kind == HookKind.Loose) continue;
+            double wall = project.Frame.Depth + StackModelBuilder.HookOf(model.Project, 0, new(model.Project.Frame)).Face;
+            Assert.True(lid.Opened!.Vertices.Max(v => v.Y) < wall, "The open lid meets the wall.");
+        }
     }
 }

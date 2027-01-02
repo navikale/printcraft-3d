@@ -53,6 +53,7 @@ public sealed class TiltLayout
         Scoop = Math.Clamp(unit.Scoop, 4, Math.Max(4, Math.Min(free * .4, BinDepth * .5)));
         // Loose and wide knobs get smaller on a low front.
         HandleHeight = unit.HasGrip ? Math.Min(15, free * .4) : unit.Knob == DrawerKnob.Screw ? 10 : 2 * Knobs.Half(unit.Knob, Knobs.IsWide(unit.Knob) ? unit.KnobSize : Math.Min(unit.KnobSize, free * .5), free * .5);
+        if (HasFingerHole) HandleHeight = Math.Max(4, Math.Min(HandleHeight, Math.Min(HalfBin, AxisZ + FrontTop - ShellFront - 5)));
         HandleReach = HandleHeight - 4;
         double room = 2 * HalfBin - 4 - (HasLock ? 2 * LockRoom : 0);
         HandleHalf = !unit.HasGrip && !Knobs.IsWide(unit.Knob) ? HandleHeight / 2 : Math.Max(8, Math.Min(room, unit.HandleWidth > 0 ? unit.HandleWidth : 2 * HalfBin * .78) / 2);
@@ -88,8 +89,10 @@ public sealed class TiltLayout
     public double HandleReach { get; }
     public double HandleHalf { get; }
     public bool HasNotch => !Unit.HasGrip && Unit.Knob == DrawerKnob.Notch;
+    /// <summary>A hole for a finger is in the middle of the front, but above the scoop.</summary>
+    public bool HasFingerHole => !Unit.HasGrip && Unit.Knob == DrawerKnob.FingerHole;
     /// <summary>The height of the handle above the axis.</summary>
-    public double HandleTop => FrontTop - 1.5;
+    public double HandleTop => HasFingerHole ? Math.Max((FrontTop - Round + HandleHeight) / 2, ShellFront - AxisZ + 2 + HandleHeight) : FrontTop - 1.5;
     /// <summary>Depth behind the bin that stays empty because the bin would not have a back.</summary>
     public double Unused => Math.Max(0, Depth - Back - AxisY - BinDepth - 3);
     public (double Low, double High) Slot => (AxisZ - Stud - SlotPlay, AxisZ + Lift + Stud + SlotPlay);
@@ -203,6 +206,12 @@ public sealed class TiltLayout
         if (Unit.LabelStyle == LabelStyle.None) return null;
         bool isPlate = Unit.LabelStyle == LabelStyle.Insert;
         double from = AxisZ + 1 + (isPlate ? LabelHolder.Below : 0), to = AxisZ + FrontTop - 2 - (HandleHeight > 0 ? HandleHeight + 2 : HasNotch ? NotchRadius + 1 : HasLock ? 14 : 0);
+        if (HasFingerHole)
+        {
+            // Above or below the hole, where there is more room
+            double high = AxisZ + FrontTop - 2 - (HasLock ? 14 : 0), over = AxisZ + HandleTop + 2 + (isPlate ? LabelHolder.Below : 0), under = AxisZ + HandleTop - HandleHeight - 2;
+            (from, to) = high - over >= under - from ? (over, high) : (from, under);
+        }
         double width = Math.Min(Unit.LabelWidth, 2 * HalfBin - 4 - (isPlate ? 2 * LabelHolder.Beside : 0)), height = Math.Min(Unit.LabelHeight, to - from);
         return width < LabelHolder.LeastWidth || height < (isPlate ? LabelHolder.LeastHeight : 4) ? null : new(-width / 2, to - height, width, height);
     }

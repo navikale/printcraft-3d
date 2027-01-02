@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.1.0]
+
+- **Gothic**, a new theme under **View > Theme**: black with blood red, raised cards and buttons, and switches. The layout stays as compact as in the other themes.
+- **Accent colors** for every theme under **View > Accent color**: nine colors, or the one of Windows.
+- **Help > About** with the version of the app and its tools, and **Help > Check for updates**, which installs the latest release after checking it. Version 1.0.0 does not have it yet, so update that one by hand.
+- **Tools on GitHub** in the Tools panel: the tools of the latest release with their version, to install, upgrade or uninstall one by one.
+- **Lids with a hinge at the back go with every mounting on a wall** except a plate above the back: keyholes, magnets, plates at the sides, pegboards and French cleats. The mounting goes below the hinge and keeps enough distance from the wall for the lid to open upright. High lids, and those of Hinged Boxes, turn at their upper edge then, on arms of the container.
+- **Hole for a finger in the middle of the front**, in any size, for drawers, bins with a closed front and tilt-out bins, beside the notch at the top.
+
 ## [1.0.0]
 
 The first public release.

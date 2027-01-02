@@ -4,7 +4,8 @@
   <WindowChrome.WindowChrome>
     <WindowChrome CaptionHeight="31" ResizeBorderThickness="5" GlassFrameThickness="0,0,0,1" CornerRadius="0" UseAeroCaptionButtons="False"/>
   </WindowChrome.WindowChrome>
-  <DockPanel x:Name="Root">
+  <Grid x:Name="Root">
+  <DockPanel>
     <DockPanel DockPanel.Dock="Top" Background="{DynamicResource RailSurface}" Height="36">
       <Path Style="{StaticResource Icon}" Data="M12,1 L22,7 22,17 12,23 2,17 2,7 Z M12,12 L12,23 M2,7 L12,12 22,7" Stroke="{DynamicResource Accent}" Margin="12,0,8,0"/>
       <TextBlock Text="PrintCraft-3D" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,8,0">
@@ -76,4 +77,6 @@
       <shell:ToolsPanel x:Name="ToolsPanel" Grid.Column="1" Visibility="Collapsed"/>
     </Grid>
   </DockPanel>
+  <Border BorderBrush="{DynamicResource WindowEdge}" BorderThickness="1.5" IsHitTestVisible="False"/>
+  </Grid>
 </Window>

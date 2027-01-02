@@ -32,6 +32,9 @@ public sealed class PluginCatalog<TPlugin> where TPlugin : class, IToolDescripto
     public string Folder { get; }
     public IReadOnlyList<ToolEntry<TPlugin>> Tools => tools;
 
+    /// <summary>Tools whose files were deleted. An update of the app leaves them out.</summary>
+    public IReadOnlyList<RemovedTool> Uninstalled => removed.Where(r => r.IsUninstalled).ToList();
+
     public PluginCatalog(string folder, IRemovedToolStore store)
     {
         Folder = folder;
@@ -47,10 +50,14 @@ public sealed class PluginCatalog<TPlugin> where TPlugin : class, IToolDescripto
         foreach (var dll in Directory.GetFiles(Folder, "*.dll"))
         {
             if (tools.Any(t => PluginFile.Same(t.AssemblyPath, dll))) continue;
-            var off = removed.Where(r => PluginFile.Same(r.File, dll)).ToList();
+            var off = removed.Where(r => !r.IsUninstalled && PluginFile.Same(r.File, dll)).ToList();
             if (off.Count > 0)
                 tools.AddRange(off.Select(r => new ToolEntry<TPlugin> { AssemblyPath = dll, Id = r.Id, Name = r.Name, Version = r.Version, Description = r.Description }));
-            else if (AssemblyReferences.Of(dll).Contains(ContractAssembly)) Load(dll);
+            else if (AssemblyReferences.Of(dll).Contains(ContractAssembly))
+            {
+                if (removed.RemoveAll(r => PluginFile.Same(r.File, dll)) > 0) store.Save(removed);
+                Load(dll);
+            }
         }
         tools.Sort((a, b) => string.Compare(a.Name, b.Name, StringComparison.CurrentCultureIgnoreCase));
     }
@@ -84,13 +91,16 @@ public sealed class PluginCatalog<TPlugin> where TPlugin : class, IToolDescripto
         Discover();
     }
 
+    /// <summary>Unloads every tool in the DLL and deletes it, with the DLLs that only it needs.</summary>
     public void Delete(string assemblyPath)
     {
+        var gone = tools.Where(t => t.Id.Length > 0 && PluginFile.Same(t.AssemblyPath, assemblyPath)).Select(t => new RemovedTool(t.AssemblyPath, t.Id, t.Name, t.Version, t.Description) { IsUninstalled = true }).ToList();
         Unload(assemblyPath);
         var dependencies = AssemblyReferences.FilesBeside(assemblyPath, HostAssemblies);
         File.Delete(assemblyPath);
         DeleteUnused(dependencies);
         removed.RemoveAll(r => PluginFile.Same(r.File, assemblyPath));
+        removed.AddRange(gone);
         store.Save(removed);
         Discover();
     }

@@ -44,9 +44,20 @@ public sealed class BoxLayout
         var places = box.Latches == 1 ? new Place[] { new(0, box.LatchWidth) } : Pair(Math.Min(straight / 2 - (box.LatchWidth + Beside) / 2, Math.Max(Along * .27, (box.LatchWidth + Beside) / 2 + 3)), box.LatchWidth);
         double hinge = box.Hinges == 1 ? Math.Clamp(straight * .6, LeastHinge, 45) : Math.Clamp(straight * .28, LeastHinge, 32);
         Hinges = box.Hinges == 1 ? new Place[] { new(0, hinge) } : Pair(straight / 2 - hinge / 2, hinge);
-        LatchKind = LatchObstacle(box.LatchKind) is null ? box.LatchKind : LidLatchKind.None;
-        Latches = LatchKind == LidLatchKind.None ? Array.Empty<Place>() : places;
-        if (LatchKind is not (LidLatchKind.None or LidLatchKind.Lever)) Latch = LatchOf(LatchKind);
+        // Before a wall, the lid can only open at its upper edge.
+        IsRaised = box.HingeSide == HingeSide.Back && box.Hooks is { IsAgainstWall: true, Kind: not HookKind.PlateAbove };
+        SetLatches();
+        if (IsRaised && (RaiseObstacle ?? HookObstacle) is { } reason)
+        {
+            (IsRaised, unraised) = (false, reason);
+            SetLatches();
+        }
+        void SetLatches()
+        {
+            LatchKind = LatchObstacle(box.LatchKind) is null ? box.LatchKind : LidLatchKind.None;
+            Latches = LatchKind == LidLatchKind.None ? Array.Empty<Place>() : places;
+            Latch = LatchKind is LidLatchKind.None or LidLatchKind.Lever ? null : LatchOf(LatchKind);
+        }
         static Place[] Pair(double middle, double width) => new Place[] { new(-middle, width), new(middle, width) };
     }
 
@@ -64,6 +75,20 @@ public sealed class BoxLayout
     public double Extent(HingeSide side) => side == Box.HingeSide ? HingeY + KnuckleRadius : side != Box.HingeSide.Opposite() ? Along / 2 + Rim + Box.Lid.Overhang
         : LatchKind == LidLatchKind.Lever ? LatchY + BarrelRadius : Math.Max(RimFront, Away / 2 + Box.Wall + (Latch?.Reach ?? 0));
 
+    // ---- Hinges before a wall
+
+    /// <summary>The hinges are at the upper edge of the lid, on arms of the base, so that the lid can open before a wall.</summary>
+    public bool IsRaised { get; private set; }
+    /// <summary>Why they are not, although there is a wall.</summary>
+    readonly string? unraised;
+    string? RaiseObstacle => Gap + LidTop > LidHinge.MostRaised * Away ? $"Before a wall, the lid turns at its upper edge, and it is too high for that. Its height can be up to {Math.Floor(LidHinge.MostRaised * Away - Gap - Box.TopThickness)} mm." : null;
+    /// <summary>Where the outside of the arms begins to stand on its slope.</summary>
+    public double ArmCorner => BaseTop - 1;
+    /// <summary>How far down hinges need the wall.</summary>
+    double HingeEnd => (IsRaised ? ArmCorner - KnuckleRadius : HingeZ - Math.Sqrt(2) * KnuckleRadius) - (HingeY - Away / 2 - Box.Wall);
+    /// <summary>How far the lid is shown open, in degrees.</summary>
+    public double OpenAngle => IsRaised ? 90 : HingedModelBuilder.OpenAngle;
+
     // ---- Hooks at the back of the base
 
     /// <summary>What is on the back of the base already, as places from left to right.</summary>
@@ -71,6 +96,7 @@ public sealed class BoxLayout
     {
         get
         {
+            if (IsRaised) return Array.Empty<(double, double)>();
             if (Box.HingeSide == HingeSide.Back) return Hinges.Select(h => (h.Middle - h.Width / 2 - 1, h.Middle + h.Width / 2 + 1));
             if (!IsTurned) return LatchKind == LidLatchKind.Lever ? Latches.Select(l => (l.Middle - (l.Width + Beside) / 2 - 1, l.Middle + (l.Width + Beside) / 2 + 1)) : Latch is { IsOutside: true } latch ? Latches.Select(l => (l.Middle - latch.Half - 1, l.Middle + latch.Half + 1)) : Array.Empty<(double, double)>();
             // Ribs at the sides beside the hinges
@@ -78,9 +104,9 @@ public sealed class BoxLayout
             return Enumerable.Range(0, Box.SideRibs).Select(i => ((i + .5) / Box.SideRibs - .5) * straight).Select(m => (m - half, m + half));
         }
     }
-    WallHook Hook => new(Box.Hooks, Box.Wall) { Room = new(Box.Width - 2 * Box.CornerRadius, Math.Max(Extent(HingeSide.Left), Extent(HingeSide.Right)), BaseTop - HookAt.Z, Rim - Box.Wall + Box.Lid.Overhang, HookAt.Z - WallStart - .5) };
+    WallHook Hook => new(Box.Hooks, Box.Wall) { Room = new(Box.Width - 2 * Box.CornerRadius, Math.Max(Extent(HingeSide.Left), Extent(HingeSide.Right)), BaseTop - HookAt.Z, Rim - Box.Wall + Box.Lid.Overhang, HookAt.Z - WallStart - .5) { Clear = IsRaised ? HingeY + KnuckleRadius - Away / 2 - Box.Wall + BackRoom.ToLean : 0 } };
     /// <summary>Hooks begin below the rim that stands out.</summary>
-    V3 HookAt => new(0, Box.Depth / 2 + Box.Wall, FlareStart(BaseTop) - .1);
+    V3 HookAt => new(0, Box.Depth / 2 + Box.Wall, Math.Min(FlareStart(BaseTop) - .1, IsRaised ? HingeEnd - .5 : double.MaxValue));
 
     /// <summary>The middles of the hooks, in the widest free place or on both sides of what is in the middle.</summary>
     double[] HookPlaces
@@ -108,7 +134,7 @@ public sealed class BoxLayout
     }
 
     public string? HookObstacle => Box.Hooks.Obstacle is { } own ? own : Box.Hooks.Kind == HookKind.PlateAbove ? "The lid is where the plate would be. Plates at both sides leave room for it."
-        : !Box.Hooks.IsHook && Box.HingeSide == HingeSide.Back ? "The lid opens to the back, where the wall is. Put the hinges at another side."
+        : !Box.Hooks.IsHook && unraised is not null ? unraised
         : !Box.Hooks.IsHook && Box.HingeSide == HingeSide.Front && (LatchKind == LidLatchKind.Lever || Latch is { IsOutside: true }) ? "The latches are at the back, where the wall is. Put the hinges at the left or right."
         : HookPlaces.Length == 0 ? $"There is no room for {Box.Hooks.Name} of this width between what is on the back. Put the hinges at another side, or make them narrower."
         : Box.HingeSide == HingeSide.Back && Box.Hooks.Kind == HookKind.Fixed ? "The hinges at the back stand out further than fixed hooks begin. Choose loose hooks."
@@ -120,9 +146,9 @@ public sealed class BoxLayout
     // ---- Latches without screws
 
     /// <summary>What keeps the lid closed, which is nothing if there is no room for what is wanted.</summary>
-    public LidLatchKind LatchKind { get; }
+    public LidLatchKind LatchKind { get; private set; }
     /// <summary>The shape of latches that need no screws. Null for others.</summary>
-    public LidLatch? Latch { get; }
+    public LidLatch? Latch { get; private set; }
     LidLatch LatchOf(LidLatchKind kind) => LidLatch.Outside(new() { Kind = kind, Count = Box.Latches, Width = Box.LatchWidth, MagnetDiameter = Box.MagnetDiameter, MagnetThickness = Box.MagnetThickness }, RimHeight, Box.Wall, Rim - Box.Wall, Box.Wall, kind == LidLatchKind.Snap ? .4 : Play) with { IsBetweenHalves = true };
     /// <summary>The place of those latches. The underside of the lid is at the seam.</summary>
     public Func<double, double, double, V3> LatchPlace => LidHinge.Place(HingeSide.Front, new(0, -Away / 2 - Box.Wall, BaseTop + Gap));
@@ -130,6 +156,7 @@ public sealed class BoxLayout
     public string? LatchObstacle(LidLatchKind kind)
     {
         if (kind is LidLatchKind.None or LidLatchKind.Lever) return null;
+        if (kind == LidLatchKind.Snap && IsRaised) return "Before a wall, the lid turns at its upper edge, and moves to the front as it opens. Ridges would jam.";
         var latch = LatchOf(kind);
         double low = latch.Below + Box.Bevel + .5 - Gap, high = latch.Above + Box.Bevel;
         return BaseTop < low ? $"The base is too low for it. It needs a base height of {Math.Ceiling(low - Box.Floor)} mm."
@@ -157,7 +184,7 @@ public sealed class BoxLayout
             if (!Box.HasBaseRing) return 0;
             // Brackets go down to the wall in a slope of 45°.
             double wall = Away / 2 + Box.Wall, lean = Math.Sqrt(2), latch = LatchKind == LidLatchKind.Lever ? BaseTop - CatchDrop - lean * BarrelRadius - (LatchY - wall) : Latch is { IsOutside: true } other ? BaseTop + Gap - other.Below : BaseTop;
-            double most = Math.Min(FlareStart(BaseTop), Math.Min(HingeZ - lean * KnuckleRadius - (HingeY - wall), latch)) - .5;
+            double most = Math.Min(FlareStart(BaseTop), Math.Min(HingeEnd, latch)) - .5;
             double height = Math.Min(Box.BaseRingHeight, most);
             return height < Math.Max(3, Box.Bevel + 1) ? 0 : height;
         }
@@ -182,7 +209,7 @@ public sealed class BoxLayout
     public double KnuckleRadius { get; }
     public double BarrelRadius { get; }
     public double HingeY { get; }
-    public double HingeZ => BaseTop + Gap / 2;
+    public double HingeZ => IsRaised ? Top - KnuckleRadius : BaseTop + Gap / 2;
     /// <summary>Distance of the screws of a latch from the middle of the box.</summary>
     public double LatchY { get; }
     /// <summary>Distance of the screws of a latch from the seam, in the base and in the lid.</summary>
@@ -190,7 +217,7 @@ public sealed class BoxLayout
     public double PivotDrop { get; }
     /// <summary>Distance between the two screws of a closed latch.</summary>
     public double LatchLength => CatchDrop + Gap + PivotDrop;
-    public IReadOnlyList<Place> Latches { get; }
+    public IReadOnlyList<Place> Latches { get; private set; } = Array.Empty<Place>();
     public IReadOnlyList<Place> Hinges { get; }
 
     public double OuterWidth => Extent(HingeSide.Left) + Extent(HingeSide.Right);

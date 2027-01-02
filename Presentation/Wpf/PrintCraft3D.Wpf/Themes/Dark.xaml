@@ -26,5 +26,14 @@
   <SolidColorBrush x:Key="AxisY" Color="#79DC9B"/>
   <SolidColorBrush x:Key="AxisZ" Color="#71B7FF"/>
   <SolidColorBrush x:Key="GroundSurface" Color="#55585E"/>
+  <SolidColorBrush x:Key="AccentSurface" Color="#75BEFF"/>
+  <SolidColorBrush x:Key="ControlEdge" Color="#3F3F42"/>
+  <SolidColorBrush x:Key="FieldEdge" Color="#3F3F42"/>
+  <SolidColorBrush x:Key="QuietSurface" Color="Transparent"/>
+  <SolidColorBrush x:Key="QuietEdge" Color="Transparent"/>
+  <SolidColorBrush x:Key="SectionSurface" Color="Transparent"/>
+  <SolidColorBrush x:Key="SectionHeader" Color="#2D2D30"/>
+  <SolidColorBrush x:Key="SectionEdge" Color="#3F3F42"/>
+  <SolidColorBrush x:Key="WindowEdge" Color="Transparent"/>
   <LinearGradientBrush x:Key="WindowSurface" StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#1F1F1F" Offset="0"/><GradientStop Color="#1F1F1F" Offset=".55"/><GradientStop Color="#1F1F1F" Offset="1"/></LinearGradientBrush>
 </ResourceDictionary>

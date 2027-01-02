@@ -1,5 +1,6 @@
 using System.IO;
 using System.Windows;
+using PrintCraft3D.Updates;
 
 namespace PrintCraft3D;
 
@@ -10,6 +11,8 @@ public partial class App : Application
     {
         DataFolders.Prepare();
         base.OnStartup(e);
+        // The app that an update has replaced may still be closing.
+        _ = Task.Delay(TimeSpan.FromSeconds(5)).ContinueWith(_ => UpdateInstaller.CleanUp(AppContext.BaseDirectory), TaskScheduler.Default);
         new MainWindow(new(this, Path.Combine(CraftPreferences.DataFolder, "theme.json")), e.Args).Show();
     }
 }
