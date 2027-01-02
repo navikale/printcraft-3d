@@ -11,6 +11,7 @@ What each tool can do, in detail. For the window, panels and shortcuts that they
 - [Brackets and Holders](#brackets-and-holders)
 - [Electronics Cases](#electronics-cases)
 - [Hose Adapters](#hose-adapters)
+- [Woodworking Jigs](#woodworking-jigs)
 - [Shape Tracer](#shape-tracer)
 - [Mounting](#mounting)
 - [Sample projects](#sample-projects)
@@ -183,6 +184,29 @@ Joins a hose, a pipe or a machine to another. An adapter has a lower and an uppe
 
 Not for gas, hot exhaust, drinking water or anything under pressure.
 
+## Woodworking Jigs
+
+Guides for the drill, the router and the saw. Measures are taken from the edges of the board.
+
+- **Drill guides**: one hole or a grid, straight or leaning up to 45 degrees, for the drill itself or for metal sleeves.
+- **Shelf pins**: a row of holes, such as 32 mm apart. An index pin goes through the first hole into the last one that was drilled, to go on with the row.
+- **Dowel joints**: edge to edge, at a corner or as a T. One guide goes over the end of a board, and the other on the face of its neighbor, with the same distances.
+- **Handles, knobs and hinges**: one or two holes for handles, the middle and the screws of hinge cups, and mounting plates, also mirrored for the other side of a door.
+- **Router templates**: rectangle, circle, slot, polygon or the rounded corner of a board, with an opening, to go around, or both for an inlay. Type the size of the cut, the bit, and the guide bushing or bearing. The template is worked out from them.
+- **Setup blocks**: stairs and spacers for heights and gaps, and wedges for angles.
+- **Pocket holes**: a slope that guides a trim router, with a stop where the pocket ends. The screw leaves the end of the board in its middle. The text above the preview tells how far the bit stands out.
+- **Holders for panels**: go over the edges of panels at a corner, a T or a cross, with a window to see the joint, and levers that clamp.
+- **Spacers for drawer fronts**: clips that keep the same gap between fronts.
+- **Clamping squares and blocks**: for corners of 30 to 150 degrees, as a square with an opening for clamps, or as two blocks for one clamp across the corner.
+- **Radius gauge**: wings for the end of a caliper. The depth rod then measures the radius of a curve that bulges out. Type the measures of the caliper, and print the test piece first.
+- **On the board**: stops at the front edge or at a corner, and notches that show the middle of each hole.
+- **Labels** with the sizes are cut into the surface, in millimeters or as fractions of an inch.
+- **Pieces**: plates that are too long for the printer are cut between the holes, and joined with rails, rails that click, keys or magnets.
+- **Fit**: one value for the project makes printed holes wider, and a test piece with the same hole shows whether it is right. The text above the preview tells where the stop on the drill goes, and which sleeves to buy.
+- 36 ready-made jigs, several jigs in one project, and export as 3MF, STL or a ZIP print kit. **Paper templates** are SVG files in true size. Projects are saved as `.scjig` files (JSON format).
+
+Jigs print without supports. Try each on scrap wood, clamp it, and replace it when it is worn.
+
 ## Shape Tracer
 
 Turns a photo of your tools into cutouts of their shape, for the inserts of the tools for bins, boxes, drawers and canisters.
@@ -248,5 +272,5 @@ All tools with something to hang up share the same mountings: loose or fixed hoo
 
 ## Sample projects
 
-[`docs/samples`](samples) holds projects to open and change: a footed tray, pen holders, desk organizers, pencil cases, name boxes, a tissue box, a mounted container, a drawer tower, a fold-out toolbox, a battery and bit box, hinged boxes, battery cases, a photo collage, a wall clock, a display frame, four sets of tilt-out bins, six sets of brackets, four sets of cases and five sets of adapters. Tests check that they stay printable.
+[`docs/samples`](samples) holds projects to open and change: a footed tray, pen holders, desk organizers, pencil cases, name boxes, a tissue box, a mounted container, a drawer tower, a fold-out toolbox, a battery and bit box, hinged boxes, battery cases, a photo collage, a wall clock, a display frame, four sets of tilt-out bins, six sets of brackets, four sets of cases, five sets of adapters and seven sets of jigs. Tests check that they stay printable.
 

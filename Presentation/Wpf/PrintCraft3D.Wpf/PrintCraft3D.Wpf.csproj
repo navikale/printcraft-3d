@@ -38,6 +38,8 @@
     <ProjectReference Include="..\..\..\PrintCraft3D.ElectronicsCases.Core\PrintCraft3D.ElectronicsCases.Core.csproj" ReferenceOutputAssembly="false" OutputItemType="BundledPlugin" />
     <ProjectReference Include="..\PrintCraft3D.HoseAdapters.Wpf\PrintCraft3D.HoseAdapters.Wpf.csproj" ReferenceOutputAssembly="false" OutputItemType="BundledPlugin" />
     <ProjectReference Include="..\..\..\PrintCraft3D.HoseAdapters.Core\PrintCraft3D.HoseAdapters.Core.csproj" ReferenceOutputAssembly="false" OutputItemType="BundledPlugin" />
+    <ProjectReference Include="..\PrintCraft3D.WoodworkingJigs.Wpf\PrintCraft3D.WoodworkingJigs.Wpf.csproj" ReferenceOutputAssembly="false" OutputItemType="BundledPlugin" />
+    <ProjectReference Include="..\..\..\PrintCraft3D.WoodworkingJigs.Core\PrintCraft3D.WoodworkingJigs.Core.csproj" ReferenceOutputAssembly="false" OutputItemType="BundledPlugin" />
   </ItemGroup>
 
   <ItemGroup>

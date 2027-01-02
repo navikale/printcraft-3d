@@ -50,6 +50,7 @@ Projects are JSON files, and each tool has its own extension:
 | Brackets and Holders | `.scbracket` |
 | Electronics Cases | `.sccase` |
 | Hose Adapters | `.scadapter` |
+| Woodworking Jigs | `.scjig` |
 | Shape Tracer | `.sctrace` |
 
 ## Add and remove tools

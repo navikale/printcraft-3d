@@ -1,0 +1,471 @@
+{
+  "Name": "jigs-dowel-joints",
+  "Printer": {
+    "Width": 256,
+    "Depth": 256,
+    "Height": 256,
+    "HoleExtra": 0.2
+  },
+  "Jigs": [
+    {
+      "Name": "Dowel corner 18",
+      "Copies": 1,
+      "Kind": "Dowels",
+      "Thickness": 15,
+      "Margin": 12,
+      "CornerRadius": 3,
+      "Board": 18,
+      "Drill": {
+        "Bit": 8,
+        "HasSleeve": false,
+        "Sleeve": 8,
+        "Columns": 2,
+        "SpacingX": 32,
+        "Rows": 1,
+        "SpacingY": 32,
+        "Angle": 0,
+        "Depth": 20
+      },
+      "Fence": {
+        "Kind": "Front",
+        "Front": 37,
+        "Side": 30,
+        "Height": 15,
+        "Thickness": 6,
+        "IsMirrored": false
+      },
+      "Joint": "Corner",
+      "DowelOffset": 0,
+      "Hardware": {
+        "Kind": "Knob",
+        "Spacing": 128,
+        "IsUpright": false,
+        "Cup": 35,
+        "CupEdge": 5,
+        "CupScrews": 45,
+        "CupScrewsBack": 9.5
+      },
+      "Router": {
+        "Shape": "Rectangle",
+        "Use": "Opening",
+        "Width": 100,
+        "Depth": 60,
+        "Radius": 10,
+        "Sides": 6,
+        "Bit": 8,
+        "Guide": 16,
+        "HasScrews": false,
+        "Screw": 4
+      },
+      "Setup": {
+        "Kind": "Stairs",
+        "First": 3,
+        "Step": 1,
+        "Count": 8,
+        "Length": 14,
+        "Width": 20,
+        "Angle": 15
+      },
+      "Pocket": {
+        "Base": 90,
+        "Bit": 9.5,
+        "Angle": 10,
+        "Distance": 16
+      },
+      "Holder": {
+        "Joint": "Corner",
+        "Arm": 45,
+        "Height": 20,
+        "Wall": 4,
+        "Play": 0.3,
+        "HasWindow": true,
+        "HasLever": false
+      },
+      "Front": {
+        "Gap": 3,
+        "Length": 50,
+        "Reach": 20,
+        "Wall": 2,
+        "Play": 0.3,
+        "HasBack": true
+      },
+      "Clamp": {
+        "Kind": "Square",
+        "Angle": 90,
+        "Length": 120
+      },
+      "Gauge": {
+        "IsNarrow": false,
+        "Largest": 50,
+        "Beam": 16,
+        "Thickness": 3.6,
+        "Rod": 4,
+        "RodOffset": 0,
+        "Sleeve": 25,
+        "Play": 0.2
+      },
+      "Split": {
+        "IsGlued": false,
+        "Link": {
+          "Kind": "Rail",
+          "Play": 0.3,
+          "MagnetDiameter": 6,
+          "MagnetThickness": 2,
+          "IsFlat": false,
+          "JointWall": 0
+        },
+        "Joints": 0
+      },
+      "HasMarks": true,
+      "HasLabel": true,
+      "Label": "",
+      "IsInch": false,
+      "HasTest": true
+    },
+    {
+      "Name": "Dowel T 18",
+      "Copies": 1,
+      "Kind": "Dowels",
+      "Thickness": 15,
+      "Margin": 12,
+      "CornerRadius": 3,
+      "Board": 18,
+      "Drill": {
+        "Bit": 8,
+        "HasSleeve": false,
+        "Sleeve": 8,
+        "Columns": 2,
+        "SpacingX": 32,
+        "Rows": 1,
+        "SpacingY": 32,
+        "Angle": 0,
+        "Depth": 20
+      },
+      "Fence": {
+        "Kind": "Front",
+        "Front": 37,
+        "Side": 30,
+        "Height": 15,
+        "Thickness": 6,
+        "IsMirrored": false
+      },
+      "Joint": "Tee",
+      "DowelOffset": 0,
+      "Hardware": {
+        "Kind": "Knob",
+        "Spacing": 128,
+        "IsUpright": false,
+        "Cup": 35,
+        "CupEdge": 5,
+        "CupScrews": 45,
+        "CupScrewsBack": 9.5
+      },
+      "Router": {
+        "Shape": "Rectangle",
+        "Use": "Opening",
+        "Width": 100,
+        "Depth": 60,
+        "Radius": 10,
+        "Sides": 6,
+        "Bit": 8,
+        "Guide": 16,
+        "HasScrews": false,
+        "Screw": 4
+      },
+      "Setup": {
+        "Kind": "Stairs",
+        "First": 3,
+        "Step": 1,
+        "Count": 8,
+        "Length": 14,
+        "Width": 20,
+        "Angle": 15
+      },
+      "Pocket": {
+        "Base": 90,
+        "Bit": 9.5,
+        "Angle": 10,
+        "Distance": 16
+      },
+      "Holder": {
+        "Joint": "Corner",
+        "Arm": 45,
+        "Height": 20,
+        "Wall": 4,
+        "Play": 0.3,
+        "HasWindow": true,
+        "HasLever": false
+      },
+      "Front": {
+        "Gap": 3,
+        "Length": 50,
+        "Reach": 20,
+        "Wall": 2,
+        "Play": 0.3,
+        "HasBack": true
+      },
+      "Clamp": {
+        "Kind": "Square",
+        "Angle": 90,
+        "Length": 120
+      },
+      "Gauge": {
+        "IsNarrow": false,
+        "Largest": 50,
+        "Beam": 16,
+        "Thickness": 3.6,
+        "Rod": 4,
+        "RodOffset": 0,
+        "Sleeve": 25,
+        "Play": 0.2
+      },
+      "Split": {
+        "IsGlued": false,
+        "Link": {
+          "Kind": "Rail",
+          "Play": 0.3,
+          "MagnetDiameter": 6,
+          "MagnetThickness": 2,
+          "IsFlat": false,
+          "JointWall": 0
+        },
+        "Joints": 0
+      },
+      "HasMarks": true,
+      "HasLabel": true,
+      "Label": "",
+      "IsInch": false,
+      "HasTest": false
+    },
+    {
+      "Name": "Dowel edge 20",
+      "Copies": 1,
+      "Kind": "Dowels",
+      "Thickness": 15,
+      "Margin": 12,
+      "CornerRadius": 3,
+      "Board": 20,
+      "Drill": {
+        "Bit": 8,
+        "HasSleeve": false,
+        "Sleeve": 8,
+        "Columns": 3,
+        "SpacingX": 40,
+        "Rows": 1,
+        "SpacingY": 32,
+        "Angle": 0,
+        "Depth": 20
+      },
+      "Fence": {
+        "Kind": "Front",
+        "Front": 37,
+        "Side": 30,
+        "Height": 15,
+        "Thickness": 6,
+        "IsMirrored": false
+      },
+      "Joint": "Edge",
+      "DowelOffset": 0,
+      "Hardware": {
+        "Kind": "Knob",
+        "Spacing": 128,
+        "IsUpright": false,
+        "Cup": 35,
+        "CupEdge": 5,
+        "CupScrews": 45,
+        "CupScrewsBack": 9.5
+      },
+      "Router": {
+        "Shape": "Rectangle",
+        "Use": "Opening",
+        "Width": 100,
+        "Depth": 60,
+        "Radius": 10,
+        "Sides": 6,
+        "Bit": 8,
+        "Guide": 16,
+        "HasScrews": false,
+        "Screw": 4
+      },
+      "Setup": {
+        "Kind": "Stairs",
+        "First": 3,
+        "Step": 1,
+        "Count": 8,
+        "Length": 14,
+        "Width": 20,
+        "Angle": 15
+      },
+      "Pocket": {
+        "Base": 90,
+        "Bit": 9.5,
+        "Angle": 10,
+        "Distance": 16
+      },
+      "Holder": {
+        "Joint": "Corner",
+        "Arm": 45,
+        "Height": 20,
+        "Wall": 4,
+        "Play": 0.3,
+        "HasWindow": true,
+        "HasLever": false
+      },
+      "Front": {
+        "Gap": 3,
+        "Length": 50,
+        "Reach": 20,
+        "Wall": 2,
+        "Play": 0.3,
+        "HasBack": true
+      },
+      "Clamp": {
+        "Kind": "Square",
+        "Angle": 90,
+        "Length": 120
+      },
+      "Gauge": {
+        "IsNarrow": false,
+        "Largest": 50,
+        "Beam": 16,
+        "Thickness": 3.6,
+        "Rod": 4,
+        "RodOffset": 0,
+        "Sleeve": 25,
+        "Play": 0.2
+      },
+      "Split": {
+        "IsGlued": false,
+        "Link": {
+          "Kind": "Rail",
+          "Play": 0.3,
+          "MagnetDiameter": 6,
+          "MagnetThickness": 2,
+          "IsFlat": false,
+          "JointWall": 0
+        },
+        "Joints": 0
+      },
+      "HasMarks": true,
+      "HasLabel": true,
+      "Label": "",
+      "IsInch": false,
+      "HasTest": false
+    },
+    {
+      "Name": "Dowel corner 3-4 in",
+      "Copies": 1,
+      "Kind": "Dowels",
+      "Thickness": 15,
+      "Margin": 12,
+      "CornerRadius": 3,
+      "Board": 19.049999999999997,
+      "Drill": {
+        "Bit": 9.524999999999999,
+        "HasSleeve": false,
+        "Sleeve": 8,
+        "Columns": 2,
+        "SpacingX": 38.099999999999994,
+        "Rows": 1,
+        "SpacingY": 32,
+        "Angle": 0,
+        "Depth": 19.049999999999997
+      },
+      "Fence": {
+        "Kind": "Corner",
+        "Front": 37,
+        "Side": 25.4,
+        "Height": 15,
+        "Thickness": 6,
+        "IsMirrored": false
+      },
+      "Joint": "Corner",
+      "DowelOffset": 0,
+      "Hardware": {
+        "Kind": "Knob",
+        "Spacing": 128,
+        "IsUpright": false,
+        "Cup": 35,
+        "CupEdge": 5,
+        "CupScrews": 45,
+        "CupScrewsBack": 9.5
+      },
+      "Router": {
+        "Shape": "Rectangle",
+        "Use": "Opening",
+        "Width": 100,
+        "Depth": 60,
+        "Radius": 10,
+        "Sides": 6,
+        "Bit": 8,
+        "Guide": 16,
+        "HasScrews": false,
+        "Screw": 4
+      },
+      "Setup": {
+        "Kind": "Stairs",
+        "First": 3,
+        "Step": 1,
+        "Count": 8,
+        "Length": 14,
+        "Width": 20,
+        "Angle": 15
+      },
+      "Pocket": {
+        "Base": 90,
+        "Bit": 9.5,
+        "Angle": 10,
+        "Distance": 16
+      },
+      "Holder": {
+        "Joint": "Corner",
+        "Arm": 45,
+        "Height": 20,
+        "Wall": 4,
+        "Play": 0.3,
+        "HasWindow": true,
+        "HasLever": false
+      },
+      "Front": {
+        "Gap": 3,
+        "Length": 50,
+        "Reach": 20,
+        "Wall": 2,
+        "Play": 0.3,
+        "HasBack": true
+      },
+      "Clamp": {
+        "Kind": "Square",
+        "Angle": 90,
+        "Length": 120
+      },
+      "Gauge": {
+        "IsNarrow": false,
+        "Largest": 50,
+        "Beam": 16,
+        "Thickness": 3.6,
+        "Rod": 4,
+        "RodOffset": 0,
+        "Sleeve": 25,
+        "Play": 0.2
+      },
+      "Split": {
+        "IsGlued": false,
+        "Link": {
+          "Kind": "Rail",
+          "Play": 0.3,
+          "MagnetDiameter": 6,
+          "MagnetThickness": 2,
+          "IsFlat": false,
+          "JointWall": 0
+        },
+        "Joints": 0
+      },
+      "HasMarks": true,
+      "HasLabel": true,
+      "Label": "",
+      "IsInch": true,
+      "HasTest": false
+    }
+  ]
+}
