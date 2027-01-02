@@ -95,6 +95,10 @@ public sealed record WallHook(HookDesign Design, double Wall)
     public Func<double, double>? Recede { get; init; }
     /// <summary>For parts that are printed lying on their side, on which pegs or a cleat are in one piece with the wall. Then it is as wide as the design says.</summary>
     public bool IsInOne { get; init; }
+    /// <summary>The section of a loose part that only one tool has, in place of a hook. It begins at <see cref="LooseFrom"/>, and its height 0 is the top of the holder.</summary>
+    public IReadOnlyList<Outline>? Sections { get; init; }
+    /// <summary>Distance out from the wall at which loose parts begin.</summary>
+    public const double LooseFrom = Deep + Apart;
     bool IsLoose => Design.IsLoose && !IsInOne;
     double Into => Wall / 2;
     double Body => (IsBolted ? Math.Max(Design.Width, HeadOf(Pegs.BoltSize) + 4) : Design.Width) / 2;
@@ -197,7 +201,8 @@ public sealed record WallHook(HookDesign Design, double Wall)
         place ??= (d, z, along) => new(d, z, along);
         var mesh = new TriangleMesh();
         double low = -Cap - Tongue, from = Deep + Apart;
-        if (Design.Kind == HookKind.Pegboard)
+        if (Sections is not null) foreach (var section in Sections) Solids.Prism(mesh, section, null, place, u - Body, u + Body);
+        else if (Design.Kind == HookKind.Pegboard)
         {
             if (IsBolted) AddBolted(mesh, place, u);
             else

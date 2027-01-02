@@ -18,6 +18,28 @@ static class AssemblyReferences
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or BadImageFormatException) { return new HashSet<string>(); }
     }
 
+    /// <summary>The oldest version of the app that a tool runs in, as its assembly metadata says. Null if it says nothing.</summary>
+    public static Updates.AppVersion? MinimumApp(string dll)
+    {
+        try
+        {
+            using var pe = new PEReader(File.OpenRead(dll));
+            if (!pe.HasMetadata) return null;
+            var metadata = pe.GetMetadataReader();
+            foreach (var attribute in metadata.GetAssemblyDefinition().GetCustomAttributes().Select(metadata.GetCustomAttribute))
+            {
+                if (attribute.Constructor.Kind != HandleKind.MemberReference || metadata.GetMemberReference((MemberReferenceHandle)attribute.Constructor).Parent is not { Kind: HandleKind.TypeReference } type
+                    || metadata.GetString(metadata.GetTypeReference((TypeReferenceHandle)type).Name) != nameof(System.Reflection.AssemblyMetadataAttribute)) continue;
+                // Two strings after the prolog of two bytes
+                var value = metadata.GetBlobReader(attribute.Value);
+                value.ReadUInt16();
+                if (value.ReadSerializedString() == "PrintCraft3D.MinimumApp") return Updates.AppVersion.Parse(value.ReadSerializedString());
+            }
+            return null;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or BadImageFormatException) { return null; }
+    }
+
     /// <summary>The DLLs in the same folder that this one needs, directly or through each other.</summary>
     public static IReadOnlyList<string> FilesBeside(string dll, IReadOnlySet<string> except)
     {

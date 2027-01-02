@@ -50,12 +50,16 @@ static class LidFields
     /// <param name="conflict">Tells what is in the way of a kind.</param>
     /// <param name="lever">What the lever is, where it is not the usual one.</param>
     /// <param name="countConflict">Tells what is in the way of a number of latches.</param>
-    public static UIElement Latch(SettingsForm form, Func<LidLatchDesign> read, Action<LidLatchDesign> write, Func<LidLatchKind, string?> conflict, string lever = "A separate lever swings over the edge of the lid. Its axle is a printed pin, or a piece of 1.75 mm filament.", Func<int, string?>? countConflict = null)
+    /// <param name="extra">What only one tool has to close a lid.</param>
+    public static UIElement Latch(SettingsForm form, Func<LidLatchDesign> read, Action<LidLatchDesign> write, Func<LidLatchKind, string?> conflict, string lever = "A separate lever swings over the edge of the lid. Its axle is a printed pin, or a piece of 1.75 mm filament.", Func<int, string?>? countConflict = null, string name = "Latch opposite the hinge", ExtraMounting? extra = null)
     {
-        bool Is(LidLatchKind kind) => read().Kind == kind;
+        // What only one tool has is at the end of the common list.
+        const LidLatchKind own = (LidLatchKind)(-1);
+        bool IsExtra() => extra?.IsUsed() == true;
+        bool Is(LidLatchKind kind) => !IsExtra() && read().Kind == kind;
         return Ui.Stack(
-            form.Choice("Latch opposite the hinge", () => read().Kind, v => write(read() with { Kind = v }), conflict, LatchNames),
-            form.When(() => !Is(LidLatchKind.None),
+            form.Choice(name, () => IsExtra() ? own : read().Kind, v => { if (v == own) extra!.Use(); else write(read() with { Kind = v }); }, v => v == own ? extra!.Conflict() : conflict(v), extra is null ? LatchNames : LatchNames.Append((own, extra.Name)).ToArray()),
+            form.When(() => !IsExtra() && !Is(LidLatchKind.None),
                 form.Choice("Number of latches", () => read().Count, v => write(read() with { Count = v }), countConflict ?? (_ => null), (1, "One, in the middle"), (2, "Two, if there is room")),
                 form.When(() => !Is(LidLatchKind.Magnets), form.Length("Latch width", () => read().Width, v => write(read() with { Width = v }))),
                 form.When(() => Is(LidLatchKind.Magnets), form.Row(form.Length("Magnet diameter", () => read().MagnetDiameter, v => write(read() with { MagnetDiameter = v }), .5), form.Length("Magnet thickness", () => read().MagnetThickness, v => write(read() with { MagnetThickness = v }), .5)),
@@ -80,10 +84,13 @@ static class LidFields
             form.Blocked(() => LidConflicts.Opening(read()), () => read().OpeningLength > 0, form.Row(form.Length("Opening length", () => read().OpeningLength, v => write(read() with { OpeningLength = v }), tip: "A rounded opening in the middle, such as for tissues or cables. 0 for none."), form.Length("Opening width", () => read().OpeningWidth, v => write(read() with { OpeningWidth = v })))));
     }
 
+    /// <summary>What grips are called in all tools.</summary>
+    public static readonly (LidGrip, string)[] Grips = { (LidGrip.Smooth, "Smooth"), (LidGrip.Panels, "Hollows and knurled panels"), (LidGrip.Scallops, "Hollows"), (LidGrip.Ribs, "Ribs"), (LidGrip.Diamonds, "Diamond knurl") };
+
     /// <summary>What stands out at the side, and the grip in it.</summary>
     public static UIElement Edge(SettingsForm form, Func<LidFinish> read, Action<LidFinish> write, string tip, bool hasOwnGrip = false) => Ui.Stack(
         // A grip needs something to be cut into.
-        form.Choice("Grip at the side", () => read().Grip, v => write(read() with { Grip = v, Overhang = hasOwnGrip || v == LidGrip.Smooth || read().Overhang > 0 ? read().Overhang : 2 }), (LidGrip.Smooth, "Smooth"), (LidGrip.Panels, "Hollows and knurled panels"), (LidGrip.Scallops, "Hollows"), (LidGrip.Ribs, "Ribs"), (LidGrip.Diamonds, "Diamond knurl")),
+        form.Choice("Grip at the side", () => read().Grip, v => write(read() with { Grip = v, Overhang = hasOwnGrip || v == LidGrip.Smooth || read().Overhang > 0 ? read().Overhang : 2 }), Grips),
         form.Length("Overhang", () => read().Overhang, v => write(read() with { Overhang = v }), .5, tip),
         form.When(() => read().Grip != LidGrip.Smooth && (hasOwnGrip || read().Overhang > 0),
             form.Row(form.Length("Grip depth", () => read().GripDepth, v => write(read() with { GripDepth = v }), .1, hasOwnGrip ? null : "At most as deep as the overhang"), form.Count("Repeats", () => read().GripCount, v => write(read() with { GripCount = v }), "All around the lid"))));

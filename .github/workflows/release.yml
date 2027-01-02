@@ -1,9 +1,10 @@
 name: Release
 
-# A tag such as v1.0.0 builds all downloads and publishes them as a release. Started by hand, it only builds them.
+# A tag such as v1.2.0 builds all downloads and publishes them as a release of the app.
+# A tag such as hose-adapters-v1.1.0 does so for a single tool. Started by hand, it only builds the downloads of the app.
 on:
   push:
-    tags: ['v*']
+    tags: ['v*', '*-v*']
   workflow_dispatch:
 
 permissions:
@@ -17,20 +18,38 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # Tools are built with the core of an earlier version.
+          fetch-depth: 0
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           dotnet-version: 8.0.x
       - name: Build the downloads
         shell: pwsh
         run: |
-          $version = ([xml](Get-Content Directory.Build.props)).SelectSingleNode('//Version').InnerText
-          if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -ne "v$version") { throw "The tag is $env:GITHUB_REF_NAME, but Directory.Build.props has $version." }
-          ./build/release.ps1 -Version $version
-          # The part of the changelog about this version
-          $notes = [regex]::Match((Get-Content CHANGELOG.md -Raw), "(?ms)^## \[?$([regex]::Escape($version))\]?.*?\r?\n(.*?)(?=^## |\z)").Groups[1].Value.Trim()
-          if (-not $notes) { throw "CHANGELOG.md has nothing about $version." }
+          function Read-Version($file) { ([xml](Get-Content $file -Raw)).SelectSingleNode('//Version').InnerText }
+          $name, $changes, $version, $tool = 'PrintCraft-3D', 'CHANGELOG.md', (Read-Version Directory.Build.props), $null
+          if ($env:GITHUB_REF_TYPE -eq 'tag') {
+            $start = $env:GITHUB_REF_NAME -replace 'v\d+\.\d+\.\d+(-[\w.]+)?$'
+            if ($start) {
+              # hose-adapters-v1.1.0 is a version of HoseAdapters.
+              $tool = Get-ChildItem tools -Filter *.props | Where-Object { ($_.BaseName -creplace '(?<=[a-z])(?=[A-Z])', '-').ToLowerInvariant() + '-' -ceq $start } | ForEach-Object BaseName
+              if (-not $tool) { throw "No tool belongs to the tag $env:GITHUB_REF_NAME." }
+              $name, $changes, $version = ([xml](Get-Content "tools/$tool.props" -Raw)).SelectSingleNode('//ToolTitle').InnerText, "tools/$tool.md", (Read-Version "tools/$tool.props")
+            }
+            if ($env:GITHUB_REF_NAME -cne "${start}v$version") { throw "The tag is $env:GITHUB_REF_NAME, but the version is $version." }
+          }
+          if ($tool) { ./build/release.ps1 -Tool $tool } else { ./build/release.ps1 }
           New-Item -ItemType Directory notes | Out-Null
+          Move-Item dist/files.txt notes/files.txt
+          # The part of the changelog about this version
+          $notes = [regex]::Match((Get-Content $changes -Raw), "(?ms)^## \[?$([regex]::Escape($version))\]?.*?\r?\n(.*?)(?=^## |\z)").Groups[1].Value.Trim()
+          if (-not $notes) { throw "$changes has nothing about $version." }
+          if ($tool) {
+            $least = ([xml](Get-Content "tools/$tool.props" -Raw)).SelectSingleNode('//MinimumAppVersion').InnerText
+            $notes += "`n`nInstall it in the app under **Tools > Manage tools**. It needs PrintCraft-3D $least or later."
+          }
           Set-Content notes/notes.md $notes
+          Set-Content notes/title.txt "$name $version"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: downloads
@@ -62,6 +81,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          options=(--title "PrintCraft-3D ${GITHUB_REF_NAME#v}" --notes-file notes/notes.md --verify-tag)
-          if [[ "$GITHUB_REF_NAME" == *-* ]]; then options+=(--prerelease); fi
-          gh release create "$GITHUB_REF_NAME" dist/* "${options[@]}"
+          options=(--title "$(cat notes/title.txt)" --notes-file notes/notes.md --verify-tag)
+          if [[ "$GITHUB_REF_NAME" =~ v[0-9.]+-.+$ ]]; then options+=(--prerelease); fi
+          # The latest release is always one of the app, which looks for its updates there.
+          if [[ "$GITHUB_REF_NAME" != v* ]]; then options+=(--latest=false); fi
+          # Each line is a file, and after # the label of a tool with its version, which the app reads.
+          mapfile -t files < notes/files.txt
+          gh release create "$GITHUB_REF_NAME" "${files[@]/#/dist/}" "${options[@]}"

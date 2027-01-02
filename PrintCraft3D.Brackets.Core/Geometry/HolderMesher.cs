@@ -47,7 +47,7 @@ sealed class HolderMesher
         }
         switch (layout.Fixing)
         {
-            case Fixing.DinRail: DinClip.AddTo(mesh, layout); break;
+            case Fixing.DinRail: DinClip.AddTo(mesh, layout.Width / 2, layout.Plate, Bite); break;
             case Fixing.EdgeClamp: EdgeJaws.AddTo(mesh, layout); break;
             case Fixing.SlotRail: AddGuides(mesh); break;
         }

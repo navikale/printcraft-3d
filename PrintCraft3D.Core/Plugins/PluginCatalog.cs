@@ -1,4 +1,5 @@
 using System.Reflection;
+using PrintCraft3D.Updates;
 
 namespace PrintCraft3D.Plugins;
 
@@ -24,6 +25,9 @@ public sealed class PluginCatalog<TPlugin> where TPlugin : class, IToolDescripto
 {
     static readonly string ContractAssembly = typeof(TPlugin).Assembly.GetName().Name!;
     static readonly IReadOnlySet<string> HostAssemblies = new HashSet<string> { ContractAssembly, typeof(IToolDescriptor).Assembly.GetName().Name! };
+
+    /// <summary>The version of the app, which is that of the core.</summary>
+    static readonly AppVersion? App = AppVersion.Parse(AppVersion.Of(typeof(IToolDescriptor).Assembly));
 
     readonly List<ToolEntry<TPlugin>> tools = new();
     readonly IRemovedToolStore store;
@@ -69,11 +73,16 @@ public sealed class PluginCatalog<TPlugin> where TPlugin : class, IToolDescripto
         var target = Path.Combine(Folder, Path.GetFileName(source));
         if (!string.Equals(Path.GetFullPath(source), Path.GetFullPath(target), StringComparison.OrdinalIgnoreCase)) 
         {
+            // The one that is there stays if this one cannot run.
+            if (Misfit(source) is { } reason) throw new UpdateException($"{Path.GetFileName(source)} was not added. {reason}");
             Unload(target);
             foreach (var file in AssemblyReferences.FilesBeside(source, HostAssemblies).Append(source)) File.Copy(file, Path.Combine(Folder, Path.GetFileName(file)), true);
         }
         Enable(target);
     }
+
+    /// <summary>Why a tool does not run in this version of the app. Null if it does.</summary>
+    static string? Misfit(string dll) => AssemblyReferences.MinimumApp(dll) is { } least && App is not null && App.CompareTo(least) < 0 ? $"It needs PrintCraft-3D {least} or later, and this is {App}. Update the app under Help > Check for updates." : null;
 
     public void Enable(string assemblyPath)
     {
@@ -125,6 +134,11 @@ public sealed class PluginCatalog<TPlugin> where TPlugin : class, IToolDescripto
 
     void Load(string dll)
     {
+        if (Misfit(dll) is { } misfit)
+        {
+            tools.Add(new ToolEntry<TPlugin> { AssemblyPath = dll, Name = Path.GetFileNameWithoutExtension(dll), Error = misfit });
+            return;
+        }
         var context = new PluginLoadContext(dll, HostAssemblies);
         try
         {

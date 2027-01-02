@@ -1,5 +1,14 @@
 # Changelog
 
+What changed in the app and its shared parts. Each tool has versions and a changelog of its own, in [tools](tools).
+
+## [1.2.0]
+
+- **Electronics Cases**, a new tool: cases for Raspberry Pi, Arduino, ESP32 and boards of your own. Openings for 19 kinds of connectors move with a knob in the 3D view. Screws, pins or clips hold the board; the lid snaps on, turns on a hinge or is screwed; and there are holes for air, fans, and mountings from keyholes and ears to pegboards and DIN rails.
+- **Hose Adapters**, a new tool: adapters between two ends of any size, each a sleeve, a tube, barbs, a thread, a flange or a nozzle. Round, oval or rectangular, with steps for several sizes, a taper that jams, and bends. Threads fit pipes from G 1/4 to G 1, garden hoses and bottles.
+- **Tools have versions of their own**, and can come out without a new version of the app. **Tools > Manage tools** finds them, and says so if one needs a newer app. An update of the app keeps tools that are newer than its own.
+- **One solution for each new tool** in `solutions`, to work on it without the others.
+
 ## [1.1.0]
 
 - **Gothic**, a new theme under **View > Theme**: black with blood red, raised cards and buttons, and switches. The layout stays as compact as in the other themes.

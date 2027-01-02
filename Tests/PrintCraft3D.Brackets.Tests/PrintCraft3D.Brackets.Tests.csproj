@@ -15,6 +15,7 @@
     <ProjectReference Include="..\..\PrintCraft3D.Core\PrintCraft3D.Core.csproj" />
     <ProjectReference Include="..\..\PrintCraft3D.Brackets.Core\PrintCraft3D.Brackets.Core.csproj" />
     <Compile Include="..\PrintCraft3D.StackableBins.Tests\Probe.cs" Link="Probe.cs" />
+    <Compile Include="..\PrintCraft3D.StackableBins.Tests\Overhang.cs" Link="Overhang.cs" />
     <Using Include="Xunit" />
     <Using Include="System.Collections.Generic.List&lt;(double X, double Y)&gt;" Alias="Outline" />
     <Using Include="PrintCraft3D.Geometry" />

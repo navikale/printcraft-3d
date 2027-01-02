@@ -101,7 +101,7 @@ public sealed class BracketModelBuilder
                 Lack(layout.Holes.Count, b.Screws, "cable ties");
                 Buy($"cable tie or hose clamp of up to {b.TieWidth:0.#} mm for the pole", $"cable ties or hose clamps of up to {b.TieWidth:0.#} mm for the pole", layout.Holes.Count);
             }
-            if (layout.Fixing == Fixing.DinRail) notes.Add("Hang the upper hook over a DIN rail of 35 mm and press the lower end on until it clicks. Pull the leaf below down to take it off. PETG lasts longer than PLA here.");
+            if (layout.Fixing == Fixing.DinRail) notes.Add(DinClip.Guide);
             if (layout.Fixing == Fixing.EdgeClamp)
             {
                 var knob = EdgeJaws.Knob(b);

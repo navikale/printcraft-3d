@@ -1,0 +1,376 @@
+{
+  "Name": "cases-your-own-electronics",
+  "Printer": {
+    "Width": 256,
+    "Depth": 256,
+    "Height": 256
+  },
+  "Enclosures": [
+    {
+      "Name": "Project box",
+      "Copies": 1,
+      "Board": "Board of 70 \u00D7 50 mm",
+      "BoardWidth": 70,
+      "BoardDepth": 50,
+      "BoardThickness": 1.6,
+      "Holes": [
+        {
+          "X": 3,
+          "Y": 3
+        },
+        {
+          "X": 67,
+          "Y": 3
+        },
+        {
+          "X": 67,
+          "Y": 47
+        },
+        {
+          "X": 3,
+          "Y": 47
+        }
+      ],
+      "HoleDiameter": 3.2,
+      "Hold": "Screws",
+      "Bolt": 3,
+      "HasInserts": false,
+      "Standoff": 4,
+      "Above": 15,
+      "Ports": [
+        {
+          "Name": "Cable",
+          "Side": "Back",
+          "Along": 35,
+          "Up": 5,
+          "Width": 6,
+          "Height": 6,
+          "IsRound": true,
+          "Overhang": 0
+        }
+      ],
+      "Room": 1,
+      "ExtraLeft": 0,
+      "ExtraRight": 0,
+      "ExtraFront": 0,
+      "ExtraBack": 0,
+      "Wall": 2,
+      "Floor": 2,
+      "CornerRadius": 4,
+      "Pattern": {
+        "Kind": "None",
+        "Size": 8,
+        "Gap": 2,
+        "Depth": 0.8,
+        "IsRaised": true,
+        "Bottom": 1,
+        "Top": 1,
+        "Faces": "Around"
+      },
+      "IsFloorVented": false,
+      "LidThickness": 2.4,
+      "Hinge": "None",
+      "IsLidScrewed": true,
+      "LidBolt": 3,
+      "Latch": {
+        "Kind": "Snap",
+        "Count": 1,
+        "Width": 24,
+        "MagnetDiameter": 6,
+        "MagnetThickness": 2
+      },
+      "Lid": {
+        "Top": "Plain",
+        "Text": "",
+        "HasHoles": false,
+        "HoleSize": 4,
+        "OpeningLength": 0,
+        "OpeningWidth": 30,
+        "Overhang": 0,
+        "Grip": "Smooth",
+        "GripCount": 40,
+        "GripDepth": 1.2,
+        "HasSeal": false
+      },
+      "IsLidVented": false,
+      "Fan": 0,
+      "Fixing": "Wall",
+      "Hooks": {
+        "Kind": "None",
+        "Count": 2,
+        "Width": 14,
+        "Gap": 20,
+        "Drop": 25,
+        "Thickness": 4,
+        "Spread": 0,
+        "Screw": 4,
+        "MagnetDiameter": 10,
+        "MagnetThickness": 3,
+        "Board": "Quarter",
+        "Pegs": "Swing",
+        "Rows": 2,
+        "Tilt": 0,
+        "HoleWidth": 6,
+        "HoleHeight": 6,
+        "PitchAcross": 25,
+        "PitchUp": 25,
+        "IsHoleRound": true
+      },
+      "Screw": 4
+    },
+    {
+      "Name": "Control box",
+      "Copies": 1,
+      "Board": "Board of 70 \u00D7 50 mm",
+      "BoardWidth": 70,
+      "BoardDepth": 50,
+      "BoardThickness": 1.6,
+      "Holes": [
+        {
+          "X": 3,
+          "Y": 3
+        },
+        {
+          "X": 67,
+          "Y": 3
+        },
+        {
+          "X": 67,
+          "Y": 47
+        },
+        {
+          "X": 3,
+          "Y": 47
+        }
+      ],
+      "HoleDiameter": 3.2,
+      "Hold": "Screws",
+      "Bolt": 3,
+      "HasInserts": false,
+      "Standoff": 4,
+      "Above": 28,
+      "Ports": [
+        {
+          "Name": "Cable",
+          "Side": "Left",
+          "Along": 25,
+          "Up": 5,
+          "Width": 6,
+          "Height": 6,
+          "IsRound": true,
+          "Overhang": 0
+        },
+        {
+          "Name": "Button 1",
+          "Side": "Lid",
+          "Along": 20,
+          "Up": 20,
+          "Width": 12.3,
+          "Height": 12.3,
+          "IsRound": true,
+          "Overhang": 0
+        },
+        {
+          "Name": "Button 2",
+          "Side": "Lid",
+          "Along": 50,
+          "Up": 20,
+          "Width": 12.3,
+          "Height": 12.3,
+          "IsRound": true,
+          "Overhang": 0
+        },
+        {
+          "Name": "Light, LED of 5 mm",
+          "Side": "Lid",
+          "Along": 35,
+          "Up": 38,
+          "Width": 5.3,
+          "Height": 5.3,
+          "IsRound": true,
+          "Overhang": 0
+        }
+      ],
+      "Room": 1,
+      "ExtraLeft": 0,
+      "ExtraRight": 0,
+      "ExtraFront": 0,
+      "ExtraBack": 0,
+      "Wall": 2,
+      "Floor": 2,
+      "CornerRadius": 4,
+      "Pattern": {
+        "Kind": "None",
+        "Size": 8,
+        "Gap": 2,
+        "Depth": 0.8,
+        "IsRaised": true,
+        "Bottom": 1,
+        "Top": 1,
+        "Faces": "Around"
+      },
+      "IsFloorVented": false,
+      "LidThickness": 2.4,
+      "Hinge": "Back",
+      "IsLidScrewed": false,
+      "LidBolt": 3,
+      "Latch": {
+        "Kind": "Snap",
+        "Count": 1,
+        "Width": 24,
+        "MagnetDiameter": 6,
+        "MagnetThickness": 2
+      },
+      "Lid": {
+        "Top": "Plain",
+        "Text": "",
+        "HasHoles": false,
+        "HoleSize": 4,
+        "OpeningLength": 0,
+        "OpeningWidth": 30,
+        "Overhang": 0,
+        "Grip": "Smooth",
+        "GripCount": 40,
+        "GripDepth": 1.2,
+        "HasSeal": false
+      },
+      "IsLidVented": false,
+      "Fan": 0,
+      "Fixing": "Wall",
+      "Hooks": {
+        "Kind": "None",
+        "Count": 2,
+        "Width": 14,
+        "Gap": 20,
+        "Drop": 25,
+        "Thickness": 4,
+        "Spread": 0,
+        "Screw": 4,
+        "MagnetDiameter": 10,
+        "MagnetThickness": 3,
+        "Board": "Quarter",
+        "Pegs": "Swing",
+        "Rows": 2,
+        "Tilt": 0,
+        "HoleWidth": 6,
+        "HoleHeight": 6,
+        "PitchAcross": 25,
+        "PitchUp": 25,
+        "IsHoleRound": true
+      },
+      "Screw": 4
+    },
+    {
+      "Name": "Latched box",
+      "Copies": 1,
+      "Board": "Board of 70 \u00D7 50 mm",
+      "BoardWidth": 70,
+      "BoardDepth": 50,
+      "BoardThickness": 1.6,
+      "Holes": [
+        {
+          "X": 3,
+          "Y": 3
+        },
+        {
+          "X": 67,
+          "Y": 3
+        },
+        {
+          "X": 67,
+          "Y": 47
+        },
+        {
+          "X": 3,
+          "Y": 47
+        }
+      ],
+      "HoleDiameter": 3.2,
+      "Hold": "Screws",
+      "Bolt": 3,
+      "HasInserts": false,
+      "Standoff": 4,
+      "Above": 30,
+      "Ports": [
+        {
+          "Name": "Cable",
+          "Side": "Left",
+          "Along": 25,
+          "Up": 5,
+          "Width": 6,
+          "Height": 6,
+          "IsRound": true,
+          "Overhang": 0
+        }
+      ],
+      "Room": 1,
+      "ExtraLeft": 0,
+      "ExtraRight": 0,
+      "ExtraFront": 0,
+      "ExtraBack": 0,
+      "Wall": 2,
+      "Floor": 2,
+      "CornerRadius": 4,
+      "Pattern": {
+        "Kind": "Diamonds",
+        "Size": 5,
+        "Gap": 2,
+        "Depth": 0.8,
+        "IsRaised": true,
+        "Bottom": 3,
+        "Top": 3,
+        "Faces": "Flat"
+      },
+      "IsFloorVented": false,
+      "LidThickness": 2.4,
+      "Hinge": "Back",
+      "IsLidScrewed": false,
+      "LidBolt": 3,
+      "Latch": {
+        "Kind": "Lever",
+        "Count": 1,
+        "Width": 24,
+        "MagnetDiameter": 6,
+        "MagnetThickness": 2
+      },
+      "Lid": {
+        "Top": "Plain",
+        "Text": "",
+        "HasHoles": false,
+        "HoleSize": 4,
+        "OpeningLength": 0,
+        "OpeningWidth": 30,
+        "Overhang": 0,
+        "Grip": "Smooth",
+        "GripCount": 40,
+        "GripDepth": 1.2,
+        "HasSeal": false
+      },
+      "IsLidVented": false,
+      "Fan": 0,
+      "Fixing": "Wall",
+      "Hooks": {
+        "Kind": "None",
+        "Count": 2,
+        "Width": 14,
+        "Gap": 20,
+        "Drop": 25,
+        "Thickness": 4,
+        "Spread": 0,
+        "Screw": 4,
+        "MagnetDiameter": 10,
+        "MagnetThickness": 3,
+        "Board": "Quarter",
+        "Pegs": "Swing",
+        "Rows": 2,
+        "Tilt": 0,
+        "HoleWidth": 6,
+        "HoleHeight": 6,
+        "PitchAcross": 25,
+        "PitchUp": 25,
+        "IsHoleRound": true
+      },
+      "Screw": 4
+    }
+  ]
+}

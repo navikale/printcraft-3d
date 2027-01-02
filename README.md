@@ -2,7 +2,7 @@
 
 # PrintCraft-3D
 
-**Design bins, boxes, brackets and organizers for your 3D printer, without learning CAD.**
+**Design bins, boxes, brackets, cases and adapters for your 3D printer, without learning CAD.**
 
 Pick a ready-made design, type in your sizes, and export parts that print and fit.
 
@@ -12,7 +12,7 @@ Pick a ready-made design, type in your sizes, and export parts that print and fi
 
 </div>
 
-- **Eight tools in one app**, for drawers, bins, jars, boxes, frames, cabinets, brackets and cutouts for your tools.
+- **Ten tools in one app**, for drawers, bins, jars, boxes, frames, cabinets, brackets, electronics, hoses and cutouts for your tools.
 - **Made for printing.** Parts lie so that they need no supports, or a note says which do. Hinges, latches, rails, clips and pegs are part of the design.
 - **Tells you what does not work.** Choices that do not go together are greyed out with the reason, and a note lists what did not fit.
 - **3D view that you can edit.** Drag knobs and sizes, look at an exploded view, and see how each part lies on the printer.
@@ -30,6 +30,8 @@ Pick a ready-made design, type in your sizes, and export parts that print and fi
 | <img src="docs/images/frames.png" width="220" alt="Frames"> | **[Frames](docs/tools.md#frames)** | Frames for photos, clocks, mirrors, signs and displays | [ZIP](../../releases/latest/download/PrintCraft-3D-Tool-Frames.zip) |
 | <img src="docs/images/tilt-out-bins.png" width="220" alt="Tilt-Out Bins"> | **[Tilt-Out Bins](docs/tools.md#tilt-out-bins)** | Cabinets with bins that tilt out and lock onto each other | [ZIP](../../releases/latest/download/PrintCraft-3D-Tool-TiltBins.zip) |
 | <img src="docs/images/brackets.png" width="220" alt="Brackets and Holders"> | **[Brackets and Holders](docs/tools.md#brackets-and-holders)** | Angles, clips, clamps, hooks, motor mounts, DIN rail and pegboard holders | [ZIP](../../releases/latest/download/PrintCraft-3D-Tool-Brackets.zip) |
+| <img src="docs/images/electronics-cases.png" width="220" alt="Electronics Cases"> | **[Electronics Cases](docs/tools.md#electronics-cases)** | Cases for Raspberry Pi, Arduino, ESP32 and your own boards, with openings, vents and a lid | [ZIP](../../releases/latest/download/PrintCraft-3D-Tool-ElectronicsCases.zip) |
+| <img src="docs/images/hose-adapters.png" width="220" alt="Hose Adapters"> | **[Hose Adapters](docs/tools.md#hose-adapters)** | Adapters for hoses, pipes, vacuum cleaners, fans, faucets and bottles | [ZIP](../../releases/latest/download/PrintCraft-3D-Tool-HoseAdapters.zip) |
 | <img src="docs/images/shape-tracer.png" width="220" alt="Shape Tracer"> | **[Shape Tracer](docs/tools.md#shape-tracer)** | Cutouts in the true size of your tools, from a photo on a sheet of paper | [ZIP](../../releases/latest/download/PrintCraft-3D-Tool-ShapeTracer.zip) |
 
 **The app comes with all of them.** The separate downloads are for adding a tool that you removed, or for a newer version of one tool.
@@ -51,7 +53,7 @@ The app is not signed yet, so Windows may say that it protected your PC. Choose 
 
 ### Add a tool
 
-Open **Tools > Manage tools** and choose **Show tools on GitHub** to install, upgrade or uninstall the tools of the latest release. Or add one from a file:
+Open **Tools > Manage tools** and choose **Show tools on GitHub** to install, upgrade or uninstall tools. They have versions of their own, so new ones need no new app, unless the app says so. Or add one from a file:
 
 1. Download the ZIP file of the tool and **Unblock** it as above.
 2. Unpack it. It has two DLLs, such as `PrintCraft3D.Brackets.dll` and `PrintCraft3D.Brackets.Core.dll`. Keep them together.
@@ -69,7 +71,7 @@ The tool is ready at once, without a restart. The same panel turns tools off and
 
 Print one joint, clip or peg first, and adjust the clearance to your printer. [Using PrintCraft-3D](docs/usage.md) has more, and [`docs/samples`](docs/samples) has projects to open ([ZIP](../../releases/latest/download/PrintCraft-3D-Samples.zip)).
 
-> Printed parts are weaker than metal ones. Test brackets, hooks and mounts with more than they have to carry, and do not trust them with anything that could hurt somebody if it fell.
+> Printed parts are weaker than metal ones. Test brackets, hooks and mounts with more than they have to carry, and do not trust them with anything that could hurt somebody if it fell. Do not put mains voltage into printed cases, and do not use printed adapters for gas, hot exhaust, drinking water or pressure.
 
 ## Build it yourself
 
