@@ -1,3 +1,5 @@
+using PrintCraft3D.Geometry;
+
 namespace PrintCraft3D.Canisters.Geometry;
 
 /// <summary>
@@ -56,8 +58,7 @@ public sealed class Joint
         {
             case JointKind.Thread:
                 // Flanks at 45° need no support, whichever way up a part is printed.
-                double along = z - Lead * angle / (2 * Math.PI), from = Math.Abs(along - f.Pitch * Math.Round(along / f.Pitch)), crest = (f.Pitch - 2 * f.Depth) / 4;
-                return Math.Clamp(f.Depth + crest - from, 0, f.Depth);
+                return new ScrewThread(f.Pitch, f.Depth, f.Starts).Ridge(angle, z);
             case JointKind.TwistLock:
                 return isSocket ? Channel(angle, z) : f.Depth * Math.Min(Across(angle, lugHalf, 0), Along(z));
             case JointKind.Snap:

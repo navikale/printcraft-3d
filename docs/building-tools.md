@@ -1,6 +1,6 @@
 # Build your own tool
 
-A tool is a .NET 8 DLL with a class that implements `IToolPlugin`. The app finds it in its `Plugins` folder, or adds it while running. All eight built-in tools are made this way, and the app has no reference to any of them.
+A tool is a .NET 8 DLL with a class that implements `IToolPlugin`. The app finds it in its `Plugins` folder, or adds it while running. All ten built-in tools are made this way, and the app has no reference to any of them.
 
 - [Your first tool](#your-first-tool)
 - [Contracts](#contracts)
@@ -132,8 +132,9 @@ To make a new tool in this repository:
 2. Add them with `dotnet sln PrintCraft-3D.sln add ...`.
 3. Add both DLLs as `BundledPlugin` in `Presentation/Wpf/PrintCraft3D.Wpf/PrintCraft3D.Wpf.csproj`, to have the tool built and released with the app.
 4. Add the test project to the list in `.github/workflows/ci.yml`.
+5. Add `tools/YourTool.props` with its name, version and the oldest version of the app that it runs in, and `tools/YourTool.md` with its changelog.
 
-Release downloads need no change: the script makes one for every tool in the `Plugins` folder.
+Release downloads need no change: the script makes one for every tool in the `Plugins` folder. A tool can also come out by itself, as [Contributing](../CONTRIBUTING.md#make-a-release) explains.
 
 ## Common features
 
@@ -161,6 +162,16 @@ dotnet test Tests/PrintCraft3D.Brackets.Tests
 
 Put your DLL, and any DLL of your own that it needs, into one ZIP file. Leave out `PrintCraft3D.Sdk.dll` and `PrintCraft3D.Core.dll`. Users unpack it and add the DLL with **Add tool from file**; the app copies the DLLs beside it that the tool needs.
 
+If your tool uses something that came with a certain version of the app, say so in its project file. Older apps then refuse it with a clear message, and keep the version that they have:
+
+```xml
+<ItemGroup>
+  <AssemblyMetadata Include="PrintCraft3D.MinimumApp" Value="1.2.0" />
+</ItemGroup>
+```
+
+Later versions of the app run your tool without a new build, until the first number of the version changes: the core and the SDK gain things, but do not lose or change them.
+
 ## If it does not load
 
 **Tools** shows the reason below the name of the tool.
@@ -169,7 +180,8 @@ Put your DLL, and any DLL of your own that it needs, into one ZIP file. Leave ou
 | --- | --- |
 | It is not in the list | The class is not public, is abstract or has no constructor without parameters. Or the DLL was built without a reference to `PrintCraft3D.Sdk`. |
 | "Another loaded tool has the same ID" | Two tools with one `Id`, often an old copy under another file name. |
-| A type or method is missing | It was built against another version of the SDK. Build it again. |
+| "It needs PrintCraft-3D … or later" | The tool is newer than the app. Update the app. |
+| A type or method is missing | It was built against a newer version of the SDK. Update the app, or build it again. |
 | Two types with the same name do not match | A copy of `PrintCraft3D.Core.dll` or `PrintCraft3D.Sdk.dll` was built in. Set `Private="false"`. |
 | "Add from file" refuses an unpacked download | Windows blocks files from the internet. Open **Properties** of the ZIP file, tick **Unblock**, and unpack it again. |
 

@@ -19,8 +19,8 @@ public partial class ToolsPanel : UserControl
     readonly ReleaseFeed feed = new();
     ToolHost host = null!;
     Action updateApp = null!;
-    /// <summary>The latest release, once the user has asked for it.</summary>
-    AppRelease? release;
+    /// <summary>All versions of the tools on GitHub, once the user has asked for them.</summary>
+    IReadOnlyList<ReleaseTool>? offered;
     bool isBusy;
 
     public ToolsPanel()
@@ -28,7 +28,7 @@ public partial class ToolsPanel : UserControl
         InitializeComponent();
         CloseButton.Click += (_, _) => Close();
         Scrim.MouseLeftButtonDown += (_, _) => Close();
-        ReleaseButton.Click += async (_, _) => await ShowRelease();
+        ReleaseButton.Click += async (_, _) => await ShowOffers();
         InstallButton.Click += (_, _) => InstallFromFile();
         OpenFolderButton.Click += (_, _) => Process.Start(new ProcessStartInfo("explorer.exe", $"\"{host.Folder}\"") { UseShellExecute = true });
     }
@@ -75,7 +75,7 @@ public partial class ToolsPanel : UserControl
             change();
             return true;
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or UpdateException)
         {
             RefreshCards();
             ShowMessage(ex.Message, error: true);
@@ -118,12 +118,12 @@ public partial class ToolsPanel : UserControl
 
     // ---- Tools on GitHub
 
-    async Task ShowRelease()
+    async Task ShowOffers()
     {
-        await Work("Looking for the latest release…", async () =>
+        await Work("Looking for tools…", async () =>
         {
-            release = await feed.Latest();
-            return release is null ? ("There is no release yet.", false) : (null, false);
+            offered = await feed.Tools();
+            return (null, false);
         });
     }
 
@@ -170,10 +170,14 @@ public partial class ToolsPanel : UserControl
 
     ToolEntry<IToolPlugin>? InstalledOf(ReleaseTool tool) => host.Tools.FirstOrDefault(t => PluginFile.Same(t.AssemblyPath, tool.File));
 
-    /// <summary>Tools share the parts of the app they come with, so those of a newer release need its app.</summary>
-    /// <summary>The app is newer than the release, such as one built from the source code. Older tools may call for parts that it no longer has.</summary>
-    bool IsAhead => release!.Version.CompareTo(AboutDialog.Version) < 0;
-    bool NeedsApp => release!.Version.CompareTo(AboutDialog.Version) > 0;
+    /// <summary>A tool can need shared parts that only a newer version of the app has.</summary>
+    static bool NeedsApp(ReleaseTool tool) => !tool.RunsIn(AboutDialog.Version);
+
+    void Get(ReleaseTool tool)
+    {
+        if (NeedsApp(tool)) updateApp();
+        else _ = Install(tool);
+    }
 
     void ShowMessage(string text, bool error)
     {
@@ -193,13 +197,13 @@ public partial class ToolsPanel : UserControl
     void RefreshCards()
     {
         Cards.Children.Clear();
-        if (release is not null)
+        if (offered is not null)
         {
             ReleaseButton.Content = "Look again";
-            Cards.Children.Add(new TextBlock { Text = $"Release {release.Version} on GitHub", Style = StyleOf("SectionHeading") });
-            var others = release.Tools.Where(t => InstalledOf(t) is null).ToList();
+            Cards.Children.Add(new TextBlock { Text = "More tools on GitHub", Style = StyleOf("SectionHeading") });
+            var others = ReleaseTool.Best(offered, AboutDialog.Version).Where(t => InstalledOf(t) is null).ToList();
             foreach (var tool in others) Cards.Children.Add(CreateCard(tool));
-            if (others.Count == 0) Cards.Children.Add(new TextBlock { Text = release.Tools.Count > 0 ? "All tools of this release are installed." : "This release has no separate tools.", Style = StyleOf("Caption"), Margin = new Thickness(0, 0, 0, 14) });
+            if (others.Count == 0) Cards.Children.Add(new TextBlock { Text = offered.Count > 0 ? "You have all of them." : "There are no separate tools yet.", Style = StyleOf("Caption"), Margin = new Thickness(0, 0, 0, 14) });
             Cards.Children.Add(new TextBlock { Text = "Installed", Style = StyleOf("SectionHeading"), Margin = new Thickness(0, 4, 0, 8) });
         }
         foreach (var tool in host.Tools) Cards.Children.Add(CreateCard(tool));
@@ -210,18 +214,18 @@ public partial class ToolsPanel : UserControl
     {
         bool active = host.IsActive(tool);
         var (state, stateBrush) = tool.Error is not null ? ("Failed", "DangerText") : active ? ("Open", "Accent") : tool.IsLoaded ? ("Installed", "Accent") : ("Off", "MutedText");
-        var newest = release?.Tools.FirstOrDefault(t => PluginFile.Same(t.File, tool.AssemblyPath));
-        bool isOld = newest is not null && AppVersion.Parse(tool.Version) is { } own && own.CompareTo(release!.Version) < 0 && !IsAhead;
+        bool isKnown = offered?.Any(t => PluginFile.Same(t.File, tool.AssemblyPath)) == true;
+        var newer = isKnown && AppVersion.Parse(tool.Version) is { } own ? ReleaseTool.Upgrade(offered!, tool.AssemblyPath, own, AboutDialog.Version) : null;
         var (card, buttons, line) = CardOf(tool.Name, state, stateBrush, ToolIcon.Of(tool.Instance, 16));
         if (tool.IsLoaded && !active) Add(buttons, "Open", tool.Name, "PrimaryButton", () => { if (host.Open(tool)) Close(); });
         if (!tool.IsLoaded) Add(buttons, tool.Error is null ? "Turn on" : "Try again", tool.Name, "PrimaryButton", () => Add(tool));
-        if (isOld) Add(buttons, NeedsApp ? "Upgrade with the app…" : "Upgrade", tool.Name, null, () => { if (NeedsApp) updateApp(); else _ = Install(newest!); });
+        if (newer is not null) Add(buttons, NeedsApp(newer) ? "Update the app first…" : "Upgrade", tool.Name, null, () => Get(newer));
         if (tool.IsLoaded) Add(buttons, "Turn off", tool.Name, null, () => Remove(tool));
         Colored(Add(buttons, "Uninstall", tool.Name, "GhostButton", () => Delete(tool)), "DangerText");
         if (tool.Description.Length > 0) line(tool.Description, "MutedText");
         if (tool.Error is not null) line(tool.Error, "DangerText");
         var file = Path.GetFileName(tool.AssemblyPath);
-        line((tool.Version.Length > 0 ? $"Version {tool.Version}" : "") + (newest is null ? "" : isOld ? $" · {release!.Version} is available" : IsAhead ? "" : " · up to date") + (tool.Version.Length > 0 ? $" · {file}" : file), isOld ? "Accent" : "MutedText");
+        line((tool.Version.Length > 0 ? $"Version {tool.Version}" : "") + (!isKnown ? "" : newer is not null ? $" · {newer.Version} is available{(NeedsApp(newer) ? $" for version {newer.MinimumApp} of the app" : "")}" : tool.Version.Length > 0 ? " · up to date" : "") + (tool.Version.Length > 0 ? $" · {file}" : file), newer is not null ? "Accent" : "MutedText");
         return card;
     }
 
@@ -231,11 +235,10 @@ public partial class ToolsPanel : UserControl
         // One that was here before has its name and description.
         var known = host.Uninstalled.FirstOrDefault(t => PluginFile.Same(t.File, tool.File));
         var (card, buttons, line) = CardOf(known?.Name ?? tool.Name, "Not installed", "MutedText", ToolIcon.Of(null, 16));
-        var install = Add(buttons, NeedsApp ? "Update the app first…" : "Install", tool.Name, "PrimaryButton", () => { if (NeedsApp) updateApp(); else _ = Install(tool); });
-        install.IsEnabled = !IsAhead;
+        Add(buttons, NeedsApp(tool) ? "Update the app first…" : "Install", tool.Name, "PrimaryButton", () => Get(tool));
         if (known is { Description.Length: > 0 }) line(known.Description, "MutedText");
-        line($"Version {release!.Version} · {tool.Download.Size / 1024.0:0} KB", "MutedText");
-        if (IsAhead) line($"Made for version {release.Version} of the app. You have {AboutDialog.Version}, which is newer.", "MutedText");
+        line($"Version {tool.Version} · {tool.Download.Size / 1024.0:0} KB", "MutedText");
+        if (NeedsApp(tool)) line($"Needs version {tool.MinimumApp} of the app or later. You have {AboutDialog.Version}.", "MutedText");
         return card;
     }
 

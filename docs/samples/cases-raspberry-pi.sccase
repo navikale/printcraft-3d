@@ -1,0 +1,1164 @@
+{
+  "Name": "cases-raspberry-pi",
+  "Printer": {
+    "Width": 256,
+    "Depth": 256,
+    "Height": 256
+  },
+  "Enclosures": [
+    {
+      "Name": "Pi 5 case",
+      "Copies": 1,
+      "Board": "Raspberry Pi 5",
+      "BoardWidth": 85,
+      "BoardDepth": 56,
+      "BoardThickness": 1.6,
+      "Holes": [
+        {
+          "X": 3.5,
+          "Y": 3.5
+        },
+        {
+          "X": 61.5,
+          "Y": 3.5
+        },
+        {
+          "X": 61.5,
+          "Y": 52.5
+        },
+        {
+          "X": 3.5,
+          "Y": 52.5
+        }
+      ],
+      "HoleDiameter": 2.7,
+      "Hold": "Screws",
+      "Bolt": 2.5,
+      "HasInserts": false,
+      "Standoff": 4,
+      "Above": 17,
+      "Ports": [
+        {
+          "Name": "USB-C",
+          "Side": "Front",
+          "Along": 11.2,
+          "Up": 1.6,
+          "Width": 12.6,
+          "Height": 7,
+          "IsRound": false,
+          "Overhang": 1.3
+        },
+        {
+          "Name": "Micro HDMI 1",
+          "Side": "Front",
+          "Along": 25.8,
+          "Up": 1.7,
+          "Width": 11.5,
+          "Height": 7.4,
+          "IsRound": false,
+          "Overhang": 1.5
+        },
+        {
+          "Name": "Micro HDMI 2",
+          "Side": "Front",
+          "Along": 39.2,
+          "Up": 1.7,
+          "Width": 11.5,
+          "Height": 7.4,
+          "IsRound": false,
+          "Overhang": 1.5
+        },
+        {
+          "Name": "Ethernet",
+          "Side": "Right",
+          "Along": 10.2,
+          "Up": 6.8,
+          "Width": 17,
+          "Height": 14.6,
+          "IsRound": false,
+          "Overhang": 3
+        },
+        {
+          "Name": "USB 1",
+          "Side": "Right",
+          "Along": 29.1,
+          "Up": 8,
+          "Width": 15.6,
+          "Height": 17,
+          "IsRound": false,
+          "Overhang": 3
+        },
+        {
+          "Name": "USB 2",
+          "Side": "Right",
+          "Along": 47,
+          "Up": 8,
+          "Width": 15.6,
+          "Height": 17,
+          "IsRound": false,
+          "Overhang": 3
+        },
+        {
+          "Name": "Power button",
+          "Side": "Left",
+          "Along": 18.4,
+          "Up": 2,
+          "Width": 4,
+          "Height": 4,
+          "IsRound": true,
+          "Overhang": 0.8
+        },
+        {
+          "Name": "Memory card",
+          "Side": "Left",
+          "Along": 28,
+          "Up": -2.6,
+          "Width": 13.5,
+          "Height": 4.5,
+          "IsRound": false,
+          "Overhang": 2.4
+        }
+      ],
+      "Room": 1,
+      "ExtraLeft": 0,
+      "ExtraRight": 0,
+      "ExtraFront": 0,
+      "ExtraBack": 0,
+      "Wall": 2,
+      "Floor": 2,
+      "CornerRadius": 4,
+      "Pattern": {
+        "Kind": "None",
+        "Size": 8,
+        "Gap": 2,
+        "Depth": 0.8,
+        "IsRaised": true,
+        "Bottom": 1,
+        "Top": 1,
+        "Faces": "Around"
+      },
+      "IsFloorVented": true,
+      "LidThickness": 2.4,
+      "Hinge": "None",
+      "IsLidScrewed": false,
+      "LidBolt": 3,
+      "Latch": {
+        "Kind": "Snap",
+        "Count": 1,
+        "Width": 24,
+        "MagnetDiameter": 6,
+        "MagnetThickness": 2
+      },
+      "Lid": {
+        "Top": "Plain",
+        "Text": "",
+        "HasHoles": false,
+        "HoleSize": 4,
+        "OpeningLength": 0,
+        "OpeningWidth": 30,
+        "Overhang": 0,
+        "Grip": "Smooth",
+        "GripCount": 40,
+        "GripDepth": 1.2,
+        "HasSeal": false
+      },
+      "IsLidVented": true,
+      "Fan": 0,
+      "Fixing": "Wall",
+      "Hooks": {
+        "Kind": "None",
+        "Count": 2,
+        "Width": 14,
+        "Gap": 20,
+        "Drop": 25,
+        "Thickness": 4,
+        "Spread": 0,
+        "Screw": 4,
+        "MagnetDiameter": 10,
+        "MagnetThickness": 3,
+        "Board": "Quarter",
+        "Pegs": "Swing",
+        "Rows": 2,
+        "Tilt": 0,
+        "HoleWidth": 6,
+        "HoleHeight": 6,
+        "PitchAcross": 25,
+        "PitchUp": 25,
+        "IsHoleRound": true
+      },
+      "Screw": 4
+    },
+    {
+      "Name": "Pi 5 fan case",
+      "Copies": 1,
+      "Board": "Raspberry Pi 5",
+      "BoardWidth": 85,
+      "BoardDepth": 56,
+      "BoardThickness": 1.6,
+      "Holes": [
+        {
+          "X": 3.5,
+          "Y": 3.5
+        },
+        {
+          "X": 61.5,
+          "Y": 3.5
+        },
+        {
+          "X": 61.5,
+          "Y": 52.5
+        },
+        {
+          "X": 3.5,
+          "Y": 52.5
+        }
+      ],
+      "HoleDiameter": 2.7,
+      "Hold": "Screws",
+      "Bolt": 2.5,
+      "HasInserts": false,
+      "Standoff": 4,
+      "Above": 32,
+      "Ports": [
+        {
+          "Name": "USB-C",
+          "Side": "Front",
+          "Along": 11.2,
+          "Up": 1.6,
+          "Width": 12.6,
+          "Height": 7,
+          "IsRound": false,
+          "Overhang": 1.3
+        },
+        {
+          "Name": "Micro HDMI 1",
+          "Side": "Front",
+          "Along": 25.8,
+          "Up": 1.7,
+          "Width": 11.5,
+          "Height": 7.4,
+          "IsRound": false,
+          "Overhang": 1.5
+        },
+        {
+          "Name": "Micro HDMI 2",
+          "Side": "Front",
+          "Along": 39.2,
+          "Up": 1.7,
+          "Width": 11.5,
+          "Height": 7.4,
+          "IsRound": false,
+          "Overhang": 1.5
+        },
+        {
+          "Name": "Ethernet",
+          "Side": "Right",
+          "Along": 10.2,
+          "Up": 6.8,
+          "Width": 17,
+          "Height": 14.6,
+          "IsRound": false,
+          "Overhang": 3
+        },
+        {
+          "Name": "USB 1",
+          "Side": "Right",
+          "Along": 29.1,
+          "Up": 8,
+          "Width": 15.6,
+          "Height": 17,
+          "IsRound": false,
+          "Overhang": 3
+        },
+        {
+          "Name": "USB 2",
+          "Side": "Right",
+          "Along": 47,
+          "Up": 8,
+          "Width": 15.6,
+          "Height": 17,
+          "IsRound": false,
+          "Overhang": 3
+        },
+        {
+          "Name": "Power button",
+          "Side": "Left",
+          "Along": 18.4,
+          "Up": 2,
+          "Width": 4,
+          "Height": 4,
+          "IsRound": true,
+          "Overhang": 0.8
+        },
+        {
+          "Name": "Memory card",
+          "Side": "Left",
+          "Along": 28,
+          "Up": -2.6,
+          "Width": 13.5,
+          "Height": 4.5,
+          "IsRound": false,
+          "Overhang": 2.4
+        }
+      ],
+      "Room": 1,
+      "ExtraLeft": 0,
+      "ExtraRight": 0,
+      "ExtraFront": 0,
+      "ExtraBack": 0,
+      "Wall": 2,
+      "Floor": 2,
+      "CornerRadius": 4,
+      "Pattern": {
+        "Kind": "None",
+        "Size": 8,
+        "Gap": 2,
+        "Depth": 0.8,
+        "IsRaised": true,
+        "Bottom": 1,
+        "Top": 1,
+        "Faces": "Around"
+      },
+      "IsFloorVented": true,
+      "LidThickness": 2.4,
+      "Hinge": "None",
+      "IsLidScrewed": true,
+      "LidBolt": 3,
+      "Latch": {
+        "Kind": "Snap",
+        "Count": 1,
+        "Width": 24,
+        "MagnetDiameter": 6,
+        "MagnetThickness": 2
+      },
+      "Lid": {
+        "Top": "Plain",
+        "Text": "",
+        "HasHoles": false,
+        "HoleSize": 4,
+        "OpeningLength": 0,
+        "OpeningWidth": 30,
+        "Overhang": 0,
+        "Grip": "Smooth",
+        "GripCount": 40,
+        "GripDepth": 1.2,
+        "HasSeal": false
+      },
+      "IsLidVented": false,
+      "Fan": 40,
+      "Fixing": "Wall",
+      "Hooks": {
+        "Kind": "None",
+        "Count": 2,
+        "Width": 14,
+        "Gap": 20,
+        "Drop": 25,
+        "Thickness": 4,
+        "Spread": 0,
+        "Screw": 4,
+        "MagnetDiameter": 10,
+        "MagnetThickness": 3,
+        "Board": "Quarter",
+        "Pegs": "Swing",
+        "Rows": 2,
+        "Tilt": 0,
+        "HoleWidth": 6,
+        "HoleHeight": 6,
+        "PitchAcross": 25,
+        "PitchUp": 25,
+        "IsHoleRound": true
+      },
+      "Screw": 4
+    },
+    {
+      "Name": "Pi 4 case",
+      "Copies": 1,
+      "Board": "Raspberry Pi 4 B",
+      "BoardWidth": 85,
+      "BoardDepth": 56,
+      "BoardThickness": 1.6,
+      "Holes": [
+        {
+          "X": 3.5,
+          "Y": 3.5
+        },
+        {
+          "X": 61.5,
+          "Y": 3.5
+        },
+        {
+          "X": 61.5,
+          "Y": 52.5
+        },
+        {
+          "X": 3.5,
+          "Y": 52.5
+        }
+      ],
+      "HoleDiameter": 2.7,
+      "Hold": "Screws",
+      "Bolt": 2.5,
+      "HasInserts": false,
+      "Standoff": 4,
+      "Above": 17,
+      "Ports": [
+        {
+          "Name": "USB-C",
+          "Side": "Front",
+          "Along": 11.2,
+          "Up": 1.6,
+          "Width": 12.6,
+          "Height": 7,
+          "IsRound": false,
+          "Overhang": 1.3
+        },
+        {
+          "Name": "Micro HDMI 1",
+          "Side": "Front",
+          "Along": 26,
+          "Up": 1.7,
+          "Width": 11.5,
+          "Height": 7.4,
+          "IsRound": false,
+          "Overhang": 1.5
+        },
+        {
+          "Name": "Micro HDMI 2",
+          "Side": "Front",
+          "Along": 39.5,
+          "Up": 1.7,
+          "Width": 11.5,
+          "Height": 7.4,
+          "IsRound": false,
+          "Overhang": 1.5
+        },
+        {
+          "Name": "Audio, 3.5 mm",
+          "Side": "Front",
+          "Along": 54,
+          "Up": 3,
+          "Width": 7.5,
+          "Height": 7.5,
+          "IsRound": true,
+          "Overhang": 2.5
+        },
+        {
+          "Name": "USB 1",
+          "Side": "Right",
+          "Along": 9,
+          "Up": 8,
+          "Width": 15.6,
+          "Height": 17,
+          "IsRound": false,
+          "Overhang": 3
+        },
+        {
+          "Name": "USB 2",
+          "Side": "Right",
+          "Along": 27,
+          "Up": 8,
+          "Width": 15.6,
+          "Height": 17,
+          "IsRound": false,
+          "Overhang": 3
+        },
+        {
+          "Name": "Ethernet",
+          "Side": "Right",
+          "Along": 45.75,
+          "Up": 6.8,
+          "Width": 17,
+          "Height": 14.6,
+          "IsRound": false,
+          "Overhang": 3
+        },
+        {
+          "Name": "Memory card",
+          "Side": "Left",
+          "Along": 28,
+          "Up": -2.6,
+          "Width": 13.5,
+          "Height": 4.5,
+          "IsRound": false,
+          "Overhang": 2.4
+        }
+      ],
+      "Room": 1,
+      "ExtraLeft": 0,
+      "ExtraRight": 0,
+      "ExtraFront": 0,
+      "ExtraBack": 0,
+      "Wall": 2,
+      "Floor": 2,
+      "CornerRadius": 4,
+      "Pattern": {
+        "Kind": "HexHoles",
+        "Size": 5,
+        "Gap": 2,
+        "Depth": 0.8,
+        "IsRaised": true,
+        "Bottom": 8,
+        "Top": 8,
+        "Faces": "Around"
+      },
+      "IsFloorVented": true,
+      "LidThickness": 2.4,
+      "Hinge": "None",
+      "IsLidScrewed": false,
+      "LidBolt": 3,
+      "Latch": {
+        "Kind": "Snap",
+        "Count": 1,
+        "Width": 24,
+        "MagnetDiameter": 6,
+        "MagnetThickness": 2
+      },
+      "Lid": {
+        "Top": "Plain",
+        "Text": "",
+        "HasHoles": false,
+        "HoleSize": 4,
+        "OpeningLength": 0,
+        "OpeningWidth": 30,
+        "Overhang": 0,
+        "Grip": "Smooth",
+        "GripCount": 40,
+        "GripDepth": 1.2,
+        "HasSeal": false
+      },
+      "IsLidVented": true,
+      "Fan": 0,
+      "Fixing": "Wall",
+      "Hooks": {
+        "Kind": "None",
+        "Count": 2,
+        "Width": 14,
+        "Gap": 20,
+        "Drop": 25,
+        "Thickness": 4,
+        "Spread": 0,
+        "Screw": 4,
+        "MagnetDiameter": 10,
+        "MagnetThickness": 3,
+        "Board": "Quarter",
+        "Pegs": "Swing",
+        "Rows": 2,
+        "Tilt": 0,
+        "HoleWidth": 6,
+        "HoleHeight": 6,
+        "PitchAcross": 25,
+        "PitchUp": 25,
+        "IsHoleRound": true
+      },
+      "Screw": 4
+    },
+    {
+      "Name": "Pi 4 hinged case",
+      "Copies": 1,
+      "Board": "Raspberry Pi 4 B",
+      "BoardWidth": 85,
+      "BoardDepth": 56,
+      "BoardThickness": 1.6,
+      "Holes": [
+        {
+          "X": 3.5,
+          "Y": 3.5
+        },
+        {
+          "X": 61.5,
+          "Y": 3.5
+        },
+        {
+          "X": 61.5,
+          "Y": 52.5
+        },
+        {
+          "X": 3.5,
+          "Y": 52.5
+        }
+      ],
+      "HoleDiameter": 2.7,
+      "Hold": "Screws",
+      "Bolt": 2.5,
+      "HasInserts": false,
+      "Standoff": 4,
+      "Above": 17,
+      "Ports": [
+        {
+          "Name": "USB-C",
+          "Side": "Front",
+          "Along": 11.2,
+          "Up": 1.6,
+          "Width": 12.6,
+          "Height": 7,
+          "IsRound": false,
+          "Overhang": 1.3
+        },
+        {
+          "Name": "Micro HDMI 1",
+          "Side": "Front",
+          "Along": 26,
+          "Up": 1.7,
+          "Width": 11.5,
+          "Height": 7.4,
+          "IsRound": false,
+          "Overhang": 1.5
+        },
+        {
+          "Name": "Micro HDMI 2",
+          "Side": "Front",
+          "Along": 39.5,
+          "Up": 1.7,
+          "Width": 11.5,
+          "Height": 7.4,
+          "IsRound": false,
+          "Overhang": 1.5
+        },
+        {
+          "Name": "Audio, 3.5 mm",
+          "Side": "Front",
+          "Along": 54,
+          "Up": 3,
+          "Width": 7.5,
+          "Height": 7.5,
+          "IsRound": true,
+          "Overhang": 2.5
+        },
+        {
+          "Name": "USB 1",
+          "Side": "Right",
+          "Along": 9,
+          "Up": 8,
+          "Width": 15.6,
+          "Height": 17,
+          "IsRound": false,
+          "Overhang": 3
+        },
+        {
+          "Name": "USB 2",
+          "Side": "Right",
+          "Along": 27,
+          "Up": 8,
+          "Width": 15.6,
+          "Height": 17,
+          "IsRound": false,
+          "Overhang": 3
+        },
+        {
+          "Name": "Ethernet",
+          "Side": "Right",
+          "Along": 45.75,
+          "Up": 6.8,
+          "Width": 17,
+          "Height": 14.6,
+          "IsRound": false,
+          "Overhang": 3
+        },
+        {
+          "Name": "Memory card",
+          "Side": "Left",
+          "Along": 28,
+          "Up": -2.6,
+          "Width": 13.5,
+          "Height": 4.5,
+          "IsRound": false,
+          "Overhang": 2.4
+        }
+      ],
+      "Room": 1,
+      "ExtraLeft": 0,
+      "ExtraRight": 0,
+      "ExtraFront": 0,
+      "ExtraBack": 0,
+      "Wall": 2,
+      "Floor": 2,
+      "CornerRadius": 4,
+      "Pattern": {
+        "Kind": "None",
+        "Size": 8,
+        "Gap": 2,
+        "Depth": 0.8,
+        "IsRaised": true,
+        "Bottom": 1,
+        "Top": 1,
+        "Faces": "Around"
+      },
+      "IsFloorVented": true,
+      "LidThickness": 2.4,
+      "Hinge": "Back",
+      "IsLidScrewed": false,
+      "LidBolt": 3,
+      "Latch": {
+        "Kind": "Snap",
+        "Count": 1,
+        "Width": 24,
+        "MagnetDiameter": 6,
+        "MagnetThickness": 2
+      },
+      "Lid": {
+        "Top": "Plain",
+        "Text": "",
+        "HasHoles": false,
+        "HoleSize": 4,
+        "OpeningLength": 0,
+        "OpeningWidth": 30,
+        "Overhang": 0,
+        "Grip": "Smooth",
+        "GripCount": 40,
+        "GripDepth": 1.2,
+        "HasSeal": false
+      },
+      "IsLidVented": true,
+      "Fan": 0,
+      "Fixing": "Wall",
+      "Hooks": {
+        "Kind": "None",
+        "Count": 2,
+        "Width": 14,
+        "Gap": 20,
+        "Drop": 25,
+        "Thickness": 4,
+        "Spread": 0,
+        "Screw": 4,
+        "MagnetDiameter": 10,
+        "MagnetThickness": 3,
+        "Board": "Quarter",
+        "Pegs": "Swing",
+        "Rows": 2,
+        "Tilt": 0,
+        "HoleWidth": 6,
+        "HoleHeight": 6,
+        "PitchAcross": 25,
+        "PitchUp": 25,
+        "IsHoleRound": true
+      },
+      "Screw": 4
+    },
+    {
+      "Name": "Pi 3 case",
+      "Copies": 1,
+      "Board": "Raspberry Pi 3 B\u002B",
+      "BoardWidth": 85,
+      "BoardDepth": 56,
+      "BoardThickness": 1.6,
+      "Holes": [
+        {
+          "X": 3.5,
+          "Y": 3.5
+        },
+        {
+          "X": 61.5,
+          "Y": 3.5
+        },
+        {
+          "X": 61.5,
+          "Y": 52.5
+        },
+        {
+          "X": 3.5,
+          "Y": 52.5
+        }
+      ],
+      "HoleDiameter": 2.75,
+      "Hold": "Screws",
+      "Bolt": 2.5,
+      "HasInserts": false,
+      "Standoff": 4,
+      "Above": 17,
+      "Ports": [
+        {
+          "Name": "Micro USB",
+          "Side": "Front",
+          "Along": 10.6,
+          "Up": 1.4,
+          "Width": 11.5,
+          "Height": 7.5,
+          "IsRound": false,
+          "Overhang": 1.2
+        },
+        {
+          "Name": "HDMI",
+          "Side": "Front",
+          "Along": 32,
+          "Up": 3.3,
+          "Width": 20,
+          "Height": 10.5,
+          "IsRound": false,
+          "Overhang": 1.5
+        },
+        {
+          "Name": "Audio, 3.5 mm",
+          "Side": "Front",
+          "Along": 53.5,
+          "Up": 3,
+          "Width": 7.5,
+          "Height": 7.5,
+          "IsRound": true,
+          "Overhang": 2.5
+        },
+        {
+          "Name": "Ethernet",
+          "Side": "Right",
+          "Along": 10.25,
+          "Up": 6.8,
+          "Width": 17,
+          "Height": 14.6,
+          "IsRound": false,
+          "Overhang": 3
+        },
+        {
+          "Name": "USB 1",
+          "Side": "Right",
+          "Along": 29,
+          "Up": 8,
+          "Width": 15.6,
+          "Height": 17,
+          "IsRound": false,
+          "Overhang": 3
+        },
+        {
+          "Name": "USB 2",
+          "Side": "Right",
+          "Along": 47,
+          "Up": 8,
+          "Width": 15.6,
+          "Height": 17,
+          "IsRound": false,
+          "Overhang": 3
+        },
+        {
+          "Name": "Memory card",
+          "Side": "Left",
+          "Along": 28,
+          "Up": -2.6,
+          "Width": 13.5,
+          "Height": 4.5,
+          "IsRound": false,
+          "Overhang": 2.4
+        }
+      ],
+      "Room": 1,
+      "ExtraLeft": 0,
+      "ExtraRight": 0,
+      "ExtraFront": 0,
+      "ExtraBack": 0,
+      "Wall": 2,
+      "Floor": 2,
+      "CornerRadius": 4,
+      "Pattern": {
+        "Kind": "None",
+        "Size": 8,
+        "Gap": 2,
+        "Depth": 0.8,
+        "IsRaised": true,
+        "Bottom": 1,
+        "Top": 1,
+        "Faces": "Around"
+      },
+      "IsFloorVented": true,
+      "LidThickness": 2.4,
+      "Hinge": "None",
+      "IsLidScrewed": false,
+      "LidBolt": 3,
+      "Latch": {
+        "Kind": "Snap",
+        "Count": 1,
+        "Width": 24,
+        "MagnetDiameter": 6,
+        "MagnetThickness": 2
+      },
+      "Lid": {
+        "Top": "Stripes",
+        "Text": "",
+        "HasHoles": false,
+        "HoleSize": 4,
+        "OpeningLength": 0,
+        "OpeningWidth": 30,
+        "Overhang": 0,
+        "Grip": "Smooth",
+        "GripCount": 40,
+        "GripDepth": 1.2,
+        "HasSeal": false
+      },
+      "IsLidVented": false,
+      "Fan": 0,
+      "Fixing": "Wall",
+      "Hooks": {
+        "Kind": "None",
+        "Count": 2,
+        "Width": 14,
+        "Gap": 20,
+        "Drop": 25,
+        "Thickness": 4,
+        "Spread": 0,
+        "Screw": 4,
+        "MagnetDiameter": 10,
+        "MagnetThickness": 3,
+        "Board": "Quarter",
+        "Pegs": "Swing",
+        "Rows": 2,
+        "Tilt": 0,
+        "HoleWidth": 6,
+        "HoleHeight": 6,
+        "PitchAcross": 25,
+        "PitchUp": 25,
+        "IsHoleRound": true
+      },
+      "Screw": 4
+    },
+    {
+      "Name": "Pi Zero case",
+      "Copies": 1,
+      "Board": "Raspberry Pi Zero 2 W",
+      "BoardWidth": 65,
+      "BoardDepth": 30,
+      "BoardThickness": 1.6,
+      "Holes": [
+        {
+          "X": 3.5,
+          "Y": 3.5
+        },
+        {
+          "X": 61.5,
+          "Y": 3.5
+        },
+        {
+          "X": 61.5,
+          "Y": 26.5
+        },
+        {
+          "X": 3.5,
+          "Y": 26.5
+        }
+      ],
+      "HoleDiameter": 2.7,
+      "Hold": "Screws",
+      "Bolt": 2.5,
+      "HasInserts": false,
+      "Standoff": 4,
+      "Above": 9,
+      "Ports": [
+        {
+          "Name": "Mini HDMI",
+          "Side": "Front",
+          "Along": 12.4,
+          "Up": 1.7,
+          "Width": 14.5,
+          "Height": 8,
+          "IsRound": false,
+          "Overhang": 1
+        },
+        {
+          "Name": "USB",
+          "Side": "Front",
+          "Along": 41.4,
+          "Up": 1.4,
+          "Width": 11.5,
+          "Height": 7.5,
+          "IsRound": false,
+          "Overhang": 1.2
+        },
+        {
+          "Name": "Power",
+          "Side": "Front",
+          "Along": 54,
+          "Up": 1.4,
+          "Width": 11.5,
+          "Height": 7.5,
+          "IsRound": false,
+          "Overhang": 1.2
+        },
+        {
+          "Name": "Memory card",
+          "Side": "Left",
+          "Along": 17,
+          "Up": 1,
+          "Width": 13.5,
+          "Height": 4.5,
+          "IsRound": false,
+          "Overhang": 2.4
+        }
+      ],
+      "Room": 1,
+      "ExtraLeft": 0,
+      "ExtraRight": 0,
+      "ExtraFront": 0,
+      "ExtraBack": 0,
+      "Wall": 2,
+      "Floor": 2,
+      "CornerRadius": 4,
+      "Pattern": {
+        "Kind": "None",
+        "Size": 8,
+        "Gap": 2,
+        "Depth": 0.8,
+        "IsRaised": true,
+        "Bottom": 1,
+        "Top": 1,
+        "Faces": "Around"
+      },
+      "IsFloorVented": false,
+      "LidThickness": 2.4,
+      "Hinge": "None",
+      "IsLidScrewed": false,
+      "LidBolt": 3,
+      "Latch": {
+        "Kind": "Snap",
+        "Count": 1,
+        "Width": 24,
+        "MagnetDiameter": 6,
+        "MagnetThickness": 2
+      },
+      "Lid": {
+        "Top": "Plain",
+        "Text": "",
+        "HasHoles": false,
+        "HoleSize": 4,
+        "OpeningLength": 0,
+        "OpeningWidth": 30,
+        "Overhang": 0,
+        "Grip": "Smooth",
+        "GripCount": 40,
+        "GripDepth": 1.2,
+        "HasSeal": false
+      },
+      "IsLidVented": false,
+      "Fan": 0,
+      "Fixing": "Wall",
+      "Hooks": {
+        "Kind": "None",
+        "Count": 2,
+        "Width": 14,
+        "Gap": 20,
+        "Drop": 25,
+        "Thickness": 4,
+        "Spread": 0,
+        "Screw": 4,
+        "MagnetDiameter": 10,
+        "MagnetThickness": 3,
+        "Board": "Quarter",
+        "Pegs": "Swing",
+        "Rows": 2,
+        "Tilt": 0,
+        "HoleWidth": 6,
+        "HoleHeight": 6,
+        "PitchAcross": 25,
+        "PitchUp": 25,
+        "IsHoleRound": true
+      },
+      "Screw": 4
+    },
+    {
+      "Name": "Pico case",
+      "Copies": 1,
+      "Board": "Raspberry Pi Pico",
+      "BoardWidth": 51,
+      "BoardDepth": 21,
+      "BoardThickness": 1.6,
+      "Holes": [
+        {
+          "X": 2,
+          "Y": 4.8
+        },
+        {
+          "X": 49,
+          "Y": 4.8
+        },
+        {
+          "X": 49,
+          "Y": 16.2
+        },
+        {
+          "X": 2,
+          "Y": 16.2
+        }
+      ],
+      "HoleDiameter": 2.1,
+      "Hold": "Screws",
+      "Bolt": 2,
+      "HasInserts": false,
+      "Standoff": 4,
+      "Above": 9,
+      "Ports": [
+        {
+          "Name": "Micro USB",
+          "Side": "Left",
+          "Along": 10.5,
+          "Up": 1.4,
+          "Width": 11.5,
+          "Height": 7.5,
+          "IsRound": false,
+          "Overhang": 1.2
+        }
+      ],
+      "Room": 1,
+      "ExtraLeft": 0,
+      "ExtraRight": 0,
+      "ExtraFront": 0,
+      "ExtraBack": 0,
+      "Wall": 2,
+      "Floor": 2,
+      "CornerRadius": 4,
+      "Pattern": {
+        "Kind": "None",
+        "Size": 8,
+        "Gap": 2,
+        "Depth": 0.8,
+        "IsRaised": true,
+        "Bottom": 1,
+        "Top": 1,
+        "Faces": "Around"
+      },
+      "IsFloorVented": false,
+      "LidThickness": 2.4,
+      "Hinge": "None",
+      "IsLidScrewed": false,
+      "LidBolt": 3,
+      "Latch": {
+        "Kind": "Snap",
+        "Count": 1,
+        "Width": 24,
+        "MagnetDiameter": 6,
+        "MagnetThickness": 2
+      },
+      "Lid": {
+        "Top": "Plain",
+        "Text": "PICO",
+        "HasHoles": false,
+        "HoleSize": 4,
+        "OpeningLength": 0,
+        "OpeningWidth": 30,
+        "Overhang": 0,
+        "Grip": "Smooth",
+        "GripCount": 40,
+        "GripDepth": 1.2,
+        "HasSeal": false
+      },
+      "IsLidVented": false,
+      "Fan": 0,
+      "Fixing": "Wall",
+      "Hooks": {
+        "Kind": "None",
+        "Count": 2,
+        "Width": 14,
+        "Gap": 20,
+        "Drop": 25,
+        "Thickness": 4,
+        "Spread": 0,
+        "Screw": 4,
+        "MagnetDiameter": 10,
+        "MagnetThickness": 3,
+        "Board": "Quarter",
+        "Pegs": "Swing",
+        "Rows": 2,
+        "Tilt": 0,
+        "HoleWidth": 6,
+        "HoleHeight": 6,
+        "PitchAcross": 25,
+        "PitchUp": 25,
+        "IsHoleRound": true
+      },
+      "Screw": 4
+    }
+  ]
+}

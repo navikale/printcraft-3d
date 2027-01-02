@@ -1,6 +1,8 @@
 using System.IO.Compression;
 using System.Net;
 using System.Security.Cryptography;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
 using PrintCraft3D.Plugins;
 using PrintCraft3D.Updates;
 
@@ -41,7 +43,6 @@ public sealed class UpdateTests : IDisposable
         string digest = "sha256:" + new string('a', 64);
         var release = await new ReleaseFeed(new Server(_ => new(HttpStatusCode.OK) { Content = new StringContent(Json(digest)) })).Latest();
         Assert.Equal(("1.2.0", "- New", 3L), (release!.Version.ToString(), release.Notes, release.Download!.Size));
-        Assert.Equal(new[] { ("Tilt Bins", "PrintCraft3D.TiltBins.dll") }, release.Tools.Select(t => (t.Name, t.File)));
         // What cannot be checked, or is from elsewhere, is not offered.
         Assert.Null(ReleaseFeed.Read(Json("")).Download);
         Assert.Null(ReleaseFeed.Read(Json(digest, "https://example.com/PrintCraft-3D-win-x64.zip")).Download);
@@ -51,6 +52,89 @@ public sealed class UpdateTests : IDisposable
             await Assert.ThrowsAsync<UpdateException>(() => new ReleaseFeed(new Server(answer)).Latest());
     }
 
+    static string Tools(string tag, string tool, string label, string more = "") =>
+        $$"""{"tag_name":"{{tag}}",{{more}}"assets":[{"name":"PrintCraft-3D-Tool-{{tool}}.zip","label":"{{label}}","browser_download_url":"https://github.com/navikale/printcraft-3d/releases/download/{{tag}}/PrintCraft-3D-Tool-{{tool}}.zip","size":3,"digest":"sha256:{{new string('a', 64)}}"}]}""";
+
+    [Fact]
+    public async Task Tools_have_versions_of_their_own()
+    {
+        string json = "[" + string.Join(",", Tools("hose-adapters-v1.2.0", "HoseAdapters", "Hose Adapters 1.2.0, needs PrintCraft-3D 1.4.0 or later"), Tools("hose-adapters-v1.1.0", "HoseAdapters", "Hose Adapters 1.1.0, needs PrintCraft-3D 1.2.0 or later"),
+            Tools("v1.2.0", "HoseAdapters", "Hose Adapters 1.0.0, needs PrintCraft-3D 1.2.0 or later"), Tools("v1.2.0", "Canisters", "Canisters & Trays 1.2.0, needs PrintCraft-3D 1.2.0 or later"), Tools("jigs-v1.0.0", "Jigs", "Jigs 1.0.0, needs PrintCraft-3D 1.4.0 or later"),
+            // Neither previews and drafts, nor files without a label or with a name that is no plain one
+            Tools("frames-v9.0.0", "Frames", "Frames 9.0.0, needs PrintCraft-3D 1.2.0 or later", "\"prerelease\":true,"), Tools("frames-v9.0.1", "Frames", "Frames 9.0.1, needs PrintCraft-3D 1.2.0 or later", "\"draft\":true,"), Tools("v1.1.0", "Brackets", ""), Tools("v1.2.0", "..x", "X 1.0.0, needs PrintCraft-3D 1.2.0 or later")) + "]";
+        var all = await new ReleaseFeed(new Server(_ => new(HttpStatusCode.OK) { Content = new StringContent(json) })).Tools();
+        AppVersion V(string text) => AppVersion.Parse(text)!;
+        Assert.Equal(new[] { "Canisters & Trays 1.2.0 True", "Hose Adapters 1.1.0 True", "Jigs 1.0.0 False" }, ReleaseTool.Best(all, V("1.2.0")).Select(t => $"{t.Name} {t.Version} {t.RunsIn(V("1.2.0"))}"));
+        string? Upgrade(string installed, string app) => ReleaseTool.Upgrade(all, "C:/Plugins/PrintCraft3D.HoseAdapters.dll", V(installed), V(app))?.Version.ToString();
+        Assert.Equal(("1.1.0", "1.2.0", "1.2.0", null), (Upgrade("1.0.0", "1.3.0"), Upgrade("1.1.0", "1.3.0"), Upgrade("1.0.0", "1.4.0"), Upgrade("1.2.0", "1.4.0")));
+        Assert.Empty(await new ReleaseFeed(new Server(_ => new(HttpStatusCode.NotFound))).Tools());
+        await Assert.ThrowsAsync<UpdateException>(() => new ReleaseFeed(new Server(_ => new(HttpStatusCode.OK) { Content = new StringContent("{}") })).Tools());
+    }
+
+    [Fact]
+    public async Task Tools_are_read_from_all_pages()
+    {
+        string Page(string query) => query.EndsWith("page=1") ? "[" + string.Join(",", Enumerable.Repeat("{}", 100)) + "]" : "[" + Tools("v1.2.0", "Frames", "Frames 1.2.0, needs PrintCraft-3D 1.2.0 or later") + "]";
+        Assert.Single(await new ReleaseFeed(new Server(r => new(HttpStatusCode.OK) { Content = new StringContent(Page(r.RequestUri!.Query)) })).Tools());
+    }
+
+    /// <summary>A small DLL with a version, and with the oldest version of the app that it runs in.</summary>
+    static void Dll(string path, string version, string minimumApp)
+    {
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        var source = $$"""
+            [assembly: System.Reflection.AssemblyInformationalVersion("{{version}}")]
+            [assembly: System.Reflection.AssemblyMetadata("PrintCraft3D.MinimumApp", "{{minimumApp}}")]
+            public sealed class Tool : PrintCraft3D.StackableBins.Tests.UpdateTests.ITestTool { public string Id => "some.tool"; public string Name => "Some tool"; public string Version => "{{version}}"; }
+            """;
+        var references = ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!).Split(Path.PathSeparator).Select(f => MetadataReference.CreateFromFile(f));
+        var compilation = CSharpCompilation.Create(Path.GetFileNameWithoutExtension(path), new[] { CSharpSyntaxTree.ParseText(source) }, references, new(OutputKind.DynamicallyLinkedLibrary));
+        using var resources = compilation.CreateDefaultWin32Resources(versionResource: true, noManifest: true, null, null);
+        using var file = File.Create(path);
+        var result = compilation.Emit(file, win32Resources: resources);
+        Assert.True(result.Success, string.Join("\n", result.Diagnostics));
+    }
+
+    static string Written(string path) => System.Diagnostics.FileVersionInfo.GetVersionInfo(path).ProductVersion ?? "";
+
+    /// <summary>Tools can come out after the app, so the ones in an update of it can be older.</summary>
+    [Fact]
+    public void An_update_of_the_app_keeps_newer_tools()
+    {
+        Put("PrintCraft-3D.exe", "old");
+        foreach (var (name, here, update) in new[] { ("A", "1.3.0", "1.2.0"), ("A.Core", "1.3.0", "1.2.0"), ("B", "1.0.0", "1.1.0"), ("C", "1.0.0-beta", "1.0.0") })
+        {
+            Dll(Path.Combine(App, "Plugins", $"{name}.dll"), here, "1.0.0");
+            Dll(Path.Combine(root, "next", "Plugins", $"{name}.dll"), update, "1.0.0");
+        }
+        File.WriteAllText(Path.Combine(root, "next", "PrintCraft-3D.exe"), "new");
+        string zip = Path.Combine(root, "next.zip");
+        ZipFile.CreateFromDirectory(Path.Combine(root, "next"), zip);
+        UpdateInstaller.Install(zip, App);
+        Assert.Equal(new[] { "1.3.0", "1.3.0", "1.1.0", "1.0.0" }, new[] { "A", "A.Core", "B", "C" }.Select(n => Written(Path.Combine(App, "Plugins", $"{n}.dll"))));
+        Assert.Equal("new", Text("PrintCraft-3D.exe"));
+    }
+
+    [Fact]
+    public void A_tool_that_needs_a_newer_app_is_refused_and_the_one_there_stays()
+    {
+        string folder = Path.Combine(root, "plugins"), file = Path.Combine(folder, "Some.Tool.dll"), next = Path.Combine(root, "new", "Some.Tool.dll");
+        Dll(file, "1.0.0", "1.0.0");
+        var catalog = new PluginCatalog<ITestTool>(folder, new Store());
+        catalog.Discover();
+        Assert.Equal("1.0.0", Assert.Single(catalog.Tools, t => t.IsLoaded).Version);
+        Dll(next, "2.0.0", "99.0.0");
+        Assert.Contains("needs PrintCraft-3D 99.0.0 or later", Assert.Throws<UpdateException>(() => catalog.Install(next)).Message);
+        Assert.Equal("1.0.0", Assert.Single(catalog.Tools, t => t.IsLoaded).Version);
+        Dll(next, "1.1.0", "1.0.0");
+        catalog.Install(next);
+        Assert.Equal("1.1.0", Assert.Single(catalog.Tools, t => t.IsLoaded).Version);
+        // One that was put into the folder by hand says why it does not run.
+        Dll(file, "2.0.0", "99.0.0");
+        var found = new PluginCatalog<ITestTool>(folder, new Store());
+        found.Discover();
+        Assert.Contains("99.0.0", Assert.Single(found.Tools).Error);
+    }
     [Fact]
     public async Task Only_a_complete_and_unchanged_download_is_kept()
     {

@@ -1,14 +1,21 @@
 <Project>
 
-  <!-- The version of the app, its tools and the SDK. The release script overrides it with that of the tag. -->
+  <!-- The version of the app, the core and the SDK. Each tool has its own in the folder tools. -->
   <PropertyGroup>
-    <Version>1.1.0</Version>
+    <Version>1.2.0</Version>
     <!-- Tools refer to the SDK by this version, so it only changes with breaking changes. -->
     <AssemblyVersion>1.0.0.0</AssemblyVersion>
     <Product>PrintCraft-3D</Product>
     <Authors>Navnath Kale</Authors>
     <Company>Navnath Kale</Company>
     <Copyright>Copyright © 2026 Navnath Kale</Copyright>
+    <ToolName>$(MSBuildProjectName.Replace('PrintCraft3D.', '').Replace('.Core', '').Replace('.Wpf', ''))</ToolName>
   </PropertyGroup>
+
+  <!-- Both DLLs of a tool have its version, and say which version of the app they need. -->
+  <Import Project="$(MSBuildThisFileDirectory)tools/$(ToolName).props" Condition="Exists('$(MSBuildThisFileDirectory)tools/$(ToolName).props')" />
+  <ItemGroup Condition="'$(MinimumAppVersion)' != ''">
+    <AssemblyMetadata Include="PrintCraft3D.MinimumApp" Value="$(MinimumAppVersion)" />
+  </ItemGroup>
 
 </Project>

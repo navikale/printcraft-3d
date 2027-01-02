@@ -1,0 +1,452 @@
+{
+  "Name": "cases-arduino-esp32",
+  "Printer": {
+    "Width": 256,
+    "Depth": 256,
+    "Height": 256
+  },
+  "Enclosures": [
+    {
+      "Name": "UNO case",
+      "Copies": 1,
+      "Board": "Arduino UNO R3",
+      "BoardWidth": 68.6,
+      "BoardDepth": 53.3,
+      "BoardThickness": 1.6,
+      "Holes": [
+        {
+          "X": 13.97,
+          "Y": 2.54
+        },
+        {
+          "X": 66.04,
+          "Y": 7.62
+        },
+        {
+          "X": 66.04,
+          "Y": 35.56
+        },
+        {
+          "X": 15.24,
+          "Y": 50.8
+        }
+      ],
+      "HoleDiameter": 3.2,
+      "Hold": "Screws",
+      "Bolt": 3,
+      "HasInserts": false,
+      "Standoff": 4,
+      "Above": 13,
+      "Ports": [
+        {
+          "Name": "USB-B",
+          "Side": "Left",
+          "Along": 38,
+          "Up": 5.6,
+          "Width": 13,
+          "Height": 12,
+          "IsRound": false,
+          "Overhang": 6.4
+        },
+        {
+          "Name": "Power jack",
+          "Side": "Left",
+          "Along": 7.6,
+          "Up": 6.4,
+          "Width": 11.6,
+          "Height": 11.6,
+          "IsRound": true,
+          "Overhang": 1.6
+        }
+      ],
+      "Room": 1,
+      "ExtraLeft": 0,
+      "ExtraRight": 0,
+      "ExtraFront": 0,
+      "ExtraBack": 0,
+      "Wall": 2,
+      "Floor": 2,
+      "CornerRadius": 4,
+      "Pattern": {
+        "Kind": "None",
+        "Size": 8,
+        "Gap": 2,
+        "Depth": 0.8,
+        "IsRaised": true,
+        "Bottom": 1,
+        "Top": 1,
+        "Faces": "Around"
+      },
+      "IsFloorVented": false,
+      "LidThickness": 2.4,
+      "Hinge": "None",
+      "IsLidScrewed": true,
+      "LidBolt": 3,
+      "Latch": {
+        "Kind": "Snap",
+        "Count": 1,
+        "Width": 24,
+        "MagnetDiameter": 6,
+        "MagnetThickness": 2
+      },
+      "Lid": {
+        "Top": "Plain",
+        "Text": "",
+        "HasHoles": false,
+        "HoleSize": 4,
+        "OpeningLength": 0,
+        "OpeningWidth": 30,
+        "Overhang": 0,
+        "Grip": "Smooth",
+        "GripCount": 40,
+        "GripDepth": 1.2,
+        "HasSeal": false
+      },
+      "IsLidVented": true,
+      "Fan": 0,
+      "Fixing": "Wall",
+      "Hooks": {
+        "Kind": "None",
+        "Count": 2,
+        "Width": 14,
+        "Gap": 20,
+        "Drop": 25,
+        "Thickness": 4,
+        "Spread": 0,
+        "Screw": 4,
+        "MagnetDiameter": 10,
+        "MagnetThickness": 3,
+        "Board": "Quarter",
+        "Pegs": "Swing",
+        "Rows": 2,
+        "Tilt": 0,
+        "HoleWidth": 6,
+        "HoleHeight": 6,
+        "PitchAcross": 25,
+        "PitchUp": 25,
+        "IsHoleRound": true
+      },
+      "Screw": 4
+    },
+    {
+      "Name": "Mega case",
+      "Copies": 1,
+      "Board": "Arduino Mega 2560",
+      "BoardWidth": 101.6,
+      "BoardDepth": 53.3,
+      "BoardThickness": 1.6,
+      "Holes": [
+        {
+          "X": 13.97,
+          "Y": 2.54
+        },
+        {
+          "X": 66.04,
+          "Y": 7.62
+        },
+        {
+          "X": 66.04,
+          "Y": 35.56
+        },
+        {
+          "X": 15.24,
+          "Y": 50.8
+        },
+        {
+          "X": 90.17,
+          "Y": 50.8
+        },
+        {
+          "X": 96.52,
+          "Y": 2.54
+        }
+      ],
+      "HoleDiameter": 3.2,
+      "Hold": "Screws",
+      "Bolt": 3,
+      "HasInserts": false,
+      "Standoff": 4,
+      "Above": 13,
+      "Ports": [
+        {
+          "Name": "USB-B",
+          "Side": "Left",
+          "Along": 38,
+          "Up": 5.6,
+          "Width": 13,
+          "Height": 12,
+          "IsRound": false,
+          "Overhang": 6.4
+        },
+        {
+          "Name": "Power jack",
+          "Side": "Left",
+          "Along": 7.6,
+          "Up": 6.4,
+          "Width": 11.6,
+          "Height": 11.6,
+          "IsRound": true,
+          "Overhang": 1.6
+        }
+      ],
+      "Room": 1,
+      "ExtraLeft": 0,
+      "ExtraRight": 0,
+      "ExtraFront": 0,
+      "ExtraBack": 0,
+      "Wall": 2,
+      "Floor": 2,
+      "CornerRadius": 4,
+      "Pattern": {
+        "Kind": "None",
+        "Size": 8,
+        "Gap": 2,
+        "Depth": 0.8,
+        "IsRaised": true,
+        "Bottom": 1,
+        "Top": 1,
+        "Faces": "Around"
+      },
+      "IsFloorVented": false,
+      "LidThickness": 2.4,
+      "Hinge": "None",
+      "IsLidScrewed": false,
+      "LidBolt": 3,
+      "Latch": {
+        "Kind": "Snap",
+        "Count": 1,
+        "Width": 24,
+        "MagnetDiameter": 6,
+        "MagnetThickness": 2
+      },
+      "Lid": {
+        "Top": "Plain",
+        "Text": "",
+        "HasHoles": false,
+        "HoleSize": 4,
+        "OpeningLength": 0,
+        "OpeningWidth": 30,
+        "Overhang": 0,
+        "Grip": "Smooth",
+        "GripCount": 40,
+        "GripDepth": 1.2,
+        "HasSeal": false
+      },
+      "IsLidVented": true,
+      "Fan": 0,
+      "Fixing": "Wall",
+      "Hooks": {
+        "Kind": "None",
+        "Count": 2,
+        "Width": 14,
+        "Gap": 20,
+        "Drop": 25,
+        "Thickness": 4,
+        "Spread": 0,
+        "Screw": 4,
+        "MagnetDiameter": 10,
+        "MagnetThickness": 3,
+        "Board": "Quarter",
+        "Pegs": "Swing",
+        "Rows": 2,
+        "Tilt": 0,
+        "HoleWidth": 6,
+        "HoleHeight": 6,
+        "PitchAcross": 25,
+        "PitchUp": 25,
+        "IsHoleRound": true
+      },
+      "Screw": 4
+    },
+    {
+      "Name": "Nano case",
+      "Copies": 1,
+      "Board": "Arduino Nano",
+      "BoardWidth": 43.2,
+      "BoardDepth": 17.8,
+      "BoardThickness": 1.6,
+      "Holes": [],
+      "HoleDiameter": 1.6,
+      "Hold": "Clips",
+      "Bolt": 2.5,
+      "HasInserts": false,
+      "Standoff": 10,
+      "Above": 8,
+      "Ports": [
+        {
+          "Name": "Mini USB",
+          "Side": "Left",
+          "Along": 8.9,
+          "Up": 2,
+          "Width": 12,
+          "Height": 8,
+          "IsRound": false,
+          "Overhang": 1.2
+        }
+      ],
+      "Room": 1,
+      "ExtraLeft": 0,
+      "ExtraRight": 0,
+      "ExtraFront": 0,
+      "ExtraBack": 0,
+      "Wall": 2,
+      "Floor": 2,
+      "CornerRadius": 4,
+      "Pattern": {
+        "Kind": "None",
+        "Size": 8,
+        "Gap": 2,
+        "Depth": 0.8,
+        "IsRaised": true,
+        "Bottom": 1,
+        "Top": 1,
+        "Faces": "Around"
+      },
+      "IsFloorVented": false,
+      "LidThickness": 2.4,
+      "Hinge": "None",
+      "IsLidScrewed": false,
+      "LidBolt": 3,
+      "Latch": {
+        "Kind": "Snap",
+        "Count": 1,
+        "Width": 24,
+        "MagnetDiameter": 6,
+        "MagnetThickness": 2
+      },
+      "Lid": {
+        "Top": "Plain",
+        "Text": "",
+        "HasHoles": false,
+        "HoleSize": 4,
+        "OpeningLength": 0,
+        "OpeningWidth": 30,
+        "Overhang": 0,
+        "Grip": "Smooth",
+        "GripCount": 40,
+        "GripDepth": 1.2,
+        "HasSeal": false
+      },
+      "IsLidVented": false,
+      "Fan": 0,
+      "Fixing": "Wall",
+      "Hooks": {
+        "Kind": "None",
+        "Count": 2,
+        "Width": 14,
+        "Gap": 20,
+        "Drop": 25,
+        "Thickness": 4,
+        "Spread": 0,
+        "Screw": 4,
+        "MagnetDiameter": 10,
+        "MagnetThickness": 3,
+        "Board": "Quarter",
+        "Pegs": "Swing",
+        "Rows": 2,
+        "Tilt": 0,
+        "HoleWidth": 6,
+        "HoleHeight": 6,
+        "PitchAcross": 25,
+        "PitchUp": 25,
+        "IsHoleRound": true
+      },
+      "Screw": 4
+    },
+    {
+      "Name": "Sensor case",
+      "Copies": 1,
+      "Board": "ESP32-DevKitC V4",
+      "BoardWidth": 48.3,
+      "BoardDepth": 27.9,
+      "BoardThickness": 1.6,
+      "Holes": [],
+      "HoleDiameter": 3.2,
+      "Hold": "Clips",
+      "Bolt": 2.5,
+      "HasInserts": false,
+      "Standoff": 10,
+      "Above": 8,
+      "Ports": [
+        {
+          "Name": "Micro USB",
+          "Side": "Left",
+          "Along": 13.95,
+          "Up": 1.4,
+          "Width": 11.5,
+          "Height": 7.5,
+          "IsRound": false,
+          "Overhang": 1.2
+        }
+      ],
+      "Room": 1,
+      "ExtraLeft": 0,
+      "ExtraRight": 7,
+      "ExtraFront": 0,
+      "ExtraBack": 15,
+      "Wall": 2,
+      "Floor": 2,
+      "CornerRadius": 4,
+      "Pattern": {
+        "Kind": "CircleHoles",
+        "Size": 3.5,
+        "Gap": 2,
+        "Depth": 0.8,
+        "IsRaised": true,
+        "Bottom": 8,
+        "Top": 8,
+        "Faces": "Around"
+      },
+      "IsFloorVented": false,
+      "LidThickness": 2.4,
+      "Hinge": "None",
+      "IsLidScrewed": false,
+      "LidBolt": 3,
+      "Latch": {
+        "Kind": "Snap",
+        "Count": 1,
+        "Width": 24,
+        "MagnetDiameter": 6,
+        "MagnetThickness": 2
+      },
+      "Lid": {
+        "Top": "Plain",
+        "Text": "",
+        "HasHoles": false,
+        "HoleSize": 4,
+        "OpeningLength": 0,
+        "OpeningWidth": 30,
+        "Overhang": 0,
+        "Grip": "Smooth",
+        "GripCount": 40,
+        "GripDepth": 1.2,
+        "HasSeal": false
+      },
+      "IsLidVented": false,
+      "Fan": 0,
+      "Fixing": "Wall",
+      "Hooks": {
+        "Kind": "None",
+        "Count": 2,
+        "Width": 14,
+        "Gap": 20,
+        "Drop": 25,
+        "Thickness": 4,
+        "Spread": 0,
+        "Screw": 4,
+        "MagnetDiameter": 10,
+        "MagnetThickness": 3,
+        "Board": "Quarter",
+        "Pegs": "Swing",
+        "Rows": 2,
+        "Tilt": 0,
+        "HoleWidth": 6,
+        "HoleHeight": 6,
+        "PitchAcross": 25,
+        "PitchUp": 25,
+        "IsHoleRound": true
+      },
+      "Screw": 4
+    }
+  ]
+}

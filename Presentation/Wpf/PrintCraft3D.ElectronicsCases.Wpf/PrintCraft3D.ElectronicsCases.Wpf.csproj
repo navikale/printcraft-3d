@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <!-- Installed copies of the plugin are recognized by this file name. -->
+    <AssemblyName>PrintCraft3D.ElectronicsCases</AssemblyName>
+    <RootNamespace>PrintCraft3D.ElectronicsCases</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <LangVersion>11.0</LangVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The host supplies these two; private copies would break type identity. -->
+    <ProjectReference Include="..\PrintCraft3D.Sdk\PrintCraft3D.Sdk.csproj" Private="false" />
+    <ProjectReference Include="..\..\..\PrintCraft3D.Core\PrintCraft3D.Core.csproj" Private="false" />
+    <ProjectReference Include="..\..\..\PrintCraft3D.ElectronicsCases.Core\PrintCraft3D.ElectronicsCases.Core.csproj" />
+    <Using Include="System.Collections.Generic.List&lt;(double X, double Y)&gt;" Alias="Outline" />
+    <!-- Source that every tool compiles for itself, so tools stay independent of each other. -->
+    <Compile Include="..\Shared\*.cs" LinkBase="Shared" />
+    <Using Include="PrintCraft3D.ToolViews" />
+    <Using Include="PrintCraft3D.ElectronicsCases.Domain" />
+  </ItemGroup>
+
+</Project>

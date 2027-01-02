@@ -48,13 +48,15 @@ Projects are JSON files, and each tool has its own extension:
 | Frames | `.scframe` |
 | Tilt-Out Bins | `.sctilt` |
 | Brackets and Holders | `.scbracket` |
+| Electronics Cases | `.sccase` |
+| Hose Adapters | `.scadapter` |
 | Shape Tracer | `.sctrace` |
 
 ## Add and remove tools
 
 Open **Tools** at the bottom left, or **Tools > Manage tools**, to add, open, upgrade, or uninstall tools without restarting.
 
-- **Show tools on GitHub** looks up the latest release: the version of each tool, which of yours are older, and the tools that you do not have. **Install** and **Upgrade** download a tool and check it first. Tools share parts of the app, so those of a newer release come with an update of the app.
+- **Show tools on GitHub** looks up the newest version of each tool, which of yours are older, and the tools that you do not have. **Install** and **Upgrade** download a tool and check it first. Tools have versions of their own and come out without a new app. If one needs something that only a newer app has, it says so and offers to update the app.
 - **Add from file** copies a DLL, and any private DLLs next to it that it needs, into the `Plugins` folder and loads it. A DLL dropped into that folder is picked up the next time the panel opens.
 - **Turn off** closes the tool and keeps it off across restarts. Its open projects come back when you turn it on again.
 - **Uninstall** deletes the DLL of the tool, and private DLLs no other tool needs, from the `Plugins` folder. An update of the app does not bring it back.

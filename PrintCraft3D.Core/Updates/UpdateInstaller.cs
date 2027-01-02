@@ -24,7 +24,7 @@ public static class UpdateInstaller
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return "The app may not write into its own folder. Download the new version and unpack it there yourself."; }
     }
 
-    /// <summary>Replaces the files of the app with those in a ZIP file. Other files in the folder stay, such as tools of other people.</summary>
+    /// <summary>Replaces the files of the app with those in a ZIP file. Other files in the folder stay, such as tools of other people, and so do tools that are newer than those in the ZIP file.</summary>
     /// <param name="without">Names of files in the ZIP file to leave out, such as those of tools that were uninstalled.</param>
     public static void Install(string zip, string folder, Func<string, bool>? without = null)
     {
@@ -34,7 +34,8 @@ public static class UpdateInstaller
         try
         {
             string source = Unpack(zip, staged, Program) is { } place && Directory.Exists(Path.Combine(place, "Plugins")) ? place : throw new UpdateException("The download is not a version of PrintCraft-3D.");
-            foreach (string file in Directory.GetFiles(source, "*", SearchOption.AllDirectories).Where(f => without?.Invoke(Path.GetFileName(f)) != true))
+            var newer = Directory.GetFiles(Path.Combine(source, "Plugins"), "*.dll").Where(f => VersionOf(Path.Combine(folder, "Plugins", Path.GetFileName(f))) is { } own && own.CompareTo(VersionOf(f)) > 0).Select(Path.GetFileName).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            foreach (string file in Directory.GetFiles(source, "*", SearchOption.AllDirectories).Where(f => without?.Invoke(Path.GetFileName(f)) != true && !(newer.Contains(Path.GetFileName(f)) && Path.GetFileName(Path.GetDirectoryName(f)) == "Plugins")))
             {
                 string target = Path.Combine(folder, Path.GetRelativePath(source, file));
                 Directory.CreateDirectory(Path.GetDirectoryName(target)!);
@@ -70,6 +71,9 @@ public static class UpdateInstaller
         // Most can go at once. What is still in use waits for the next start.
         CleanUp(folder);
     }
+
+    /// <summary>The version of a DLL. Null if it has none or is not there.</summary>
+    static AppVersion? VersionOf(string file) => File.Exists(file) ? AppVersion.Parse(System.Diagnostics.FileVersionInfo.GetVersionInfo(file).ProductVersion) : null;
 
     /// <summary>Unpacks a ZIP file.</summary>
     /// <returns>The folder with a file in it: where it was unpacked, or the only folder in there. Null if the file is not there.</returns>

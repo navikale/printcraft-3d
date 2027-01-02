@@ -34,6 +34,10 @@
     <ProjectReference Include="..\..\..\PrintCraft3D.Brackets.Core\PrintCraft3D.Brackets.Core.csproj" ReferenceOutputAssembly="false" OutputItemType="BundledPlugin" />
     <ProjectReference Include="..\PrintCraft3D.ShapeTracer.Wpf\PrintCraft3D.ShapeTracer.Wpf.csproj" ReferenceOutputAssembly="false" OutputItemType="BundledPlugin" />
     <ProjectReference Include="..\..\..\PrintCraft3D.ShapeTracer.Core\PrintCraft3D.ShapeTracer.Core.csproj" ReferenceOutputAssembly="false" OutputItemType="BundledPlugin" />
+    <ProjectReference Include="..\PrintCraft3D.ElectronicsCases.Wpf\PrintCraft3D.ElectronicsCases.Wpf.csproj" ReferenceOutputAssembly="false" OutputItemType="BundledPlugin" />
+    <ProjectReference Include="..\..\..\PrintCraft3D.ElectronicsCases.Core\PrintCraft3D.ElectronicsCases.Core.csproj" ReferenceOutputAssembly="false" OutputItemType="BundledPlugin" />
+    <ProjectReference Include="..\PrintCraft3D.HoseAdapters.Wpf\PrintCraft3D.HoseAdapters.Wpf.csproj" ReferenceOutputAssembly="false" OutputItemType="BundledPlugin" />
+    <ProjectReference Include="..\..\..\PrintCraft3D.HoseAdapters.Core\PrintCraft3D.HoseAdapters.Core.csproj" ReferenceOutputAssembly="false" OutputItemType="BundledPlugin" />
   </ItemGroup>
 
   <ItemGroup>

@@ -9,6 +9,8 @@ What each tool can do, in detail. For the window, panels and shortcuts that they
 - [Frames](#frames)
 - [Tilt-Out Bins](#tilt-out-bins)
 - [Brackets and Holders](#brackets-and-holders)
+- [Electronics Cases](#electronics-cases)
+- [Hose Adapters](#hose-adapters)
 - [Shape Tracer](#shape-tracer)
 - [Mounting](#mounting)
 - [Sample projects](#sample-projects)
@@ -150,6 +152,37 @@ For brackets and holders of all sorts, and for what mounts them. **Holder** says
 - The plate grows if the holder or the screws need more room. The app lists the screws, nuts, magnets and bearings to buy.
 - 43 ready-made brackets with pictures, several brackets with copies in one project, knobs to resize in the 3D view, and export as 3MF, STL or a ZIP print kit. Projects are saved as `.scbracket` files (JSON format).
 
+## Electronics Cases
+
+For a circuit board with its connectors. **Board** says what goes into the case, **Openings** has the connectors, **Case** the walls and the lid, and **Mounting** what holds the case.
+
+- **Known boards**: Raspberry Pi 5, 4 B, 3 B+, Zero 2 W and Pico, Arduino UNO R3, Mega 2560 and Nano, and the ESP32-DevKitC V4. **Choose a board** sets the size, the holes and the openings, and keeps the walls, the lid and the mounting. The measures of the Raspberry Pi 3 to 5 and Zero, the Arduino UNO and the ESP32 kit are from the drawings of their makers; those of the Pico, Mega and Nano are approximate. Boards differ, so measure yours before you print.
+- **Your own board**: any size, with up to 12 holes at any place.
+- **Openings**: USB, HDMI, Ethernet, audio, power, memory cards, buttons, lights, switches, cables and keystone jacks at any side or in the lid, with room for the plug. Move one with its knobs in the 3D view. The case leaves room for connectors that stand out, so the board goes in from above.
+- **What holds the board**: posts with screws or threaded inserts, posts with pins, or clips for boards without holes.
+- **Lid**: with or without a hinge, closed by the same ridges, latches and magnets as in the other tools, or by screws in the corners. It has the same patterns, texts and openings.
+- **Air**: round or hexagonal holes in the walls, the floor and the lid, and a fan of 25 to 80 mm on the lid.
+- **Mountings**: all those of the other tools, and also a clip for a DIN rail of 35 mm, ears at the floor and keyholes in the floor.
+- The view **Open** shows the board in its place. 18 ready-made cases, several cases in one project, and export as 3MF, STL or a ZIP print kit. Projects are saved as `.sccase` files (JSON format).
+
+Only for low voltage, such as from USB or a battery. Do not put mains voltage into a printed case.
+
+## Hose Adapters
+
+Joins a hose, a pipe or a machine to another. An adapter has a lower and an upper end, and a part between them.
+
+- **Ends**: a sleeve over a pipe, a tube into a hose, barbs for soft hoses, an outside or inside thread, a flange with screws, or an open end such as a nozzle or a funnel. Each goes with every other.
+- **Shapes**: round, oval or rectangular, also different ones at both ends.
+- **Type what you measured**: the outside of the pipe or the inside of the hose. Clearance and walls are added.
+- **Steps** make one end for up to 6 sizes, and a **taper** lets it jam, as on vacuum cleaners.
+- **Threads**: G 1/4, 3/8, 1/2, 3/4 and 1 for pipes and faucets, 3/4 in garden hoses of North America, bottles for soft drinks (PCO 1881), and own ones with pitch, depth and starts. Inside threads have a grip.
+- **Flanges**: round or square, with screws where you need them, such as for fans and machines.
+- **Bends** up to 90 degrees. Those of more than 45 degrees need supports, which a note tells.
+- Slopes between the ends are at most 45 degrees. The part between them gets longer where that needs it, so adapters print standing and without supports.
+- The view **In use** shows pieces of the pipes and hoses. 20 ready-made adapters, several adapters in one project, and export as 3MF, STL or a ZIP print kit. Projects are saved as `.scadapter` files (JSON format).
+
+Not for gas, hot exhaust, drinking water or anything under pressure.
+
 ## Shape Tracer
 
 Turns a photo of your tools into cutouts of their shape, for the inserts of the tools for bins, boxes, drawers and canisters.
@@ -215,5 +248,5 @@ All tools with something to hang up share the same mountings: loose or fixed hoo
 
 ## Sample projects
 
-[`docs/samples`](samples) holds projects to open and change: a footed tray, pen holders, desk organizers, pencil cases, name boxes, a tissue box, a mounted container, a drawer tower, a fold-out toolbox, a battery and bit box, hinged boxes, battery cases, a photo collage, a wall clock, a display frame, four sets of tilt-out bins and six sets of brackets. Tests check that they stay printable.
+[`docs/samples`](samples) holds projects to open and change: a footed tray, pen holders, desk organizers, pencil cases, name boxes, a tissue box, a mounted container, a drawer tower, a fold-out toolbox, a battery and bit box, hinged boxes, battery cases, a photo collage, a wall clock, a display frame, four sets of tilt-out bins, six sets of brackets, four sets of cases and five sets of adapters. Tests check that they stay printable.
 

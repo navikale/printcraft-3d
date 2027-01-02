@@ -36,31 +36,6 @@ static class HookShape
     }
 }
 
-/// <summary>A clip for a DIN rail of 35 mm, as distance back from the plate and height. A leaf in front of the rail bends down when it snaps on.</summary>
-public static class DinClip
-{
-    /// <summary>What the leaf and the slit take up of the plate, and the least height of the plate.</summary>
-    public const double Low = 5, High = 39;
-    const double Edge = -1.2, Rail = 35, Play = .3, Thin = 2.2, Slit = 1.8;
-
-    /// <summary>Height of the middle of the rail.</summary>
-    public const double Middle = Edge + Rail / 2;
-
-    public static void AddTo(TriangleMesh mesh, BracketLayout layout)
-    {
-        double half = layout.Width / 2, plate = layout.Plate, top = Edge + Rail + Play, front = -plate - 12, leaf = -Slit;
-        // The fixed hook goes behind the upper edge of the rail.
-        Add(new() { (-BracketLayout.Bite, top), (1.3, top), (1.3, top - 1.9), (2, top - 1.9), (3.8, top - .4), (3.8, top + 1), (2, top + 3), (-BracketLayout.Bite, top + 3) });
-        // Out from the plate, around, and back below it to a barb behind the lower edge
-        Add(new()
-        {
-            (-plate + BracketLayout.Bite, 0), (-plate + BracketLayout.Bite, 3.6), (front, 3.6), (front - 2.6, 1), (front - 2.6, leaf - Thin + .8), (front - 1.8, leaf - Thin), (2.6, leaf - Thin), (3.6, leaf - Thin + 1),
-            (3.6, Edge - .6), (1.9, Edge + 1.2), (1.3, Edge + 1.2), (1.3, leaf), (front, leaf), (front, 0)
-        });
-        void Add(Outline outline) => Solids.LeftToRight(mesh, Outlines.Clean(outline), null, -half, half);
-    }
-}
-
 /// <summary>Jaws that go over the edge of a table or a shelf. A bolt in a nut presses from below.</summary>
 static class EdgeJaws
 {

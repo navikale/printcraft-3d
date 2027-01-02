@@ -6,7 +6,7 @@ body:
     id: tool
     attributes:
       label: Tool
-      options: [The app itself, Drawer Organizer, Stackable Bins, Canisters & Trays, Hinged Boxes, Frames, Tilt-Out Bins, Brackets and Holders, Shape Tracer]
+      options: [The app itself, Drawer Organizer, Stackable Bins, Canisters & Trays, Hinged Boxes, Frames, Tilt-Out Bins, Brackets and Holders, Electronics Cases, Hose Adapters, Shape Tracer]
     validations:
       required: true
   - type: input
