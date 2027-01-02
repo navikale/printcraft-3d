@@ -2,7 +2,7 @@
 
   <!-- The version of the app, its tools and the SDK. The release script overrides it with that of the tag. -->
   <PropertyGroup>
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
     <!-- Tools refer to the SDK by this version, so it only changes with breaking changes. -->
     <AssemblyVersion>1.0.0.0</AssemblyVersion>
     <Product>PrintCraft-3D</Product>

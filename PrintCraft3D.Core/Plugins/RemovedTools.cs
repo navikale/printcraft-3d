@@ -2,7 +2,11 @@ using System.Text.Json;
 
 namespace PrintCraft3D.Plugins;
 
-public sealed record RemovedTool(string File, string Id, string Name, string Version, string Description);
+public sealed record RemovedTool(string File, string Id, string Name, string Version, string Description)
+{
+    /// <summary>Its DLL was deleted too. It is not off: if the file comes back, so does the tool.</summary>
+    public bool IsUninstalled { get; init; }
+}
 
 /// <summary>Remembers which tools the user removed, so they stay off after a restart.</summary>
 public interface IRemovedToolStore

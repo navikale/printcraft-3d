@@ -66,6 +66,15 @@ public static class ThemedDialog
 
     static Window Frame(Window? owner, string text, string title, UIElement below, bool isError)
     {
+        var content = new StackPanel();
+        content.Children.Add(new TextBlock { Text = text, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 10, 0, 18), LineHeight = 19 });
+        content.Children.Add(below);
+        return Frame(owner, title, content, isError);
+    }
+
+    /// <summary>An empty dialog with a title, for windows of the app itself.</summary>
+    internal static Window Frame(Window? owner, string title, UIElement content, bool isError = false)
+    {
         var dialog = new Window
         {
             Title = title, WindowStyle = WindowStyle.None, AllowsTransparency = true, Background = Brushes.Transparent, ResizeMode = ResizeMode.NoResize,
@@ -75,9 +84,8 @@ public static class ThemedDialog
         dialog.SetResourceReference(FrameworkElement.StyleProperty, "WindowText");
         var heading = new TextBlock { Text = title, FontSize = 16, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap };
         if (isError) heading.SetResourceReference(TextBlock.ForegroundProperty, "DangerText");
-        var body = new TextBlock { Text = text, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 10, 0, 18), LineHeight = 19 };
         var stack = new StackPanel { Width = 400 };
-        stack.Children.Add(heading); stack.Children.Add(body); stack.Children.Add(below);
+        stack.Children.Add(heading); stack.Children.Add(content);
         var card = new Border
         {
             Child = stack, Padding = new Thickness(20), Margin = new Thickness(24), CornerRadius = new CornerRadius(12), BorderThickness = new Thickness(1),

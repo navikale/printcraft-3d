@@ -26,7 +26,8 @@ What each tool can do is in [Built-in tools](tools.md).
 - **Sections**: the first panel of every tool holds the whole design: ready-made sets, arrangement, size, shape, walls, joints, base ring and printer. The others belong to the selected item: its own look, its lid and its insert. Click a title to open or close a section. The app remembers which are open. A right-click on a panel, or its menu, has **Expand all** and **Collapse all**.
 - **Fields**: names are at the left and values at the right, with the unit in the field. Drag a name to the left or right to change its number, ten times as fast with Shift. Rest the pointer on the ⓘ in a title to read about the section. Short fields share a line, so a wider panel is a shorter one.
 - Closed panels come back from the **View** menu, which can also reset the layout. The layout of each tool is remembered.
-- **Themes**: choose Midnight, Gothic, Dark or Light under **View > Theme**, or let the app follow Windows. Gothic has raised cards and buttons, and switches in black and blood red, with the same layout as the others.
+- **Themes**: choose Midnight, Gothic, Dark or Light under **View > Theme**, or let the app follow Windows. Gothic has raised cards and buttons, and switches in black and blood red, with the same layout as the others. **View > Accent color** gives any theme another color for selections, buttons and marks: red, orange, amber, green, teal, blue, purple, pink, gray, or that of Windows.
+- **Version**: **Help > About PrintCraft-3D** shows the version of the app and of its tools, and copies them for a report. **Help > Check for updates** installs the latest release and opens your designs again.
 
 ## Files and tabs
 
@@ -51,11 +52,12 @@ Projects are JSON files, and each tool has its own extension:
 
 ## Add and remove tools
 
-Open **Tools** at the bottom left, or **Tools > Manage tools**, to add, open, or remove tools without restarting.
+Open **Tools** at the bottom left, or **Tools > Manage tools**, to add, open, upgrade, or uninstall tools without restarting.
 
-- **Add tool from file** copies a DLL, and any private DLLs next to it that it needs, into the `Plugins` folder and loads it. A DLL dropped into that folder is picked up the next time the panel opens.
-- **Remove** closes the tool and keeps it off across restarts. Its open projects come back when you add it again.
-- **Delete file** removes the DLL of a removed tool, and private DLLs no other tool needs, from the `Plugins` folder.
+- **Show tools on GitHub** looks up the latest release: the version of each tool, which of yours are older, and the tools that you do not have. **Install** and **Upgrade** download a tool and check it first. Tools share parts of the app, so those of a newer release come with an update of the app.
+- **Add from file** copies a DLL, and any private DLLs next to it that it needs, into the `Plugins` folder and loads it. A DLL dropped into that folder is picked up the next time the panel opens.
+- **Turn off** closes the tool and keeps it off across restarts. Its open projects come back when you turn it on again.
+- **Uninstall** deletes the DLL of the tool, and private DLLs no other tool needs, from the `Plugins` folder. An update of the app does not bring it back.
 
 Tools run with the same rights as the app, so only add tools from people you trust.
 

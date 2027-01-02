@@ -28,7 +28,7 @@ cd PrintCraft-3D-SDK/SpacerTool
 dotnet build -c Release -p:PrintCraft3DSdk=C:\path\to\PrintCraft-3D-SDK
 ```
 
-Then open **Tools > Manage tools** in the app, choose **Add tool from file**, and pick `Example.Spacer.dll` in `bin\Release\net8.0-windows`. The tool appears in the strip at the left at once.
+Then open **Tools > Manage tools** in the app, choose **Add from file**, and pick `Example.Spacer.dll` in `bin\Release\net8.0-windows`. The tool appears in the strip at the left at once.
 
 To change it: build again and add the file again. The app replaces the running copy.
 
@@ -171,6 +171,6 @@ Put your DLL, and any DLL of your own that it needs, into one ZIP file. Leave ou
 | "Another loaded tool has the same ID" | Two tools with one `Id`, often an old copy under another file name. |
 | A type or method is missing | It was built against another version of the SDK. Build it again. |
 | Two types with the same name do not match | A copy of `PrintCraft3D.Core.dll` or `PrintCraft3D.Sdk.dll` was built in. Set `Private="false"`. |
-| "Add tool from file" refuses an unpacked download | Windows blocks files from the internet. Open **Properties** of the ZIP file, tick **Unblock**, and unpack it again. |
+| "Add from file" refuses an unpacked download | Windows blocks files from the internet. Open **Properties** of the ZIP file, tick **Unblock**, and unpack it again. |
 
 WPF keeps a reference to every assembly it has seen, so the code of a removed tool can stay in memory until the app exits.

@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.IO;
 using System.Windows;
 using System.Windows.Automation;
@@ -23,7 +24,7 @@ public partial class MainWindow : Window
         InitializeComponent();
         var removed = new JsonRemovedToolStore(Path.Combine(CraftPreferences.DataFolder, "removed-tools.json"));
         tools = new(new PluginCatalog<IToolPlugin>(Path.Combine(AppContext.BaseDirectory, "Plugins"), removed), units, new(Path.Combine(CraftPreferences.DataFolder, "open-tools.json")));
-        menu = new(MenuBar, tools, Docks, units, themes, ChooseFiles, () => ToolsPanel.Open(), Close);
+        menu = new(MenuBar, tools, Docks, units, themes, ChooseFiles, () => ToolsPanel.Open(), Close, ShowAbout);
         Docks.Load(Path.Combine(CraftPreferences.DataFolder, "panel-layout.json"));
         LeftStripHost.Content = Docks.LeftStrip;
         tools.ActiveChanged += ShowActiveTool;
@@ -51,7 +52,7 @@ public partial class MainWindow : Window
         ToolsButton.Click += (_, _) => { if (ToolsPanel.IsVisible) ToolsPanel.Close(); else ToolsPanel.Open(); };
         EmptyToolsButton.Click += (_, _) => ToolsPanel.Open();
         EmptyOpenButton.Click += (_, _) => ChooseFiles();
-        ToolsPanel.Attach(tools);
+        ToolsPanel.Attach(tools, () => ShowAbout(true));
         Tabs.Attach(tools, ChooseFiles);
         ToolsPanel.Toggled += () =>
         {
@@ -85,6 +86,15 @@ public partial class MainWindow : Window
         tools.Restore();
         // Messages about files need a window that is on the screen.
         if (files is { Count: > 0 }) Loaded += (_, _) => OpenFiles(files);
+    }
+
+    void ShowAbout(bool checksForUpdates)
+    {
+        if (!AboutDialog.Show(this, tools, checksForUpdates)) return;
+        // The open designs are kept as they are when the app closes.
+        string app = Environment.ProcessPath!;
+        Application.Current.Exit += (_, _) => Process.Start(new ProcessStartInfo(app) { UseShellExecute = false });
+        Close();
     }
 
     /// <summary>One icon per installed tool.</summary>

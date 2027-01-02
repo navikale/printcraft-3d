@@ -8,10 +8,10 @@
           <Button x:Name="CloseButton" DockPanel.Dock="Right" Style="{StaticResource GhostIconButton}" ToolTip="Close" AutomationProperties.Name="Close tools"><Path Style="{StaticResource Icon}" Width="12" Height="12" Data="M5,5 L19,19 M19,5 L5,19"/></Button>
           <TextBlock Text="Tools" Style="{StaticResource PageTitle}"/>
         </DockPanel>
-        <TextBlock DockPanel.Dock="Top" Text="Add or remove tools while PrintCraft-3D is running." Style="{StaticResource Caption}" Margin="0,2,0,14"/>
+        <TextBlock DockPanel.Dock="Top" Text="Add, upgrade or uninstall tools while PrintCraft-3D is running." Style="{StaticResource Caption}" Margin="0,2,0,14"/>
         <DockPanel DockPanel.Dock="Bottom" Margin="0,4,0,0">
           <Button x:Name="OpenFolderButton" DockPanel.Dock="Right" Content="Open folder" Margin="8,0,0,0"/>
-          <Button x:Name="InstallButton" Style="{StaticResource PrimaryButton}" Content="Add tool from file…"/>
+          <StackPanel Orientation="Horizontal"><Button x:Name="ReleaseButton" Style="{StaticResource PrimaryButton}" Content="Show tools on GitHub" ToolTip="Looks up the tools of the latest release and their version"/><Button x:Name="InstallButton" Content="Add from file…" Margin="8,0,0,0"/></StackPanel>
         </DockPanel>
         <TextBlock x:Name="MessageText" DockPanel.Dock="Bottom" Style="{StaticResource Caption}" Margin="0,0,0,10" Visibility="Collapsed"/>
         <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False"><StackPanel x:Name="Cards"/></ScrollViewer>

@@ -10,6 +10,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <InternalsVisibleTo Include="PrintCraft-3D" />
     <ProjectReference Include="..\..\..\PrintCraft3D.Core\PrintCraft3D.Core.csproj" />
   </ItemGroup>
 
